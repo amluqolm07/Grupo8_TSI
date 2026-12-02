@@ -1,0 +1,4 @@
+id,name,sNormativa,bAcceso_internet,bDigitalizada,bClimatizada,bAdaptada
+tipo_reunion,Sala de reuniones,Uso exclusivo mediante reserva previa y respeto de aforo,True,True,True,True
+tipo_entrevista,Despacho entrevistas,Mantener confidencialidad y puerta cerrada durante la sesion,True,False,True,True
+tipo_conferencia,Salon conferencias,Prohibido consumir alimentos o bebidas en el interior,True,True,True,True

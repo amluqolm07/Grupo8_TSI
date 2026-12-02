@@ -18,7 +18,7 @@
                             <group>
                                 <field name="tipo_entrevista_id"/>
                                 <field name="sala_id"/>
-                                <field name="solicitud_id"/>
+                                
                                 <field name="sInformación_previa"/>
                                 <field name="sApuntes"/>
                             </group>
@@ -57,9 +57,44 @@
         </field>
     </record>
 
+    <record id="view_rrhh_upo_cita_kanban" model="ir.ui.view">
+    <field name="name">rrhh_upo.cita.kanban</field>
+    <field name="model">rrhh_upo.cita</field>
+    <field name="arch" type="xml">
+        <kanban default_group_by="sEstado" records_draggable="true">
+            <field name="name"/>
+            <field name="dFecha_hora_cita"/>
+            <field name="fDuracion"/>
+            <field name="sEstado"/>
+            <field name="sala_id"/>
+            <field name="tipo_cita_id"/>
+            <templates>
+                <t t-name="card">
+                    <div class="oe_kanban_global_click">
+                        <div class="o_kanban_record_top mb-1">
+                            <strong class="o_kanban_record_title">
+                                <field name="name"/>
+                            </strong>
+                            <span class="badge text-bg-info ms-auto">
+                                <field name="fDuracion"/> h
+                            </span>
+                        </div>
+                        <div class="text-muted small">
+                            <div>Sala: <field name="sala_id"/></div>
+                            <div>Tipo: <field name="tipo_cita_id"/></div>
+                            <div>Fecha: <field name="dFecha_hora_cita"/></div>
+                        </div>
+                    </div>
+                </t>
+            </templates>
+        </kanban>
+    </field>
+</record>
+
+
     <record id="action_rrhh_upo_entrevista" model="ir.actions.act_window">
         <field name="name">Entrevistas</field>
         <field name="res_model">rrhh_upo.entrevista</field>
-        <field name="view_mode">list,form,calendar</field>
+        <field name="view_mode">list,form,calendar,kanban</field>
     </record>
 </odoo>

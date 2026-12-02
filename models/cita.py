@@ -26,7 +26,7 @@ class Cita(models.Model):
         ], 'Estado')
     sConclusion = fields.Text('Conclusión',size=240)
 
-    dFecha_hora_fin = fields.Datetime(string='Fecha y hora fin', compute='_calcular_fecha_hora_fin', stored=True)
+    dFecha_hora_fin = fields.Datetime(string='Fecha y hora fin', compute='_calcular_fecha_hora_fin', store=True)
 
     empleado_ids = fields.Many2many('rrhh_upo.empleado', string='Empleado')
     tipo_cita_id = fields.Many2one('rrhh_upo.tipo_cita', string='Tipo de la cita')
@@ -77,21 +77,23 @@ class Cita(models.Model):
     def _check_solapamiento_sala(self):
         for record in self:
             if record.sala_id and record.dFecha_hora_cita and record.dFecha_hora_fin:
-                citas_existentes = self.search([
-                    ('sala_id', '=', record.sala_id.id),
-                    ('id', '!=', record.id),
-                    ('dFecha_hora_cita', '<', record.dFecha_hora_fin),
-                    ('dFecha_hora_fin', '>', record.dFecha_hora_cita),
-                ])
-                entrevistas_existentes = self.env['rrhh_upo.entrevista'].search([
-                    ('sala_id', '=', record.sala_id.id),
-                    ('dFecha_hora_inicio', '<', record.dFecha_hora_fin),
-                    ('dFecha_hora_fin', '>', record.dFecha_hora_cita),
-                ])
-                sesiones_existentes = self.env['rrhh_upo.sesion'].search([
-                    ('sala_id', '=', record.sala_id.id),
-                    ('dFecha_hora_inicio', '<', record.dFecha_hora_fin),
-                    ('dFecha_hora_final', '>', record.dFecha_hora_cita),
-                ])
+                for cita_id in record.sala_id.cita_id.ids:
+                    if cita_id != record.id:
+                        for cita in record.sala_id.cita_id:
+                            if cita.id == cita_id and cita.dFecha_hora_cita and cita.dFecha_hora_fin:
+                                if cita.dFecha_hora_cita < record.dFecha_hora_fin and cita.dFecha_hora_fin > record.dFecha_hora_cita:
+                                    raise ValidationError('La sala ya esta ocupada en ese intervalo de tiempo')
+
+                for entrevista_id in record.sala_id.entrevista_id.ids:
+                    for entrevista in record.sala_id.entrevista_id:
+                        if entrevista.id == entrevista_id and entrevista.dFecha_hora_inicio and entrevista.dFecha_hora_fin:
+                            if entrevista.dFecha_hora_inicio < record.dFecha_hora_fin and entrevista.dFecha_hora_fin > record.dFecha_hora_cita:
+                                raise ValidationError('La sala ya esta ocupada en ese intervalo de tiempo')
+
+                for sesion_id in record.sala_id.sesion_id.ids:
+                    for sesion in record.sala_id.sesion_id:
+                        if sesion.id == sesion_id and sesion.dFecha_hora_inicio and sesion.dFecha_hora_final:
+                            if sesion.dFecha_hora_inicio < record.dFecha_hora_fin and sesion.dFecha_hora_final > record.dFecha_hora_cita:
+                                raise ValidationError('La sala ya esta ocupada en ese intervalo de tiempo')
     
     

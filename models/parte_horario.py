@@ -18,10 +18,10 @@ class Parte_horario(models.Model):
     dFecha_hora_salida = fields.Datetime('Fecha y hora de la salida')
     sIncidencias = fields.Text('Incidencias/Justificaciones',size=240)
 
-    fHoras_trabajadas = fields.Float('Horas trabajadas',compute='calcular_horas_trabajadas', stored=True)
+    fHoras_trabajadas = fields.Float('Horas trabajadas',compute='calcular_horas_trabajadas', store=True)
 
     empleado_id = fields.Many2one('rrhh_upo.empleado',String='Empleado')
-    ausencia_id = fields.One2many('rrhh_upo.ausencia',string='Ausencia')
+    ausencia_id = fields.One2many('rrhh_upo.ausencia','parte_horario_id',string='Ausencia')
     contrato_id = fields.Many2one('rrhh_upo.contrato',string='Contrato')
 
     _sql_constraints = [('Parte_horario_unico', 'unique(name)', 'El id del parte horario debe ser unico')]

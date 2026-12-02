@@ -1,0 +1,47 @@
+<odoo>
+    <record id="view_rrhh_upo_tipo_cita_list" model="ir.ui.view">
+        <field name="name">rrhh_upo.tipo_cita.list</field>
+        <field name="model">rrhh_upo.tipo_cita</field>
+        <field name="arch" type="xml">
+            <list string="Tipos de cita">
+                <field name="name"/>
+                <field name="sFormato"/>
+                <field name="fDuracion_estimada"/>
+                <field name="iMargen_antelacion"/>
+                <field name="bReagendable"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_rrhh_upo_tipo_cita_form" model="ir.ui.view">
+        <field name="name">rrhh_upo.tipo_cita.form</field>
+        <field name="model">rrhh_upo.tipo_cita</field>
+        <field name="arch" type="xml">
+            <form string="Tipo de cita">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="sFormato"/>
+                            <field name="fDuracion_estimada"/>
+                        </group>
+                   
+                        <group string="Datos">
+                            <field name="iMargen_antelacion"/>
+                            <field name="bReagendable"/>
+                        <field name="sDescripcion"/>
+                        </group>
+                     </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+
+    <record id="action_rrhh_upo_tipo_cita" model="ir.actions.act_window">
+        <field name="name">Tipo de Cita</field>
+        <field name="res_model">rrhh_upo.tipo_cita</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,45 @@
+<odoo>
+    <record id="view_rrhh_upo_tipo_entrevista_list" model="ir.ui.view">
+        <field name="name">rrhh_upo.tipo_entrevista.list</field>
+        <field name="model">rrhh_upo.tipo_entrevista</field>
+        <field name="arch" type="xml">
+            <list string="Tipos de entrevista">
+                <field name="name"/>
+                <field name="sModalidad"/>
+                <field name="sFormato"/>
+                <field name="fDuracion_estimada"/>
+                <field name="iPersonal_necesario"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_rrhh_upo_tipo_entrevista_form" model="ir.ui.view">
+        <field name="name">rrhh_upo.tipo_entrevista.form</field>
+        <field name="model">rrhh_upo.tipo_entrevista</field>
+        <field name="arch" type="xml">
+            <form string="Tipo de entrevista">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="sModalidad"/>
+                            <field name="sFormato"/>
+                            <field name="fDuracion_estimada"/>
+                            <field name="iPersonal_necesario"/>
+                        </group>
+                
+                        <group string="Descripción">
+                            <field name="sDescripcion"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_rrhh_upo_tipo_entrevista" model="ir.actions.act_window">
+        <field name="name">Tipo de Entrevista</field>
+        <field name="res_model">rrhh_upo.tipo_entrevista</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

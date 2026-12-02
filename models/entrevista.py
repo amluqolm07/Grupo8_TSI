@@ -2,7 +2,7 @@
 
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
-from datetime import timedelta
+from datetime import timedelta, datetime
 
 class Entrevista(models.Model):
 
@@ -15,7 +15,7 @@ class Entrevista(models.Model):
     fDuracion = fields.Float(string='Duración (h)', default = 0.6)
     sInformación_previa = fields.Text("Información previa", size = 400)
     sApuntes = fields.Text("Apuntes post-entrevista", size = 400)
-    dFecha_hora_agendada = fields.Datetime('Fecha y hora agendada')
+    dFecha_hora_agendada = fields.Datetime('Fecha y hora agendada',default = fields.Datetime.now())
     sResultado = fields.Selection([
         ('muy favorable','Muy favorable'),
         ('favorable','Favorable'),
@@ -24,7 +24,7 @@ class Entrevista(models.Model):
         ('pendiente','Pendiente'),
     ],'Resultado')
 
-    dFecha_hora_fin = fields.Datetime('Fecha y hora fin', compute='_calcular_fecha_hora_fin', stored=True)
+    dFecha_hora_fin = fields.Datetime('Fecha y hora fin', compute='_calcular_fecha_hora_fin', store=True)
 
     
     personal_tecnico_ids = fields.Many2many('rrhh_upo.personal_tecnico',string='Personal técnico')
@@ -71,24 +71,21 @@ class Entrevista(models.Model):
     def _check_solapamiento_sala(self):
         for record in self:
             if record.sala_id and record.dFecha_hora_inicio and record.dFecha_hora_fin:
-                entrevistas_existentes = self.search([
-                    ('sala_id', '=', record.sala_id.id),
-                    ('id', '!=', record.id),
-                    ('dFecha_hora_inicio', '<', record.dFecha_hora_fin),
-                    ('dFecha_hora_fin', '>', record.dFecha_hora_inicio),
-                ])
-                citas_existentes = self.env['rrhh_upo.cita'].search([
-                    ('sala_id', '=', record.sala_id.id),
-                    ('dFecha_hora_cita', '<', record.dFecha_hora_fin),
-                    ('dFecha_hora_fin', '>', record.dFecha_hora_inicio),
-                ])
-                sesiones_existentes = self.env['rrhh_upo.sesion'].search([
-                    ('sala_id', '=', record.sala_id.id),
-                    ('dFecha_hora_inicio', '<', record.dFecha_hora_fin),
-                    ('dFecha_hora_final', '>', record.dFecha_hora_inicio),
-                ])
+                for entrevista_id in record.sala_id.entrevista_id.ids:
+                    if entrevista_id != record.id:
+                        for entrevista in record.sala_id.entrevista_id:
+                            if entrevista.id == entrevista_id and entrevista.dFecha_hora_inicio and entrevista.dFecha_hora_fin:
+                                if entrevista.dFecha_hora_inicio < record.dFecha_hora_fin and entrevista.dFecha_hora_fin > record.dFecha_hora_inicio:
+                                    raise ValidationError('La sala ya esta ocupada en ese intervalo de tiempo')
 
-                if entrevistas_existentes or citas_existentes or sesiones_existentes:
-                    raise ValidationError('La sala ya esta ocupada en ese intervalo de tiempo')
+                for cita_id in record.sala_id.cita_id.ids:
+                    for cita in record.sala_id.cita_id:
+                        if cita.id == cita_id and cita.dFecha_hora_cita and cita.dFecha_hora_fin:
+                            if cita.dFecha_hora_cita < record.dFecha_hora_fin and cita.dFecha_hora_fin > record.dFecha_hora_inicio:
+                                raise ValidationError('La sala ya esta ocupada en ese intervalo de tiempo')
 
-    
+                for sesion_id in record.sala_id.sesion_id.ids:
+                    for sesion in record.sala_id.sesion_id:
+                        if sesion.id == sesion_id and sesion.dFecha_hora_inicio and sesion.dFecha_hora_final:
+                            if sesion.dFecha_hora_inicio < record.dFecha_hora_fin and sesion.dFecha_hora_final > record.dFecha_hora_inicio:
+                                raise ValidationError('La sala ya esta ocupada en ese intervalo de tiempo')

@@ -1,0 +1,4 @@
+id,name,sDescripcion,fDuracion_estimada,iPersonal_necesario,sModalidad,sFormato
+tipo_entrevista_0,Tecnica PDI,Evaluacion de competencias docentes e investigadoras,1.0,2,por competencias,presencial
+tipo_entrevista_1,Seleccion PAS,Entrevista inicial de perfil administrativo y tecnico,0.75,2,estructurada,presencial
+tipo_entrevista_2,Filtro inicial,Toma de contacto telematica con candidatos externos,0.5,1,semiestructurada,telematico

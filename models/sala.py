@@ -24,11 +24,11 @@ class Sala(models.Model):
 
     fDimensiones = fields.Float('Dimensiones (m^3)',compute='_calcular_dimensiones', stored=True)
 
-    cita_id = fields.One2many('rrhh_upo.cita',string='Cita')
-    entrevista_id = fields.One2many('rrhh_upo.cita',string='Entrevista')
+    cita_id = fields.One2many('rrhh_upo.cita','sala_id',string='Cita')
+    entrevista_id = fields.One2many('rrhh_upo.entrevista','sala_id',string='Entrevista')
     tipo_sala_id = fields.Many2one('rrhh_upo.tipo_sala',string='Tipo sala')
     edificio_id = fields.Many2one('rrhh_upo.edificio',string='Edificio')
-    sesion_id = fields.One2many('rrhh_upo.sesion',string='Sesion')
+    sesion_id = fields.One2many('rrhh_upo.sesion','sala_id',string='Sesion')
 
     #Dirección de la sala única
     _sql_constraints = [('Sala_unica', 'unique(name)', 'El id de la sala debe ser unico'),
@@ -54,7 +54,7 @@ class Sala(models.Model):
             if record.iAforo and record.iAforo <= 0:
                 raise ValidationError('El aforo debe ser mayor que cero')
 
-    #Comprobación de las hroas
+    #Comprobación de las horas
     @api.constrains('fHora_apertura', 'fHora_cierre')
     def _check_horas_operativas(self):
         for record in self:

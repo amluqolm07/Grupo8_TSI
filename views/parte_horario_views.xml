@@ -1,0 +1,48 @@
+<odoo>
+    <record id="view_rrhh_upo_parte_horario_list" model="ir.ui.view">
+        <field name="name">rrhh_upo.parte_horario.list</field>
+        <field name="model">rrhh_upo.parte_horario</field>
+        <field name="arch" type="xml">
+            <list string="Partes horarios">
+                <field name="name"/>
+                <field name="dFecha_hora_entrada"/>
+                <field name="dFecha_hora_salida"/>
+                <field name="fHoras_trabajadas"/>
+                <field name="sMetodo_validacion"/>
+                <field name="bValidado"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_rrhh_upo_parte_horario_form" model="ir.ui.view">
+        <field name="name">rrhh_upo.parte_horario.form</field>
+        <field name="model">rrhh_upo.parte_horario</field>
+        <field name="arch" type="xml">
+            <form string="Parte horario">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="dFecha_hora_entrada"/>
+                            <field name="dFecha_hora_salida"/>
+                            <field name="fHoras_trabajadas"/>
+                        </group>
+                        <group>
+                            <field name="sMetodo_validacion"/>
+                            <field name="bValidado"/>
+                        </group>
+                    </group>
+                    <group string="Incidencias">
+                        <field name="sIncidencias"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_rrhh_upo_parte_horario" model="ir.actions.act_window">
+        <field name="name">Parte Horario</field>
+        <field name="res_model">rrhh_upo.parte_horario</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

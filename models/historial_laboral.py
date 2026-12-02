@@ -22,7 +22,7 @@ class Historial_laboral(models.Model):
     dFecha_fin = fields.Date('Fecha final')
     sMotivo_cambio = fields.Text('Motivo del cambio', size=240)
 
-    iDias_en_puesto = fields.Integer('Días en el puesto', compute='_calcular_dias_en_puesto', stored=True)
+    iDias_en_puesto = fields.Integer('Días en el puesto', compute='_calcular_dias_en_puesto', store=True)
 
     empleado_id = fields.Many2one('rrhh_upo.empleado',string='Empleado')
 

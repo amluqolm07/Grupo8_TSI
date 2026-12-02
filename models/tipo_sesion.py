@@ -18,7 +18,7 @@ class Tipo_sesion(models.Model):
         ('mixta','Mixta'),
     ],'Modalidad')
 
-    sesion_id=fields.One2many('rrhh_upo.sesion',string='Sesion')
+    sesion_id=fields.One2many('rrhh_upo.sesion','tipo_sesion_id',string='Sesion')
 
     _sql_constraints = [('Tipo_sesion_unico', 'unique(name)', 'El nombre debe ser unico')]
 

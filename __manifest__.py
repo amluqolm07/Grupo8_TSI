@@ -26,18 +26,17 @@
         'security/ir.model.access.csv',
         #Vistas
         'views/views.xml',
+        'views/entrevista_views.xml',
+        'views/historial_laboral_views.xml',
+        'views/sala_views.xml',
+        'views/sesion_views.xml',
+        'views/parte_horario_views.xml',
         'views/cita_views.xml',
         'views/entrevista_views.xml',
         'views/historial_laboral_views.xml',
         'views/sala_views.xml',
         'views/sesion_views.xml',
-        'views/menu.xml',
-        #Demos por aqui, importa el orden
-        'demo/rrhh_upo.cita.csv',
-        'demo/rrhh_upo.entrevista.csv',
-        'demo/rrhh_upo.sala.csv',
-        'demo/rrhh_upo.sesion.csv',
-        'demo/rrhh_upo.historial_laboral.csv',
+       
 
         'views/requisito_views.xml',
         'views/puesto_trabajo_views.xml',
@@ -46,7 +45,7 @@
         'views/aptitud_views.xml',
         'views/lenguaje_programacion_views.xml',
         'views/material_views.xml',
-        'views/menu.xml'
+       
 
 
         'views/asignatura_views.xml',
@@ -68,6 +67,17 @@
         'views/tipo_concepto_views.xml'
         'views/menu.xml',
         #Demos por aqui
+        'demo/rrhh_upo.tipo_cita.csv',
+        'demo/rrhh_upo.tipo_sala.csv',
+        'demo/rrhh_upo.tipo_entrevista.csv',
+        'demo/rrhh_upo.tipo_sesion.csv',
+        'demo/rrhh_upo.sala.csv',
+        'demo/rrhh_upo.cita.csv',
+        'demo/rrhh_upo.entrevista.csv',
+        'demo/rrhh_upo.sesion.csv',
+        'demo/rrhh_upo.historial_laboral.csv',
+        'demo/rrhh_upo.parte_horario.csv',
+
         'demo/rrhh_upo.tipo_concepto.csv',
         'demo/rrhh_upo.tipo_contrato.csv',
         'demo/rrhh_upo.solicitud.csv',

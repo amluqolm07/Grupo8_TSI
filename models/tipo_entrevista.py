@@ -24,7 +24,7 @@ class Tipo_entrevista(models.Model):
     ],'Formato')
 
 
-    entrevista_id = fields.One2many('rrhh_upo.entrevista',string='Entrevista')
+    entrevista_id = fields.One2many('rrhh_upo.entrevista','tipo_entrevista_id',string='Entrevista')
 
     _sql_constraints = [('Tipo_entrevista_unico', 'unique(name)', 'El nombre debe ser unico')]        
 

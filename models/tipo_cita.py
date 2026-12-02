@@ -19,7 +19,7 @@ class Tipo_cita(models.Model):
         ('mixto','Mixto'),
     ],'Formato')
 
-    cita_id = fields.One2many('rrhh_upo.cita',string='Cita')
+    cita_id = fields.One2many('rrhh_upo.cita','tipo_cita_id',string='Cita')
 
     _sql_constraints = [('tipo_cita_unico', 'unique(name)', 'El nombre debe ser unico')]
 

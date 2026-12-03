@@ -18,6 +18,9 @@
         <field name="model">rrhh_upo.tipo_sala</field>
         <field name="arch" type="xml">
             <form string="Tipo de sala">
+            <header>
+                <button name="action_print_tipo_sala" string="Imprimir tipo de sala (PDF)" type="object" class="btn-primary"/>
+            </header>
                 <sheet>
                     <group>
                         <group>

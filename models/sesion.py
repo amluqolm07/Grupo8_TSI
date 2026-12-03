@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api
-from odoo.exceptions import ValidationError
+from odoo.exceptions import ValidationError, UserError
 from datetime import timedelta
 
 class Sesion(models.Model):
@@ -10,10 +10,10 @@ class Sesion(models.Model):
     _description = 'Sesion'
   
     name = fields.Char(string='id', size=7, required=True, help='Rellene el id de la sesion (7 carácteres)')
-    dFecha_hora_inicio = fields.Datetime('Fecha y hora de inicio')
-    fDuracion = fields.Float(string='Duración (h)', default = 1)
+    dFecha_hora_inicio = fields.Datetime('Fecha y hora de inicio',required=True)
+    fDuracion = fields.Float(string='Duración (h)', default = 1,required=True)
     sIncidencias = fields.Text("Incidencias",size = 240)
-    iAsistentes_previstos = fields.Integer("Asistentes previstos")
+    iAsistentes_previstos = fields.Integer("Asistentes previstos",required=True)
     iAsistentes_reales = fields.Integer("Asistentes reales")
     bGrabada = fields.Boolean('Sesion grabada', default=False)
     sEstado = fields.Selection([
@@ -63,27 +63,72 @@ class Sesion(models.Model):
         for record in self:
             if record.sEstado == 'finalizada' and record.iAsistentes_reales is None:
                 raise ValidationError('Debe indicar el número de asistentes reales si la sesión ha finalizado')
-    
-    # No coinciden en la misma sala en el mismo intervalo de tiempo entrevista, cita o sesión
-    @api.constrains('sala_id', 'dFecha_hora_inicio', 'dFecha_hora_final')
-    def _check_solapamiento_sala(self):
+
+    #No ocurre fuera del horario de la sala
+    @api.onchange('sala_id', 'dFecha_hora_inicio', 'dFecha_hora_final')
+    def _onchange_horario_sala(self):
         for record in self:
             if record.sala_id and record.dFecha_hora_inicio and record.dFecha_hora_final:
-                for sesion_id in record.sala_id.sesion_id.ids:
-                    if sesion_id != record.id:
-                        for sesion in record.sala_id.sesion_id:
-                            if sesion.id == sesion_id and sesion.dFecha_hora_inicio and sesion.dFecha_hora_final:
-                                if sesion.dFecha_hora_inicio < record.dFecha_hora_final and sesion.dFecha_hora_final > record.dFecha_hora_inicio:
-                                    raise ValidationError('La sala ya esta ocupada en ese intervalo de tiempo')
+                inicio = record.dFecha_hora_inicio
+                fin = record.dFecha_hora_final
+                # .replace pone a cero hora, min, seg y microseg del mismo día para restarlo y obtener las horas transcurridas desde medianoche
+                hora_inicio = (inicio - inicio.replace(hour=0, minute=0, second=0, microsecond=0)).total_seconds() / 3600.0
+                hora_fin = (fin - fin.replace(hour=0, minute=0, second=0, microsecond=0)).total_seconds() / 3600.0
 
-                for cita_id in record.sala_id.cita_id.ids:
-                    for cita in record.sala_id.cita_id:
-                        if cita.id == cita_id and cita.dFecha_hora_cita and cita.dFecha_hora_fin:
-                            if cita.dFecha_hora_cita < record.dFecha_hora_final and cita.dFecha_hora_fin > record.dFecha_hora_inicio:
-                                raise ValidationError('La sala ya esta ocupada en ese intervalo de tiempo')
+                for sala in record.sala_id:
+                    if hora_inicio < sala.fHora_apertura or hora_fin > sala.fHora_cierre:
+                        return {
+                            'warning': {
+                                'title': 'Horario fuera del rango de la sala',
+                                'message': 'La cita está fuera del horario de apertura y cierre de la sala.',
+                            }
+                        }
 
-                for entrevista_id in record.sala_id.entrevista_id.ids:
-                    for entrevista in record.sala_id.entrevista_id:
-                        if entrevista.id == entrevista_id and entrevista.dFecha_hora_inicio and entrevista.dFecha_hora_fin:
-                            if entrevista.dFecha_hora_inicio < record.dFecha_hora_final and entrevista.dFecha_hora_fin > record.dFecha_hora_inicio:
-                                raise ValidationError('La sala ya esta ocupada en ese intervalo de tiempo')
+    # No coinciden en la misma sala en el mismo intervalo de tiempo entrevista, cita o sesión
+    @api.onchange('sala_id', 'dFecha_hora_inicio', 'dFecha_hora_final')
+    def _onchange_solapamiento_sala(self):
+        for record in self:
+            if record.sala_id and record.dFecha_hora_inicio and record.dFecha_hora_final:
+                for sesion in record.sala_id.sesion_id:
+                    if sesion.id != record.id and sesion.dFecha_hora_inicio and sesion.dFecha_hora_final:
+                        if sesion.dFecha_hora_inicio < record.dFecha_hora_final and sesion.dFecha_hora_final > record.dFecha_hora_inicio:
+                            return {
+                                'warning': {
+                                    'title': 'Posible solapamiento de sala',
+                                    'message': 'La sala ya está ocupada por otra sesión en ese intervalo de tiempo.',
+                                }
+                            }
+
+                for cita in record.sala_id.cita_id:
+                    if cita.dFecha_hora_cita and cita.dFecha_hora_fin:
+                        if cita.dFecha_hora_cita < record.dFecha_hora_final and cita.dFecha_hora_fin > record.dFecha_hora_inicio:
+                            return {
+                                'warning': {
+                                    'title': 'Posible solapamiento de sala',
+                                    'message': 'La sala ya está ocupada por una cita en ese intervalo de tiempo.',
+                                }
+                            }
+
+                for entrevista in record.sala_id.entrevista_id:
+                    if entrevista.dFecha_hora_inicio and entrevista.dFecha_hora_fin:
+                        if entrevista.dFecha_hora_inicio < record.dFecha_hora_final and entrevista.dFecha_hora_fin > record.dFecha_hora_inicio:
+                            return {
+                                'warning': {
+                                    'title': 'Posible solapamiento de sala',
+                                    'message': 'La sala ya está ocupada por una entrevista en ese intervalo de tiempo.',
+                                }
+                            }
+    def action_print_sesion(self):
+        self.ensure_one()
+        report = self.env.ref('RRHH_UPO.action_rrhh_upo_sesion_report', raise_if_not_found=False)
+        if not report:
+            report = self.env['ir.actions.report'].search(
+                [('report_name', '=', 'RRHH_UPO.report_sesion_template')], limit=1
+            )
+        if not report:
+            raise UserError(
+                "No se encontró la acción de informe 'RRHH_UPO.action_rrhh_upo_sesion_report' "
+                "ni un reporte con report_name='RRHH_UPO.report_sesion_template'."
+            )
+        return report.report_action(self)
+    

@@ -18,6 +18,9 @@
         <field name="model">rrhh_upo.tipo_cita</field>
         <field name="arch" type="xml">
             <form string="Tipo de cita">
+            <header>
+                <button name="action_print_tipo_cita" string="Imprimir tipo de cita (PDF)" type="object" class="btn-primary"/>
+            </header>
                 <sheet>
                     <group>
                         <group>

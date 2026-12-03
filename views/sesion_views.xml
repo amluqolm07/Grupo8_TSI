@@ -4,6 +4,9 @@
         <field name="model">rrhh_upo.sesion</field>
         <field name="arch" type="xml">
             <form string="Sesión">
+            <header>
+                <button name="action_print_sesion" string="Imprimir sesión (PDF)" type="object" class="btn-primary"/>
+            </header>
                 <sheet>
                     <group>
                         <field name="name"/>

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api
-from odoo.exceptions import ValidationError
+from odoo.exceptions import ValidationError, UserError
 
 class Historial_laboral(models.Model):
     _name = 'rrhh_upo.historial_laboral'
@@ -16,7 +16,7 @@ class Historial_laboral(models.Model):
         ('rrhh', 'RRHH'),
     ], 'Puesto')
 
-    sRol = fields.Char('Rol') # -*- PENDIENTE
+    sRol = fields.Char('Rol') 
 
     fSueldo = fields.Float('Sueldo')
     dFecha_fin = fields.Date('Fecha final')
@@ -58,4 +58,16 @@ class Historial_laboral(models.Model):
             if record.dFecha_fin and not record.sMotivo_cambio:
                 raise ValidationError('Debe especificar el motivo del cambio si se ha indicado una fecha final en el puesto')
 
-    
+    def action_print_historial_laboral(self):
+        self.ensure_one()
+        report = self.env.ref('RRHH_UPO.action_rrhh_upo_historial_laboral_report', raise_if_not_found=False)
+        if not report:
+            report = self.env['ir.actions.report'].search(
+                [('report_name', '=', 'RRHH_UPO.report_historial_laboral_template')], limit=1
+            )
+        if not report:
+            raise UserError(
+                "No se encontró la acción de informe 'RRHH_UPO.action_rrhh_upo_historial_laboral_report' "
+                "ni un reporte con report_name='RRHH_UPO.report_historial_laboral_template'."
+            )
+        return report.report_action(self)   

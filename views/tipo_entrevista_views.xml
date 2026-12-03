@@ -18,6 +18,9 @@
         <field name="model">rrhh_upo.tipo_entrevista</field>
         <field name="arch" type="xml">
             <form string="Tipo de entrevista">
+            <header>
+                <button name="action_print_tipo_entrevista" string="Imprimir tipo de entrevista (PDF)" type="object" class="btn-primary"/>
+            </header>
                 <sheet>
                     <group>
                         <group>

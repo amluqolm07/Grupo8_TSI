@@ -24,6 +24,19 @@
     'data': [
         'security/security.xml',
         'security/ir.model.access.csv',
+        #Informes
+        'reports/reports.xml',
+        'reports/tipo_cita_report.xml',
+        'reports/tipo_entrevista_report.xml',
+        'reports/tipo_sesion_report.xml',
+        'reports/tipo_sala_report.xml',
+        'reports/cita_report.xml',
+        'reports/sala_report.xml',
+        'reports/entrevista_report.xml',
+        'reports/sesion_report.xml',
+        'reports/parte_horario_report.xml',
+        'reports/historial_laboral_report.xml',
+
         #Vistas
         'views/views.xml',
         'views/entrevista_views.xml',

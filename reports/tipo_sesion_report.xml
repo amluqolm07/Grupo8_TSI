@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_tipo_sesion_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="oe_structure" />
+                        <div class="row" style="font-size: 24px; margin-bottom: 20px; padding: 12px; background-color: #f5f3ff; border-left: 5px solid #6d28d9;">
+                            <span style="font-weight: bold; color: #6d28d9;">Tipo de Sesión:</span>
+                            <span style="color: #4c1d95; margin-left: 8px;" t-field="o.name" />
+                        </div>
+                        <div class="row" style="margin-bottom: 20px;">
+                            <div class="col-6" style="padding-left: 15px; padding-right: 15px; border-right: 2px solid #ddd6fe;">
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <p><strong>Modalidad:</strong></p>
+                                            <p><strong>Aforo recomendado:</strong></p>
+                                        </td>
+                                        <td style="padding-left: 10px;">
+                                            <p t-field="o.sModalidad" />
+                                            <p t-field="o.iAforo_recomendado" />
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-6" style="padding-left: 15px; padding-top: 4px;">
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <p><strong>Asistencia obligatoria:</strong></p>
+                                        </td>
+                                        <td style="padding-left: 10px;">
+                                            <p t-field="o.bAsistencia_obligatoria" />
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <div id="descripcion_tipo_sesion" class="row" style="margin-top: 30px;">
+                            <table class="table">
+                                <thead>
+                                    <tr style="background-color: #6d28d9; color: #ffffff;">
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <p t-field="o.sDescripcion" />
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

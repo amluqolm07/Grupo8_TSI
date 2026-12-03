@@ -5,6 +5,9 @@
         <field name="model">rrhh_upo.cita</field>
         <field name="arch" type="xml">
             <form string="Cita">
+            <header>
+                <button name="action_print_cita" string="Imprimir cita (PDF)" type="object" class="btn-primary"/>
+            </header>   
                 <sheet>
                     <group col="4">
                         <field name="name"/>

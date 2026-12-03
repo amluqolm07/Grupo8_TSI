@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api
-from odoo.exceptions import ValidationError
+from odoo.exceptions import ValidationError, UserError
 
 class Tipo_entrevista(models.Model):
 
@@ -42,4 +42,16 @@ class Tipo_entrevista(models.Model):
             if record.iPersonal_necesario and record.iPersonal_necesario <= 0:
                 raise ValidationError('Hace falta algún personal')
 
-    
+    def action_print_tipo_entrevista(self):
+        self.ensure_one()
+        report = self.env.ref('RRHH_UPO.action_rrhh_upo_tipo_entrevista_report', raise_if_not_found=False)
+        if not report:
+            report = self.env['ir.actions.report'].search(
+                [('report_name', '=', 'RRHH_UPO.report_tipo_entrevista_template')], limit=1
+            )
+        if not report:
+            raise UserError(
+                "No se encontró la acción de informe 'RRHH_UPO.action_rrhh_upo_tipo_entrevista_report' "
+                "ni un reporte con report_name='RRHH_UPO.report_tipo_entrevista_template'."
+            )
+        return report.report_action(self)

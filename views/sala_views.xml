@@ -4,6 +4,9 @@
         <field name="model">rrhh_upo.sala</field>
         <field name="arch" type="xml">
             <form string="Sala">
+              <header>
+                <button name="action_print_sala" string="Imprimir sala (PDF)" type="object" class="btn-primary"/>
+            </header>
                 <sheet>
                     <group col="4">
                         <field name="name"/>

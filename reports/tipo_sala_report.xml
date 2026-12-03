@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_tipo_sala_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="oe_structure" />
+                        <div class="row" style="font-size: 24px; margin-bottom: 20px; padding: 12px; background-color: #fffbeb; border-left: 5px solid #b45309;">
+                            <span style="font-weight: bold; color: #b45309;">Tipo de Sala:</span>
+                            <span style="color: #78350f; margin-left: 8px;" t-field="o.name" />
+                        </div>
+                        <div id="caracteristicas_tipo_sala" class="row" style="margin-top: 20px;">
+                            <table class="table">
+                                <thead>
+                                    <tr style="background-color: #b45309; color: #ffffff;">
+                                        <th>Acceso a internet</th>
+                                        <th>Digitalizada</th>
+                                        <th>Climatizada</th>
+                                        <th>Adaptada</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <p t-field="o.bAcceso_internet" />
+                                        </td>
+                                        <td>
+                                            <p t-field="o.bDigitalizada" />
+                                        </td>
+                                        <td>
+                                            <p t-field="o.bClimatizada" />
+                                        </td>
+                                        <td>
+                                            <p t-field="o.bAdaptada" />
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="normativa_tipo_sala" class="row" style="margin-top: 30px;">
+                            <table class="table">
+                                <thead>
+                                    <tr style="background-color: #78350f; color: #ffffff;">
+                                        <th>Normativa</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <p t-field="o.sNormativa" />
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_tipo_cita_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="oe_structure" />
+                        <div class="row" style="font-size: 24px; margin-bottom: 20px; padding: 12px; background-color: #eff6ff; border-left: 5px solid #1d4ed8;">
+                            <span style="font-weight: bold; color: #1d4ed8;">Tipo de Cita:</span>
+                            <span style="color: #1e3a8a; margin-left: 8px;" t-field="o.name" />
+                        </div>
+                        <div class="row" style="margin-bottom: 20px;">
+                            <div class="col-6" style="padding-left: 15px; padding-right: 15px; border-right: 2px solid #bfdbfe;">
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <p><strong>Formato:</strong></p>
+                                            <p><strong>Duración estimada (h):</strong></p>
+                                        </td>
+                                        <td style="padding-left: 10px;">
+                                            <p t-field="o.sFormato" />
+                                            <p t-field="o.fDuracion_estimada" />
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-6" style="padding-left: 15px; padding-top: 4px;">
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <p><strong>Margen de antelación:</strong></p>
+                                            <p><strong>Reagendable:</strong></p>
+                                        </td>
+                                        <td style="padding-left: 10px;">
+                                            <p t-field="o.iMargen_antelacion" />
+                                            <p t-field="o.bReagendable" />
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <div id="descripcion_tipo_cita" class="row" style="margin-top: 30px;">
+                            <table class="table">
+                                <thead>
+                                    <tr style="background-color: #1d4ed8; color: #ffffff;">
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <p t-field="o.sDescripcion" />
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

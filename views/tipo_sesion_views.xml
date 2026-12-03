@@ -17,6 +17,9 @@
         <field name="model">rrhh_upo.tipo_sesion</field>
         <field name="arch" type="xml">
             <form string="Tipo de sesión">
+            <header>
+                <button name="action_print_tipo_sesion" string="Imprimir tipo de sesión (PDF)" type="object" class="btn-primary"/>
+            </header>
                 <sheet>
                     <group>
                         <group>

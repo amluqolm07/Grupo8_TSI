@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api
-from odoo.exceptions import ValidationError
+from odoo.exceptions import ValidationError, UserError
 
 class Sala(models.Model):
 
@@ -14,8 +14,8 @@ class Sala(models.Model):
     iAforo = fields.Integer('Aforo')
     fSuperficie = fields.Float('Superficie (m^2)')
     fAltura = fields.Float('Altura (m)')
-    fHora_apertura = fields.Float('Hora de apertura')
-    fHora_cierre = fields.Float('Hora de cierre')
+    fHora_apertura = fields.Float('Hora de apertura',required=True)
+    fHora_cierre = fields.Float('Hora de cierre',required=True)
     sEstado = fields.Selection([
         ('disponible','Disponible'),
         ('ocupada','Ocupada'),
@@ -54,13 +54,25 @@ class Sala(models.Model):
             if record.iAforo and record.iAforo <= 0:
                 raise ValidationError('El aforo debe ser mayor que cero')
 
-    #Comprobación de las horas
+    #Comprobación de las horas, formato correcto y no cierra antes que abre
     @api.constrains('fHora_apertura', 'fHora_cierre')
     def _check_horas_operativas(self):
         for record in self:
-            if record.fHora_apertura and (record.fHora_apertura < 0 or record.fHora_apertura > 24):
-                raise ValidationError('La hora de apertura debe estar entre 0 y 24')
-            if record.fHora_cierre and (record.fHora_cierre < 0 or record.fHora_cierre > 24):
-                raise ValidationError('La hora de cierre debe estar entre 0 y 24')
+            if (record.fHora_apertura < 0.0 or record.fHora_apertura > 24.0 or record.fHora_cierre < 0.0 or record.fHora_cierre > 24.0):
+                raise ValidationError('Las horas de apertura y cierre deben estar en formato de 24 horas (entre 0.0 y 24.0, por ejemplo 8.5 para las 08:30)')
+            if record.fHora_apertura >= record.fHora_cierre:
+                raise ValidationError('La hora de apertura debe ser menor que la hora de cierre (formato de 24 horas, entre 0.0 y 24.0)')
 
-    
+    def action_print_sala(self):
+        self.ensure_one()
+        report = self.env.ref('RRHH_UPO.action_rrhh_upo_sala_report', raise_if_not_found=False)
+        if not report:
+            report = self.env['ir.actions.report'].search(
+                [('report_name', '=', 'RRHH_UPO.report_sala_template')], limit=1
+            )
+        if not report:
+            raise UserError(
+                "No se encontró la acción de informe 'RRHH_UPO.action_rrhh_upo_sala_report' "
+                "ni un reporte con report_name='RRHH_UPO.report_sala_template'."
+            )
+        return report.report_action(self)    

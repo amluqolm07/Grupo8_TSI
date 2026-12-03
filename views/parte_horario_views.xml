@@ -19,6 +19,9 @@
         <field name="model">rrhh_upo.parte_horario</field>
         <field name="arch" type="xml">
             <form string="Parte horario">
+            <header>
+                <button name="action_print_parte_horario" string="Imprimir parte horario (PDF)" type="object" class="btn-primary"/>
+            </header>
                 <sheet>
                     <group>
                         <group>

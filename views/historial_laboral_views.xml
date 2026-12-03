@@ -4,6 +4,9 @@
         <field name="model">rrhh_upo.historial_laboral</field>
         <field name="arch" type="xml">
             <form string="Historial Laboral">
+                   <header>
+                <button name="action_print_historial_laboral" string="Imprimir historial laboral (PDF)" type="object" class="btn-primary"/>
+            </header>
                 <sheet>
                     <group>
                         <field name="name"/>

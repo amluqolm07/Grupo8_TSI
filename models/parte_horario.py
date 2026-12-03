@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api
-from odoo.exceptions import ValidationError
+from odoo.exceptions import ValidationError, UserError
 
 class Parte_horario(models.Model):
     _name = 'rrhh_upo.parte_horario'
@@ -43,4 +43,16 @@ class Parte_horario(models.Model):
             if record.dFecha_hora_salida and record.dFecha_hora_entrada and record.dFecha_hora_salida < record.dFecha_hora_entrada:
                 raise ValidationError('La fecha y hora de salida no puede ser anterior a la de entrada')
 
-   
+    def action_print_parte_horario(self):
+        self.ensure_one()
+        report = self.env.ref('RRHH_UPO.action_rrhh_upo_parte_horario_report', raise_if_not_found=False)
+        if not report:
+            report = self.env['ir.actions.report'].search(
+                [('report_name', '=', 'RRHH_UPO.report_parte_horario_template')], limit=1
+            )
+        if not report:
+            raise UserError(
+                "No se encontró la acción de informe 'RRHH_UPO.action_rrhh_upo_parte_horario_report' "
+                "ni un reporte con report_name='RRHH_UPO.report_parte_horario_template'."
+            )
+        return report.report_action(self)

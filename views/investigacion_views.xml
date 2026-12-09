@@ -35,7 +35,13 @@
                     <notebook>
                         <page name="equipos" string="Equipos">
                             <group>
-                                <field name="equipo_trabaja_investigacion_ids" widget="one2many"/>
+                                <field name="equipo_trabaja_investigacion_ids" widget="one2many">
+                                    <list editable="bottom">
+                                        <field name="equipo_investigacion_id"/>
+                                        <field name="fecha_anexion"/>
+                                        <field name="presupuesto"/>
+                                    </list>
+                                </field>
                             </group>
                         </page>
                         <page name="financiaciones" string="Financiaciones">

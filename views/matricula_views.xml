@@ -29,7 +29,12 @@
                     <notebook>
                         <page name="asignaturas" string="Asignaturas y notas">
                             <group>
-                                <field name="matricula_contiene_asignatura_ids" widget="one2many"/>
+                                <field name="matricula_contiene_asignatura_ids" widget="one2many">
+                                    <list editable="bottom">
+                                        <field name="asignatura_id"/>
+                                        <field name="nota"/>
+                                    </list>
+                                </field>
                             </group>
                         </page>
                     </notebook>

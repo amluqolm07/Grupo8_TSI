@@ -12,3 +12,14 @@ class MatriculaContieneAsignatura(models.Model):
     
     asignatura_id = fields.Many2one("rrhh_upo.asignatura", string="Asignatura")
     matricula_id = fields.Many2one("rrhh_upo.matricula", string="Matrícula")
+    
+    _sql_constraints = [
+        ('asignatura_unica_por_matricula', 'UNIQUE(matricula_id, asignatura_id)',
+         'Esta asignatura ya está en la matrícula.'),
+    ]
+
+    @api.constrains('nota')
+    def _check_nota(self):
+        for record in self:
+            if record.nota < 0 or record.nota > 10:
+                raise ValidationError("La nota debe estar entre 0 y 10.")

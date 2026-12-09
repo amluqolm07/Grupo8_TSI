@@ -21,7 +21,7 @@ class Grado(models.Model):
     departamento_ids = fields.One2many('rrhh_upo.departamento', 'grado_id', 'Departamentos del grado')
     expediente_ids = fields.One2many('rrhh_upo.expediente', 'grado_id', 'Expedientes del grado')
     
-    # pdi_ids = fields.many2many('rrhh_upo.pdi', string='PDI del grado')
+    # pdi_ids = fields.Many2many('rrhh_upo.pdi', string='PDI del grado')
     
     _sql_constraints = [('rrhh_upo_grado_nombre_unique', 'UNIQUE(nombre)', 'El nombre del grado debe ser único.'),
                         ('rrhh_upo_grado_name_unique', 'UNIQUE(name)', 'El ID del grado debe ser único.')]

@@ -18,6 +18,7 @@ class Expediente(models.Model):
     
     
     grado_id = fields.Many2one('rrhh_upo.grado', string='Grado', required=True)
+    # alumno_id = fields.Many2one('rrhh_upo.alumno', string='Alumno', required=True)
     
     matricula_ids = fields.One2many('rrhh_upo.matricula', 'expediente_id', 'Matrículas del expediente')
     

@@ -22,6 +22,7 @@ class Solicitud(models.Model):
     # entrevista_ids = fields.One2many('rrhh_upo.entrevista', 'solicitud_id', 'Entrevistas de la solicitud')
     # contrato_ids = fields.One2many('rrhh_upo.contrato', 'solicitud_id', 'Contratos de la solicitud')
     # historial_ids = fields.One2many('rrhh_upo.historial', 'solicitud_id', 'Historial de la solicitud')
+    # experiencia_laboral_ids = fields.One2many('rrhh_upo.experiencia_laboral', 'solicitud_id', 'Experiencia laboral')
     # Titulo academico es many to many con una relacion intermedia 
     
     

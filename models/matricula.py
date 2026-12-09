@@ -16,6 +16,6 @@ class Matricula(models.Model):
     # Añadir creditos matriculados que es un atributo calculado que suma los creditos de las asignaturas matriculadas
     
     expediente_id = fields.Many2one('rrhh_upo.expediente', string='Expediente', required=True)
-    # alumno_id = fields.Many2one('rrhh_upo.alumno', string='Alumno', required=True)
+    # tipo_matricula_id = fields.Many2one('rrhh_upo.tipo_matricula', string='Tipo de matrícula', required=True)
     
     matricula_contiene_asignatura_ids = fields.One2many('rrhh_upo.matricula_contiene_asignatura', 'matricula_id', 'Matriculas que contienen la asignatura')

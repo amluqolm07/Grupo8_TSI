@@ -48,6 +48,19 @@
         'views/menu.xml',
         
         # demos
+        'demo/rrhh_upo.tipo_investigacion.csv',
+        'demo/rrhh_upo.grado.csv',
+        'demo/rrhh_upo.asignatura.csv',
+        'demo/rrhh_upo.departamento.csv',
+        'demo/rrhh_upo.telefonos_departamentos.csv',
+        'demo/rrhh_upo.equipo_investigacion.csv',
+        'demo/rrhh_upo.investigacion.csv',
+        'demo/rrhh_upo.financiacion.csv',
+        'demo/rrhh_upo.equipo_trabaja_investigacion.csv',
+        'demo/rrhh_upo.expediente.csv',
+        'demo/rrhh_upo.matricula.csv',
+        'demo/rrhh_upo.matricula_contiene_asignatura.csv',
+        'demo/rrhh_upo.solicitud.csv',
     ],
     
     'assets': {
@@ -56,11 +69,6 @@
             'RRHH_UPO/static/src/components/*/*.xml',
         ],
     },
-    
-    # only loaded in demonstration mode
-    'demo': [
-        #'demo/demo.xml',
-    ],
     
     'application': True,
 }

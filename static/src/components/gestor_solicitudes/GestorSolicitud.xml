@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="rrhh_upo.GestorSolicitudes" owl="1">
+        <div class="container-fluid mt-3">
+
+            <h2>Gestor de solicitudes</h2>
+
+            <div class="row mt-3">
+                <div class="col-lg-6">
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#solicitudModal"
+                            t-on-click="nuevaSolicitud">Nueva solicitud</button>
+                </div>
+                <div class="col-lg-6">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Buscar por concepto..."
+                               t-ref="search-input" t-on-keyup="cargarSolicitudes"/>
+                        <button class="btn btn-outline-primary" t-on-click="cargarSolicitudes">Buscar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-group mt-3" role="group">
+                <button t-att-class="state.filtro === 'todas' ? 'btn btn-secondary' : 'btn btn-outline-secondary'"
+                        t-on-click="() => this.cambiarFiltro('todas')">Todas</button>
+                <button t-att-class="state.filtro === 'pendiente' ? 'btn btn-warning' : 'btn btn-outline-warning'"
+                        t-on-click="() => this.cambiarFiltro('pendiente')">Pendientes</button>
+                <button t-att-class="state.filtro === 'aprobada' ? 'btn btn-success' : 'btn btn-outline-success'"
+                        t-on-click="() => this.cambiarFiltro('aprobada')">Aprobadas</button>
+                <button t-att-class="state.filtro === 'rechazada' ? 'btn btn-danger' : 'btn btn-outline-danger'"
+                        t-on-click="() => this.cambiarFiltro('rechazada')">Rechazadas</button>
+            </div>
+            <p class="mt-2 text-muted">Mostrando <t t-esc="state.solicitudes.length"/> solicitudes</p>
+
+            <!-- Tabla -->
+            <p t-if="state.solicitudes.length === 0"><em>No hay solicitudes con estos criterios.</em></p>
+
+            <table t-if="state.solicitudes.length > 0" class="table table-striped table-hover border">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Concepto</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="state.solicitudes" t-as="sol" t-key="sol.id">
+                        <td t-esc="sol.name"/>
+                        <td t-esc="sol.concepto or '-'"/>
+                        <td>
+                            <span t-if="sol.estado === 'pendiente'" class="badge bg-warning text-dark">Pendiente</span>
+                            <span t-if="sol.estado === 'aprobada'" class="badge bg-success">Aprobada</span>
+                            <span t-if="sol.estado === 'rechazada'" class="badge bg-danger">Rechazada</span>
+                        </td>
+                        <td>
+                            <t t-if="sol.estado === 'pendiente'">
+                                <button class="btn btn-sm btn-success me-1" t-on-click="() => this.cambiarEstado(sol, 'aprobada')">Aprobar</button>
+                                <button class="btn btn-sm btn-danger me-1" t-on-click="() => this.cambiarEstado(sol, 'rechazada')">Rechazar</button>
+                            </t>
+                            <button t-if="sol.estado !== 'pendiente'" class="btn btn-sm btn-outline-secondary me-1"
+                                    t-on-click="() => this.cambiarEstado(sol, 'pendiente')">Volver a pendiente</button>
+                            <button class="btn btn-sm btn-primary me-1" data-bs-toggle="modal" data-bs-target="#solicitudModal"
+                                    t-on-click="() => this.editarSolicitud(sol)">Editar</button>
+                            <button class="btn btn-sm btn-outline-danger" t-on-click="() => this.borrarSolicitud(sol)">Borrar</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="modal fade" id="solicitudModal" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5">
+                                <t t-if="state.isEdit">Editar solicitud</t>
+                                <t t-if="!state.isEdit">Nueva solicitud</t>
+                            </h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"/>
+                        </div>
+                        <div class="modal-body">
+                            <label class="form-label">Concepto</label>
+                            <textarea class="form-control" rows="4" t-model="state.solicitud.concepto"
+                                      placeholder="Mínimo 10 caracteres"/>
+                            <small class="text-muted"><t t-esc="state.solicitud.concepto.length"/> caracteres</small>
+                            <div t-if="state.error" class="alert alert-danger mt-2" t-esc="state.error"/>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                            <button type="button" class="btn btn-primary" t-on-click="guardarSolicitud">Guardar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </t>
+</templates>

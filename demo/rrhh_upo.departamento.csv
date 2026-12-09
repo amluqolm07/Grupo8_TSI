@@ -1,0 +1,4 @@
+id,name,email,planta,grado_id/id
+dep_lsi,"Lenguajes y Sistemas Informáticos",lsi@upo.es,"Planta 2",grado_giisi
+dep_eco,"Economía y Métodos Cuantitativos",eco@upo.es,"Planta 1",grado_ade
+dep_bio,"Biología Molecular e Ingeniería Bioquímica",bio@upo.es,"Planta 3",grado_bio

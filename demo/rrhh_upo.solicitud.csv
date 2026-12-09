@@ -1,0 +1,6 @@
+id,name,concepto,estado
+sol_1,"2025-10-01 09:30:00","Solicitud para la plaza de técnico de laboratorio",pendiente
+sol_2,"2025-10-03 11:15:00","Candidatura al puesto de administrativo de RRHH",aprobada
+sol_3,"2025-10-05 16:45:00","Solicitud para profesor asociado de informática",rechazada
+sol_4,"2025-11-12 10:00:00","Candidatura a becario de investigación en IA",pendiente
+sol_5,"2025-11-20 12:30:00","Solicitud de puesto en el servicio de biblioteca",pendiente

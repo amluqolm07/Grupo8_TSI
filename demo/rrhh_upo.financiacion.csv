@@ -1,0 +1,6 @@
+id,name,importe,estado,descripcion,investigacion_id/id
+fin_1,2025-02-01,50000,concedida,"Proyecto del Plan Nacional",inv_salud
+fin_2,2025-06-01,20000,solicitada,"Ampliación con fondos europeos",inv_salud
+fin_3,2024-03-01,30000,concedida,"Convenio con entidad bancaria",inv_mercados
+fin_4,2025-04-01,15000,rechazada,"Ayuda autonómica",inv_cultivos
+fin_5,2025-05-10,40000,en_proceso,"Proyecto europeo Horizonte",inv_cultivos

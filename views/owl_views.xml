@@ -3,4 +3,9 @@
         <field name="name">Resumen de investigación</field>
         <field name="tag">rrhh_upo.action_resumen_investigacion</field>
     </record>
+
+    <record id="action_owl_gestor_solicitudes" model="ir.actions.client">
+        <field name="name">Gestor de solicitudes</field>
+        <field name="tag">rrhh_upo.action_gestor_solicitudes</field>
+    </record>
 </odoo>

@@ -24,4 +24,5 @@
     <!--  Solicitudes  -->
     <menuitem name="Solicitudes" id="solicitudes_root_menu" parent="main_rrhh_upo_menu" groups="group_rrhh_upo_manager" sequence="40"/>
     <menuitem name="Solicitudes" id="solicitudes_menu" parent="solicitudes_root_menu" groups="group_rrhh_upo_manager" action="solicitud_list_action" sequence="1"/>
+    <menuitem name="Gestor (OWL)" id="gestor_solicitudes_owl_menu" parent="solicitudes_root_menu" groups="group_rrhh_upo_manager" action="action_owl_gestor_solicitudes" sequence="2"/>
 </odoo>

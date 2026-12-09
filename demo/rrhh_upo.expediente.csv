@@ -1,0 +1,5 @@
+id,name,fecha_fin,estado,grado_id/id
+exp_1,2023-09-15,,abierto,grado_giisi
+exp_2,2024-09-12,,abierto,grado_giisi
+exp_3,2020-09-10,2024-07-01,cerrado,grado_ade
+exp_4,2025-09-15,,abierto,grado_bio

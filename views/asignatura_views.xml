@@ -27,6 +27,7 @@
                         <field name="curso"/>
                         <field name="tipo"/>
                         <field name="cuatrimestre"/>
+                        <field name="grado_id" widget="many2one"/>
                     </group>
                 </sheet>
             </form>

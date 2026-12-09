@@ -43,4 +43,4 @@ class Grado(models.Model):
     def _check_name_length(self):
         for record in self:
             if len(record.name) != 7:
-                raise models.ValidationError("El ID del grado debe tener exactamente 7 caracteres.")
+                raise ValidationError("El ID del grado debe tener exactamente 7 caracteres.")

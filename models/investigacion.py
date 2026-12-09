@@ -27,13 +27,13 @@ class Investigacion(models.Model):
     def _check_fechas(self):
         for record in self:
             if record.fecha_fin and record.fecha_inicio > record.fecha_fin:
-                raise models.ValidationError("La fecha de inicio no puede ser posterior a la fecha de fin.")
+                raise ValidationError("La fecha de inicio no puede ser posterior a la fecha de fin.")
             
     @api.constrains('estado', 'fecha_fin')
     def _check_estado_fecha_fin(self):
         for record in self:
             if record.estado == 'finalizada' and not record.fecha_fin:
-                raise models.ValidationError("Si la investigación está finalizada, debe especificarse la fecha de fin.")
+                raise ValidationError("Si la investigación está finalizada, debe especificarse la fecha de fin.")
     
     
     @api.onchange('fecha_inicio', 'fecha_fin')

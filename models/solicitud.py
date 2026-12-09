@@ -39,13 +39,13 @@ class Solicitud(models.Model):
     def _check_concepto(self):
         for record in self:
             if record.concepto and len(record.concepto) < 10:
-                raise models.ValidationError("El concepto debe tener al menos 10 caracteres.")
+                raise ValidationError("El concepto debe tener al menos 10 caracteres.")
             
     @api.constrains('name')
     def _check_fecha_solicitud(self):
         for record in self:
             if record.name > fields.Datetime.now():
-                raise models.ValidationError("La fecha de solicitud no puede ser futura.")
+                raise ValidationError("La fecha de solicitud no puede ser futura.")
 
     @api.onchange('name')
     def _onchange_name(self):

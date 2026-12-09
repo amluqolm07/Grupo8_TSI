@@ -36,7 +36,7 @@ class Financiacion(models.Model):
     def _check_importe(self):
         for record in self:
             if record.importe <= 0:
-                raise models.ValidationError('El importe debe ser mayor que 0.')
+                raise ValidationError('El importe debe ser mayor que 0.')
             
     @api.onchange('name', 'investigacion_id')
     def _onchange_fecha_acuerdo(self):

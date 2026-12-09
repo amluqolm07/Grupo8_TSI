@@ -5,6 +5,10 @@
         <field name="arch" type="xml">
             <list string="list_string">
                 <field name="name"/>
+                <field name="fecha_matricula"/>
+                <field name="estado"/>
+                <field name="expediente_id"/>
+                <!-- <field name="tipo_matricula_id"/> -->
             </list>
         </field>
     </record>
@@ -17,6 +21,10 @@
                 <sheet layout="auto">
                     <group>
                         <field name="name"/>
+                        <field name="fecha_matricula"/>
+                        <field name="estado"/>
+                        <field name="expediente_id" widget="many2one"/>
+                        <!-- <field name="tipo_matricula_id" widget="many2one"/> -->
                     </group>
                 </sheet>
             </form>

@@ -10,4 +10,15 @@
         <field name="binding_model_id" ref="model_rrhh_upo_expediente"/>
         <field name="binding_type">report</field>
     </record>
+
+    <record id="action_rrhh_upo_asignatura_report" model="ir.actions.report">
+        <field name="name">Ficha de asignatura</field>
+        <field name="model">rrhh_upo.asignatura</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">RRHH_UPO.asignatura_report_template</field>
+        <field name="report_file">RRHH_UPO.asignatura_report_template</field>
+        <field name="print_report_name">'Asignatura - %s' % (object.nombre)</field>
+        <field name="binding_model_id" ref="model_rrhh_upo_asignatura"/>
+        <field name="binding_type">report</field>
+    </record>
 </odoo>

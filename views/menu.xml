@@ -1,41 +1,27 @@
 <odoo>
-    <!-- Top menu item -->
+    <!-- Menú principal -->
     <menuitem name="RRHH_UPO" id="main_rrhh_upo_menu" groups="group_rrhh_upo_manager"/>
 
-    <!-- Menu categories -->
-    <menuitem name="RRHH_UPO" id="rrhh_upo_menu" groups="group_rrhh_upo_manager" parent="main_rrhh_upo_menu"/>
-    <menuitem name="Solicitudes" id="solicitudes_menu" parent="main_rrhh_upo_menu" groups="group_rrhh_upo_manager" action="solicitud_list_action"/>
-    <menuitem name="Grados" id="grados_menu" parent="main_rrhh_upo_menu" groups="group_rrhh_upo_manager" action="grado_list_action"/>
+    <!--  Académico  -->
+    <menuitem name="Académico" id="academico_menu" parent="main_rrhh_upo_menu" groups="group_rrhh_upo_manager" sequence="10"/>
+    <menuitem name="Grados" id="grados_menu" parent="academico_menu" groups="group_rrhh_upo_manager" action="grado_list_action" sequence="1"/>
+    <menuitem name="Asignaturas" id="asignaturas_menu" parent="academico_menu" groups="group_rrhh_upo_manager" action="asignatura_list_action" sequence="2"/>
+    <menuitem name="Expedientes" id="expedientes_menu" parent="academico_menu" groups="group_rrhh_upo_manager" action="expediente_list_action" sequence="3"/>
+    <menuitem name="Matrículas" id="matriculas_menu" parent="academico_menu" groups="group_rrhh_upo_manager" action="matricula_list_action" sequence="4"/>
 
-    <!-- actions de RRHH_UPO-->
-    <menuitem name="Solicitudes" id="solicitudes2_menu" parent="rrhh_upo_menu" groups="group_rrhh_upo_manager" action="solicitud_list_action"/>
-    <menuitem name="Grados" id="grados2_menu" parent="rrhh_upo_menu" groups="group_rrhh_upo_manager" action="grado_list_action"/>
-    
+    <!--  Departamentos  -->
+    <menuitem name="Departamentos" id="departamentos_root_menu" parent="main_rrhh_upo_menu" groups="group_rrhh_upo_manager" sequence="20"/>
+    <menuitem name="Departamentos" id="departamentos_menu" parent="departamentos_root_menu" groups="group_rrhh_upo_manager" action="departamento_list_action" sequence="1"/>
 
-    <!-- actions de solicitudes-->
+    <!--  Investigación  -->
+    <menuitem name="Investigación" id="investigacion_root_menu" parent="main_rrhh_upo_menu" groups="group_rrhh_upo_manager" sequence="30"/>
+    <menuitem name="Investigaciones" id="investigaciones_menu" parent="investigacion_root_menu" groups="group_rrhh_upo_manager" action="investigacion_list_action" sequence="1"/>
+    <menuitem name="Equipos de investigación" id="equipos_investigacion_menu" parent="investigacion_root_menu" groups="group_rrhh_upo_manager" action="equipo_investigacion_list_action" sequence="2"/>
+    <menuitem name="Financiaciones" id="financiaciones_menu" parent="investigacion_root_menu" groups="group_rrhh_upo_manager" action="financiacion_list_action" sequence="3"/>
+    <menuitem name="Tipos de investigación" id="tipos_investigacion_menu" parent="investigacion_root_menu" groups="group_rrhh_upo_manager" action="tipo_investigacion_list_action" sequence="4"/>
+    <menuitem name="Resumen (OWL)" id="resumen_investigacion_owl_menu" parent="investigacion_root_menu" groups="group_rrhh_upo_manager" action="action_owl_resumen_investigacion" sequence="5"/>
 
-
-    <!-- actions de grados-->
-    <menuitem name="Departamentos" id="departamentos2_menu" parent="grados_menu" groups="group_rrhh_upo_manager" action="departamento_list_action"/>
-    
-    <!-- actions de departamentos-->
-    <menuitem name="Departamentos" id="departamentos_menu" parent="grados_menu" groups="group_rrhh_upo_manager" action="departamento_list_action"/>
-    <menuitem name="Investigaciones" id="investigaciones2_menu" parent="departamentos_menu" groups="group_rrhh_upo_manager" action="investigacion_list_action"/>
-
-    <!-- actions de Investigaciones-->
-    <menuitem name="Investigaciones" id="investigaciones_menu" parent="departamentos_menu" groups="group_rrhh_upo_manager" action="investigacion_list_action"/>
-    
-    <menuitem name="Tipos de investigacion" id="tipos_investigacion_menu" parent="investigaciones_menu" groups="group_rrhh_upo_manager" action="tipo_investigacion_list_action"/>
-    <menuitem name="Equipos de investigación" id="equipos_investigacion_menu" parent="investigaciones_menu" groups="group_rrhh_upo_manager" action="equipo_investigacion_list_action"/>
-    <menuitem name="Financiaciones" id="financiaciones_menu" parent="investigaciones_menu" groups="group_rrhh_upo_manager" action="financiacion_list_action"/>
-    
-    
-    <menuitem name="Matriculas" id="matriculas2_menu" parent="grados_menu" groups="group_rrhh_upo_manager" action="matricula_list_action"/>
-    <!-- actions de Matriculas -->
-    <menuitem name="Matriculas" id="matriculas_menu" parent="grados_menu" groups="group_rrhh_upo_manager" action="matricula_list_action"/>
-    
-    <menuitem name="Asignaturas" id="asignaturas_menu" parent="matriculas_menu" groups="group_rrhh_upo_manager" action="asignatura_list_action"/>
-    <menuitem name="Expedientes" id="expedientes_menu" parent="matriculas_menu" groups="group_rrhh_upo_manager" action="expediente_list_action"/>
-
-    
+    <!--  Solicitudes  -->
+    <menuitem name="Solicitudes" id="solicitudes_root_menu" parent="main_rrhh_upo_menu" groups="group_rrhh_upo_manager" sequence="40"/>
+    <menuitem name="Solicitudes" id="solicitudes_menu" parent="solicitudes_root_menu" groups="group_rrhh_upo_manager" action="solicitud_list_action" sequence="1"/>
 </odoo>

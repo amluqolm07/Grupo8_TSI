@@ -17,7 +17,7 @@
     'version': '0.1',
 
     # any module necessary for this one to work correctly
-    'depends': ['base'],
+    'depends': ['base', 'web'],
 
     # always loaded
     'data': [
@@ -44,10 +44,18 @@
         'views/matricula_views.xml',
         'views/solicitud_views.xml',
         'views/tipo_investigacion_views.xml',
+        'views/owl_views.xml',
         'views/menu.xml',
         
         # demos
     ],
+    
+    'assets': {
+        'web.assets_backend': [
+            'RRHH_UPO/static/src/components/*/*.js',
+            'RRHH_UPO/static/src/components/*/*.xml',
+        ],
+    },
     
     # only loaded in demonstration mode
     'demo': [

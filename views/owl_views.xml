@@ -1,0 +1,6 @@
+<odoo>
+    <record id="action_owl_resumen_investigacion" model="ir.actions.client">
+        <field name="name">Resumen de investigación</field>
+        <field name="tag">rrhh_upo.action_resumen_investigacion</field>
+    </record>
+</odoo>

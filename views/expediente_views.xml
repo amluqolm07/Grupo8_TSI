@@ -8,6 +8,8 @@
                 <field name="name"/>
                 <field name="fecha_fin"/>
                 <field name="estado"/>
+                <!-- <field name="alumno_id"/> -->
+
             </list>
         </field>
     </record>

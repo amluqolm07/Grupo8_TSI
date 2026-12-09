@@ -53,7 +53,7 @@ class Expediente(models.Model):
                 raise ValidationError('Un expediente cerrado debe tener fecha de cierre.')
 
     def btn_submit_to_abierto(self):
-        self.write({'estado': 'abierto'})
+        self.write({'estado': 'abierto', 'fecha_fin': False})
 
     def btn_submit_to_cerrado(self):
-        self.write({'estado': 'cerrado'})
+        self.write({'estado': 'cerrado', 'fecha_fin': fields.Date.today()})

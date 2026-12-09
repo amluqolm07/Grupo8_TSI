@@ -28,6 +28,10 @@
         # reports
         'reports/reports.xml',
         'reports/expediente_report.xml',
+        'reports/grado_report.xml',
+        'reports/departamento_report.xml',
+        'reports/financiacion_report.xml',
+        'reports/asignatura_report.xml',
         
         # views
         'views/asignatura_views.xml',

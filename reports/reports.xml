@@ -39,10 +39,19 @@
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">RRHH_UPO.grado_report_template</field>
         <field name="report_file">RRHH_UPO.grado_report_template</field>
-        <field name="print_report_name">'Grado - %s' % (object.nombre)</field>
+        <field name="print_report_name">'Grado - %s' % (object.name)</field>
         <field name="binding_model_id" ref="model_rrhh_upo_grado"/>
         <field name="binding_type">report</field>
     </record>
 
-    
+    <record id="action_rrhh_upo_departamento_report" model="ir.actions.report">
+        <field name="name">Ficha de departamento</field>
+        <field name="model">rrhh_upo.departamento</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">RRHH_UPO.departamento_report_template</field>
+        <field name="report_file">RRHH_UPO.departamento_report_template</field>
+        <field name="print_report_name">'Departamento - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_rrhh_upo_departamento"/>
+        <field name="binding_type">report</field>
+    </record>
 </odoo>

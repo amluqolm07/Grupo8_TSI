@@ -21,6 +21,7 @@
                 <header>
                     <button name="btn_submit_to_abierto" type="object" string="Abierto" class="oe_highlight"/>
                     <button name="btn_submit_to_cerrado" type="object" string="Cerrado" class="oe_highlight"/>
+                    <button name="btn_generate_report" type="object" string="Imprimir expediente"/>
                 </header>
                 <sheet layout="auto">
                     <group>

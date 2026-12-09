@@ -21,8 +21,15 @@
 
     # always loaded
     'data': [
+        # security
         'security/security.xml',
         'security/ir.model.access.csv',
+        
+        # reports
+        'reports/reports.xml',
+        'reports/expediente_report.xml',
+        
+        # views
         'views/asignatura_views.xml',
         'views/departamento_views.xml',
         'views/equipo_investigacion_views.xml',
@@ -34,7 +41,8 @@
         'views/solicitud_views.xml',
         'views/tipo_investigacion_views.xml',
         'views/menu.xml',
-        #Demos por aqui
+        
+        # demos
     ],
     
     # only loaded in demonstration mode

@@ -58,3 +58,6 @@ class Expediente(models.Model):
 
     def btn_submit_to_cerrado(self):
         self.write({'estado': 'cerrado', 'fecha_fin': fields.Date.today()})
+        
+    def btn_generate_report(self):
+        return self.env.ref('RRHH_UPO.action_rrhh_upo_expediente_report').report_action(self)

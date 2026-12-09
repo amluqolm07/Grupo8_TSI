@@ -49,12 +49,11 @@ class Solicitud(models.Model):
 
     @api.onchange('name')
     def _onchange_name(self):
-        if self.name > fields.Datetime.now():
-            self.name = fields.Datetime.now()
+        if self.name and self.name > fields.Datetime.now():
             return {
             'value': {'name': fields.Datetime.now()},
             'warning': {
                 'title': 'Fecha incorrecta',
-                'message': 'La fecha de solicitud no puede ser futura. Se ha puesto la fecha actual.'
+                'message': 'La fecha de solicitud no puede estar vaciía o ser futura. Se ha puesto la fecha actual.'
             }
         }

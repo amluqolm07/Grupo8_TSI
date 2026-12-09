@@ -32,6 +32,18 @@
                         <field name="descripcion"/>
                         <field name="estado" widget="statusbar"/>
                     </group>
+                    <notebook>
+                        <page name="equipos" string="Equipos">
+                            <group>
+                                <field name="equipo_trabaja_investigacion_ids" widget="one2many"/>
+                            </group>
+                        </page>
+                        <page name="financiaciones" string="Financiaciones">
+                            <group>
+                                <field name="financiacion_ids" widget="one2many"/>
+                            </group>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>

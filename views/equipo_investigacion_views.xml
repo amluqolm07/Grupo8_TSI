@@ -33,7 +33,7 @@
         <field name="arch" type="xml">
             <graph string="Equipos de Investigación" type="bar">
                 <field name="name" type="row"/>
-                <field name="especialidad" type="measure"/>
+                <field name="especialidad" type="row"/>
             </graph>
         </field>
     </record>

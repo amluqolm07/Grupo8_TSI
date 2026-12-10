@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="RRHH_UPO.CitaOwl">
+        <div class="p-4 o_action">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3>Gestor de Citas</h3>
+                <select class="form-select w-auto" t-on-change="cambiarFiltro">
+                    <option value="pendiente" selected="selected">Pendientes</option>
+                    <option value="finalizada">Finalizadas</option>
+                    <option value="cancelada">Canceladas</option>
+                    <option value="">Todas</option>
+                </select>
+            </div>
+            <div class="row g-3">
+                <t t-foreach="state.citas" t-as="cita" t-key="cita.id">
+                    <div class="col-md-6">
+                        <div class="card p-3 shadow-sm">
+                            <div class="d-flex justify-content-between">
+                                <strong t-esc="cita.name"/>
+                                <span class="badge bg-info" t-esc="cita.sEstado"/>
+                            </div>
+                            <p class="text-muted mb-1" t-esc="cita.sMotivo"/>
+                            <small class="mb-2 d-block">Fecha: <t t-esc="cita.dFecha_hora_cita"/> (<t t-esc="cita.fDuracion"/> h)</small>
+                            <input type="text" class="form-control form-control-sm mb-2"
+                                   placeholder="Conclusión..."
+                                   t-model="state.conclusiones[cita.id]"/>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-success" t-on-click="() => this.actualizarCita(cita.id, 'finalizada')">Finalizar</button>
+                                <button class="btn btn-sm btn-outline-danger" t-on-click="() => this.actualizarCita(cita.id, 'cancelada')">Cancelar</button>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

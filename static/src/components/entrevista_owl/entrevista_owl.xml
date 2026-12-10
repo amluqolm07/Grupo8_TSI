@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="RRHH_UPO.EntrevistaOwl">
+        <div class="p-4 o_action">
+            <h3 class="mb-3">Evaluación de Entrevistas</h3>
+            <div class="list-group">
+                <t t-foreach="state.entrevistas" t-as="ent" t-key="ent.id">
+                    <div class="list-group-item p-3">
+                        <div class="row g-2 align-items-center">
+                            <div class="col-md-3">
+                                <strong t-esc="ent.name"/>
+                                <div class="small text-muted" t-esc="ent.dFecha_hora_inicio"/>
+                            </div>
+                            <div class="col-md-5">
+                                <input type="text" class="form-control form-control-sm"
+                                       t-model="ent.sApuntes" placeholder="Apuntes post-entrevista"/>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select form-select-sm" t-model="ent.sResultado">
+                                    <option value="">Sin resultado</option>
+                                    <option value="pendiente">Pendiente</option>
+                                    <option value="muy favorable">Muy favorable</option>
+                                    <option value="favorable">Favorable</option>
+                                    <option value="aceptable">Aceptable</option>
+                                    <option value="no aceptable">No aceptable</option>
+                                </select>
+                            </div>
+                            <div class="col-md-1 text-end">
+                                <button class="btn btn-sm btn-primary" t-on-click="() => this.guardarEvaluacion(ent)">OK</button>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="RRHH_UPO.ParteHorarioOwl">
+        <div class="p-4 o_action">
+            <h3 class="mb-3">Supervisión de Partes Horarios</h3>
+            <table class="table table-bordered align-middle">
+                <thead>
+                    <tr>
+                        <th>Referencia</th>
+                        <th>Entrada</th>
+                        <th>Salida</th>
+                        <th>Horas trabajadas</th>
+                        <th>Incidencias</th>
+                        <th>Validado</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="state.partes" t-as="p" t-key="p.id">
+                        <tr>
+                            <td t-esc="p.name"/>
+                            <td t-esc="p.dFecha_hora_entrada"/>
+                            <td t-esc="p.dFecha_hora_salida"/>
+                            <td t-esc="p.fHoras_trabajadas"/>
+                            <td>
+                                <input type="text" class="form-control form-control-sm"
+                                       t-model="p.sIncidencias" placeholder="Incidencias..."/>
+                            </td>
+                            <td class="text-center">
+                                <input type="checkbox" class="form-check-input" t-model="p.bValidado"/>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-primary" t-on-click="() => this.guardarParte(p)">Guardar</button>
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+        </div>
+    </t>
+</templates>

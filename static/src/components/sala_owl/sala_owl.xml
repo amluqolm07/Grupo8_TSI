@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="RRHH_UPO.SalaOwl">
+        <div class="p-4 o_action">
+            <h3 class="mb-3">Disponibilidad de Salas en Tiempo Real</h3>
+            <div class="row g-3">
+                <t t-foreach="state.salas" t-as="sala" t-key="sala.id">
+                    <div class="col-md-4">
+                        <div class="card p-3 border-start border-4"
+                             t-att-class="sala.sEstado === 'disponible' ? 'border-success' : 'border-warning'">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="mb-0" t-esc="sala.name"/>
+                                <span class="badge bg-secondary">Planta <t t-esc="sala.iPlanta"/></span>
+                            </div>
+                            <p class="mb-2 small text-muted">
+                                Aula <t t-esc="sala.iNumero"/> · Aforo: <strong t-esc="sala.iAforo"/> pers. · <t t-esc="sala.fSuperficie"/> m²
+                            </p>
+                            <select class="form-select form-select-sm" t-on-change="(ev) => this.cambiarEstadoSala(sala, ev)">
+                                <option value="" t-att-selected="!sala.sEstado">Sin estado</option>
+                                <option value="disponible" t-att-selected="sala.sEstado === 'disponible'">Disponible</option>
+                                <option value="ocupada" t-att-selected="sala.sEstado === 'ocupada'">Ocupada</option>
+                                <option value="mantenimiento" t-att-selected="sala.sEstado === 'mantenimiento'">Mantenimiento</option>
+                            </select>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

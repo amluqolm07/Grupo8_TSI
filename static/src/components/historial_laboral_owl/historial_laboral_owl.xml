@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="rrhh_upo.HistorialLaboralOwl" owl="1">
+        <div class="historial_laboral_owl-container">
+
+            <div class="row mx-2 mt-3">
+                <div class="col-lg-6">
+                    <button
+                        class="btn btn-primary"
+                        data-bs-toggle="modal"
+                        data-bs-target="#historialModal"
+                        t-on-click="addRegistro"
+                    >
+                        Nuevo
+                    </button>
+                </div>
+                <div class="col-lg-6">
+                    <div class="input-group">
+                        <input
+                            type="text"
+                            class="form-control"
+                            placeholder="Buscar por ID..."
+                            t-ref="search-input"
+                            t-on-keyup="searchRegistros"
+                        />
+                        <button class="btn btn-outline-primary" t-on-click="searchRegistros">
+                            Buscar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row m-2">
+                <div class="col">
+                    <table class="table table-striped table-hover border">
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Sueldo</th>
+                                <th scope="col"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="state.registroList" t-as="registro" t-key="registro.id">
+                                <td>
+                                    <span t-esc="registro.name"/>
+                                </td>
+                                <td>
+                                    <input
+                                        type="number"
+                                        step="10"
+                                        min="0.01"
+                                        class="form-control"
+                                        t-att-value="registro.fSueldo"
+                                        t-on-change="(e) => this.updateSueldo(e, registro)"
+                                    />
+                                </td>
+                                <td>
+                                    <button
+                                        class="btn btn-success me-2"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#historialModal"
+                                        t-on-click="() => this.editRegistro(registro)"
+                                    >
+                                        Editar
+                                    </button>
+                                    <button
+                                        class="btn btn-danger"
+                                        t-on-click="() => this.deleteRegistro(registro)"
+                                    >
+                                        Eliminar
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div
+                class="modal fade"
+                id="historialModal"
+                tabindex="-1"
+                aria-labelledby="historialModalLabel"
+                aria-hidden="true"
+            >
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="historialModalLabel">Historial laboral</h1>
+                            <button
+                                type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Close"
+                            ></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="mb-3 row">
+                                <label class="col-sm-3 col-form-label">ID (7 car.)</label>
+                                <div class="col-sm-9">
+                                    <input
+                                        type="text"
+                                        maxlength="7"
+                                        class="form-control"
+                                        id="hist_name"
+                                        t-model="state.registro.name"
+                                    />
+                                </div>
+                            </div>
+
+                            <div class="mb-3 row">
+                                <label class="col-sm-3 col-form-label">Sueldo</label>
+                                <div class="col-sm-9">
+                                    <input
+                                        type="number"
+                                        step="10"
+                                        min="0.01"
+                                        class="form-control"
+                                        id="hist_sueldo"
+                                        t-model="state.registro.fSueldo"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button
+                                type="button"
+                                class="btn btn-secondary"
+                                data-bs-dismiss="modal"
+                            >
+                                Cerrar
+                            </button>
+                            <button
+                                type="button"
+                                class="btn btn-primary"
+                                t-on-click="saveRegistro"
+                            >
+                                Guardar cambios
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </t>
+</templates>

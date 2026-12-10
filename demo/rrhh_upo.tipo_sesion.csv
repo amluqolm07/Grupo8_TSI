@@ -2,3 +2,5 @@ id,name,sDescripcion,bAsistencia_obligatoria,iAforo_recomendado,sModalidad
 tipo_sesion_0,Clase magistral,Sesion teorica ordinaria en aula asignada,False,60,presencial
 tipo_sesion_1,Seminario practico,Sesion practica en grupo reducido con participacion activa,True,25,presencial
 tipo_sesion_2,Tutoria grupal,Sesion de resolucion de dudas en formato hibrido,False,30,mixta
+tipo_sesion_3,Taller formativo,Dinamica practica sobre herramientas de RRHH,True,20,presencial
+tipo_sesion_4,Webinar interno,Jornada informativa retransmitida en remoto,False,100,telematica

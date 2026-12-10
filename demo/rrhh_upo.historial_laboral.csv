@@ -1,4 +1,9 @@
 id,name,dFecha_inicio,sPuesto,sRol,fSueldo,dFecha_fin,sMotivo_cambio
-hist_0,"Hist 0",2023-01-01,personal tecnico,Junior,25000.0,2023-12-31,"Promocion interna a otro departamento"
-hist_1,"Hist 1",2022-06-15,pdi,Titular,42000.0,2023-06-15,"Fin de contrato temporal"
-hist_2,"Hist 2",2024-03-01,empleado externo,Consultor,30000.0,2024-12-31,"Demasiados días de baja"
+hist_0,Hist 0,2023-01-01,personal tecnico,Junior,25000.0,2023-12-31,Promocion interna a otro departamento
+hist_1,Hist 1,2022-06-15,pdi,Titular,42000.0,2023-06-15,Fin de contrato temporal
+hist_2,Hist 2,2024-03-01,empleado externo,Consultor,30000.0,2024-12-31,Demasiados dias de baja
+hist_3,Hist 3,2024-01-10,rrhh,Tecnico RRHH,28500.0,,
+hist_4,Hist 4,2021-09-01,pdi,Asociado,22000.0,2024-08-31,Finalizacion de periodo academico
+hist_5,Hist 5,2025-01-15,personal tecnico,Especialista,31000.0,,
+hist_6,Hist 6,2023-05-01,empleado externo,Analista,27500.0,2024-04-30,Cambio de proveedor de servicios
+hist_7,Hist 7,2024-06-01,rrhh,Coordinador,36000.0,,

@@ -1,4 +1,8 @@
 id,name,dFecha_hora_entrada,sMetodo_validacion,bValidado,dFecha_hora_salida,sIncidencias,fHoras_trabajadas
-parte_0,"Parte 0","2025-09-20 08:00:00",firma digital,True,"2025-09-20 16:00:00",Ninguna,8.0
-parte_1,"Parte 1","2025-09-21 09:00:00",firma biometrica,False,"2025-09-21 17:30:00","Olvido de fichaje de salida registrado tarde",8.5
-parte_2,"Parte 2","2025-09-22 08:30:00",firma manuscrita,True,"2025-09-22 14:30:00","Salida anticipada justificada",6.0
+parte_0,Parte 0,2025-09-20 08:00:00,firma digital,True,2025-09-20 16:00:00,Ninguna,8.0
+parte_1,Parte 1,2025-09-21 09:00:00,firma biometrica,False,2025-09-21 17:30:00,Olvido de fichaje de salida registrado tarde,8.5
+parte_2,Parte 2,2025-09-22 08:30:00,firma manuscrita,True,2025-09-22 14:30:00,Salida anticipada justificada,6.0
+parte_3,Parte 3,2025-09-23 08:00:00,firma digital,True,2025-09-23 16:00:00,Jornada ordinaria completa,8.0
+parte_4,Parte 4,2025-09-24 08:15:00,firma biometrica,False,2025-09-24 15:45:00,Pendiente de revision por jefatura,7.5
+parte_5,Parte 5,2025-09-25 08:00:00,firma digital,True,2025-09-25 16:30:00,Media hora extra autorizada,8.5
+parte_6,Parte 6,2025-09-26 08:30:00,firma manuscrita,True,2025-09-26 14:00:00,Turno de manana completado,5.5

@@ -1,4 +1,11 @@
 id,name,fDuracion,sMotivo,dFecha_hora_cita,sMedio_concertada,dFecha_hora_agendada,sEstado,sConclusion,tipo_cita_id/id,sala_id/id
-cita_0,"Cita 0",0.5,"Revision de expediente","2025-09-20 14:00:00",email,"2025-09-18 08:00:00",pendiente,"Pendiente de confirmacion",tipo_cita_1,sala_1
-cita_1,"Cita 1",1.0,"Consulta de nomina","2025-09-20 15:00:00",telefono,"2025-09-19 09:15:00",finalizada,"Resuelto satisfactoriamente",tipo_cita_2,sala_2
-cita_2,"Cita 2",1.5,"Entrevista de evaluacion","2025-09-21 09:00:00",presencial,"2025-09-20 11:00:00",cancelada,"Cancelado por indisponibilidad",tipo_cita_3,sala_3
+cita_0,Cita 0,0.5,Revision de expediente,2025-09-20 14:00:00,email,2025-09-18 08:00:00,pendiente,Pendiente de confirmacion,tipo_cita_1,sala_1
+cita_1,Cita 1,1.0,Consulta de nomina,2025-09-20 15:00:00,telefono,2025-09-19 09:15:00,finalizada,Resuelto satisfactoriamente,tipo_cita_2,sala_2
+cita_2,Cita 2,1.5,Entrevista de evaluacion,2025-09-21 09:00:00,presencial,2025-09-20 11:00:00,cancelada,Cancelado por indisponibilidad,tipo_cita_3,sala_3
+cita_3,Cita 3,0.5,Aclaracion de trienios,2025-09-22 10:30:00,email,2025-09-19 12:00:00,finalizada,Certificado entregado al solicitante,tipo_cita_2,sala_4
+cita_4,Cita 4,0.75,Orientacion de carrera,2025-09-22 12:00:00,presencial,2025-09-20 09:00:00,pendiente,,tipo_cita_4,sala_8
+cita_5,Cita 5,0.5,Solicitud de permiso,2025-09-23 10:00:00,telefono,2025-09-21 10:00:00,finalizada,Permiso tramitado en sistema,tipo_cita_3,sala_1
+cita_6,Cita 6,1.0,Revision de anexo laboral,2025-09-23 16:00:00,presencial,2025-09-21 15:30:00,pendiente,Pendiente de firma,tipo_cita_5,sala_7
+cita_7,Cita 7,0.5,Tutoria de incorporacion,2025-09-24 11:00:00,email,2025-09-22 08:45:00,finalizada,Bienvenida y entrega de guia realizada,tipo_cita_1,sala_4
+cita_8,Cita 8,0.75,Consulta de movilidad,2025-09-24 15:30:00,telefono,2025-09-22 14:00:00,cancelada,Reprogramada para la semana siguiente,tipo_cita_4,sala_8
+cita_9,Cita 9,1.0,Cierre de expediente,2025-09-25 10:00:00,presencial,2025-09-23 09:00:00,finalizada,Documentacion archivada sin incidencias,tipo_cita_5,sala_11

@@ -1,14 +1,55 @@
 <odoo>
+    <record id="action_rrhh_upo_cita_owl_js" model="ir.actions.client">
+        <field name="name">Citas OWL</field>
+        <field name="tag">rrhh_upo.cita_owl_action</field>
+    </record>
+
+    <record id="action_rrhh_upo_entrevista_owl_js" model="ir.actions.client">
+        <field name="name">Entrevistas OWL</field>
+        <field name="tag">rrhh_upo.entrevista_owl_action</field>
+    </record>
+
+    <record id="action_rrhh_upo_sesion_owl_js" model="ir.actions.client">
+        <field name="name">Sesiones OWL</field>
+        <field name="tag">rrhh_upo.sesion_owl_action</field>
+    </record>
+
+    <record id="action_rrhh_upo_historial_laboral_owl_js" model="ir.actions.client">
+        <field name="name">Historial Laboral OWL</field>
+        <field name="tag">rrhh_upo.action_HistorialLaboralOwl_js</field>
+    </record>
+
+    <record id="action_rrhh_upo_sala_owl_js" model="ir.actions.client">
+        <field name="name">Salas OWL</field>
+        <field name="tag">rrhh_upo.sala_owl_action</field>
+    </record>
+
+    <record id="action_rrhh_upo_parte_horario_owl_js" model="ir.actions.client">
+        <field name="name">Partes Horarios OWL</field>
+        <field name="tag">rrhh_upo.parte_horario_owl_action</field>
+    </record>
+
     <menuitem name="RRHH UPO" id="main_rrhh_upo_menu" groups="group_rrhh_manager"/>
     <menuitem name="Gestión" id="rrhh_upo_menu" groups="group_rrhh_manager" parent="main_rrhh_upo_menu"/>
 
-    
     <menuitem name="Citas" id="cita_menu" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_cita"/>
+    <menuitem name="Citas OWL" id="menu_rrhh_upo_cita_owl" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_cita_owl_js"/>
+
     <menuitem name="Entrevistas" id="entrevista_menu" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_entrevista"/>
+    <menuitem name="Entrevistas OWL" id="menu_rrhh_upo_entrevista_owl" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_entrevista_owl_js"/>
+
     <menuitem name="Sesiones" id="sesion_menu" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_sesion"/>
+    <menuitem name="Sesiones OWL" id="menu_rrhh_upo_sesion_owl" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_sesion_owl_js"/>
+
     <menuitem name="Historial Laboral" id="historial_laboral_menu" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_historial_laboral"/>
+    <menuitem name="Historial Laboral OWL" id="menu_rrhh_upo_historial_laboral_owl" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_historial_laboral_owl_js"/>
+
     <menuitem name="Salas" id="sala_menu" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_sala"/>
+    <menuitem name="Salas OWL" id="menu_rrhh_upo_sala_owl" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_sala_owl_js"/>
+
     <menuitem name="Partes Horarios" id="parte_horario_menu" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_parte_horario"/>
+    <menuitem name="Partes Horarios OWL" id="menu_rrhh_upo_parte_horario_owl" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_parte_horario_owl_js"/>
+
     <menuitem name="Tipos de Cita" id="tipo_cita_menu" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_tipo_cita"/>
     <menuitem name="Tipos de Entrevista" id="tipo_entrevista_menu" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_tipo_entrevista"/>
     <menuitem name="Tipos de Sala" id="tipo_sala_menu" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_tipo_sala"/>

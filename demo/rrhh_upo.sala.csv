@@ -1,4 +1,13 @@
 id,name,iNumero,iPlanta,iAforo,fSuperficie,fAltura,fHora_apertura,fHora_cierre,sEstado,tipo_sala_id/id
-sala_1,"Sala 01",101,1,25,40.5,3.0,8.0,21.0,disponible,tipo_reunion
-sala_2,"Sala 02",102,1,10,20.0,2.8,8.5,20.0,ocupada,tipo_entrevista
-sala_3,"Sala 03",201,2,50,85.0,3.5,9.0,22.0,disponible,tipo_conferencia
+sala_1,Sala 01,101,1,25,40.5,3.0,8.0,21.0,disponible,tipo_reunion
+sala_2,Sala 02,102,1,10,20.0,2.8,8.5,20.0,ocupada,tipo_entrevista
+sala_3,Sala 03,201,2,50,85.0,3.5,9.0,22.0,disponible,tipo_conferencia
+sala_4,Sala 04,103,1,15,30.0,2.9,8.0,20.0,disponible,tipo_reunion
+sala_5,Sala 05,104,1,8,16.5,2.7,9.0,19.0,mantenimiento,tipo_entrevista
+sala_6,Sala 06,202,2,80,130.0,3.8,8.0,22.0,disponible,tipo_conferencia
+sala_7,Sala 07,203,2,20,35.0,3.1,8.5,21.0,ocupada,tipo_reunion
+sala_8,Sala 08,204,2,12,22.0,3.0,9.0,20.0,disponible,tipo_entrevista
+sala_9,Sala 09,301,3,120,190.0,4.0,8.0,22.0,disponible,tipo_conferencia
+sala_10,Sala 10,302,3,16,28.0,3.0,8.5,21.0,mantenimiento,tipo_reunion
+sala_11,Sala 11,105,1,18,32.0,3.0,8.0,20.5,disponible,tipo_seminario
+sala_12,Sala 12,205,2,35,60.0,3.2,8.5,21.5,disponible,tipo_seminario

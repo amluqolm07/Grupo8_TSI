@@ -1,4 +1,14 @@
 id,name,dFecha_hora_inicio,fDuracion,sIncidencias,iAsistentes_previstos,iAsistentes_reales,bGrabada,sEstado,sala_id/id,tipo_sesion_id/id
-ses_0,"Ses 0","2025-09-20 09:00:00",1.0,"Sin incidencias",30,28,True,finalizada,sala_1,tipo_sesion_0
-ses_1,"Ses 1","2025-09-20 11:00:00",2.0,"Retraso de 10 minutos del ponente",25,25,False,finalizada,sala_2,tipo_sesion_1
-ses_2,"Ses 2","2025-09-21 14:00:00",1.5,"Problemas con el proyector",40,35,True,pendiente,sala_3,tipo_sesion_2
+ses_0,Ses 0,2025-09-20 09:00:00,1.0,Sin incidencias,30,28,True,finalizada,sala_1,tipo_sesion_0
+ses_1,Ses 1,2025-09-20 11:00:00,2.0,Retraso de 10 minutos del ponente,25,25,False,finalizada,sala_2,tipo_sesion_1
+ses_2,Ses 2,2025-09-21 14:00:00,1.5,Problemas con el proyector,40,35,True,pendiente,sala_3,tipo_sesion_2
+ses_3,Ses 3,2025-09-21 17:00:00,2.0,Sin incidencias,30,29,True,finalizada,sala_1,tipo_sesion_0
+ses_4,Ses 4,2025-09-22 10:00:00,3.0,Cambio de aula por aforo,50,48,True,finalizada,sala_3,tipo_sesion_1
+ses_5,Ses 5,2025-09-22 16:00:00,1.0,Baja asistencia por solapamiento,20,11,True,finalizada,sala_2,tipo_sesion_2
+ses_6,Ses 6,2025-09-23 09:30:00,2.5,Sin incidencias,35,34,True,finalizada,sala_3,tipo_sesion_0
+ses_7,Ses 7,2025-09-23 12:30:00,1.5,Pendiente confirmar ponente,25,0,False,pendiente,sala_1,tipo_sesion_1
+ses_8,Ses 8,2025-09-24 10:00:00,2.0,Sin incidencias,40,38,True,finalizada,sala_3,tipo_sesion_2
+ses_9,Ses 9,2025-09-24 17:30:00,1.5,Cancelada por falta de quorum,30,0,False,cancelada,sala_2,tipo_sesion_0
+ses_10,Ses 10,2025-09-25 09:30:00,1.5,Sin incidencias,20,19,True,finalizada,sala_11,tipo_sesion_3
+ses_11,Ses 11,2025-09-25 12:00:00,1.0,Conexion estable,80,72,True,finalizada,sala_6,tipo_sesion_4
+ses_12,Ses 12,2025-09-26 10:00:00,2.0,Programada para cierre de mes,35,0,False,pendiente,sala_12,tipo_sesion_1

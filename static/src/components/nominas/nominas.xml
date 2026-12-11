@@ -1,0 +1,264 @@
+
+<templates xml:space="preserve">
+    <t t-name="rrhh_upo.NominasComponent" owl="1">
+
+        <div class="NominasComponent-container">
+
+            <div class="row mx-2 mt-3">
+                <div class="col-lg-6">
+                    <h3>Gestión de nóminas</h3>
+
+                    <button class="btn btn-primary"
+                            data-bs-toggle="modal"
+                            data-bs-target="#nominaModal"
+                            t-on-click="addNomina">
+                        Nueva nómina
+                    </button>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="input-group">
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Buscar por referencia..."
+                               t-ref="search-input"
+                               t-on-keyup="searchNominas"/>
+
+                        <button class="btn btn-outline-primary"
+                                t-on-click="searchNominas">
+                            Buscar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row m-2">
+                <div class="col">
+                    <table class="table table-striped table-hover border">
+
+                        <thead>
+                            <tr>
+                                <th>Referencia</th>
+                                <th>Contrato</th>
+                                <th>Mes</th>
+                                <th>Año</th>
+                                <th>Bruto</th>
+                                <th>Deducciones</th>
+                                <th>Neto</th>
+                                <th>Emisión</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr t-foreach="state.nominaList"
+                                t-as="nomina"
+                                t-key="nomina.id">
+
+                                <td>
+                                    <span t-esc="nomina.name"/>
+                                </td>
+
+                                <td>
+                                    <span t-if="nomina.contrato_id"
+                                          t-esc="nomina.contrato_id[1]"/>
+                                </td>
+
+                                <td>
+                                    <span t-esc="nomina.sPeriodoMes"/>
+                                </td>
+
+                                <td>
+                                    <span t-esc="nomina.iPeriodoAnio"/>
+                                </td>
+
+                                <td>
+                                    <span t-esc="nomina.fSalarioBruto"/>
+                                </td>
+
+                                <td>
+                                    <span t-esc="nomina.fTotalDeducciones"/>
+                                </td>
+
+                                <td>
+                                    <span t-esc="nomina.fSalarioNeto"/>
+                                </td>
+
+                                <td>
+                                    <span t-esc="nomina.dFechaEmision"/>
+                                </td>
+
+                                <td>
+                                    <span t-if="nomina.bEmitida"
+                                          class="badge bg-success">
+                                        Emitida
+                                    </span>
+
+                                    <span t-else=""
+                                          class="badge bg-secondary">
+                                        Borrador
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <button class="btn btn-success me-2"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#nominaModal"
+                                            t-on-click="() => this.editNomina(nomina)">
+                                        Editar
+                                    </button>
+
+                                    <button class="btn btn-danger"
+                                            t-on-click="() => this.deleteNomina(nomina)">
+                                        Eliminar
+                                    </button>
+                                </td>
+
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+
+            <div class="modal fade"
+                 id="nominaModal"
+                 tabindex="-1"
+                 aria-hidden="true">
+
+                <div class="modal-dialog">
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <h5 class="modal-title">
+                                <t t-if="state.isEdit">
+                                    Editar nómina
+                                </t>
+                                <t t-else="">
+                                    Nueva nómina
+                                </t>
+                            </h5>
+
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="modal"
+                                    aria-label="Close"/>
+                        </div>
+
+                        <div class="modal-body">
+
+                            <div class="mb-3">
+                                <label class="form-label">Contrato</label>
+
+                                <select class="form-select"
+                                        t-model="state.nomina.contrato_id">
+
+                                    <option value="">
+                                        Selecciona un contrato
+                                    </option>
+
+                                    <option t-foreach="state.contratoList"
+                                            t-as="contrato"
+                                            t-key="contrato.id"
+                                            t-att-value="contrato.id">
+                                        <t t-esc="contrato.name"/>
+                                    </option>
+
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Mes</label>
+
+                                <select class="form-select"
+                                        t-model="state.nomina.sPeriodoMes">
+
+                                    <option value="">Selecciona un mes</option>
+                                    <option value="enero">Enero</option>
+                                    <option value="febrero">Febrero</option>
+                                    <option value="marzo">Marzo</option>
+                                    <option value="abril">Abril</option>
+                                    <option value="mayo">Mayo</option>
+                                    <option value="junio">Junio</option>
+                                    <option value="julio">Julio</option>
+                                    <option value="agosto">Agosto</option>
+                                    <option value="septiembre">Septiembre</option>
+                                    <option value="octubre">Octubre</option>
+                                    <option value="noviembre">Noviembre</option>
+                                    <option value="diciembre">Diciembre</option>
+
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Año</label>
+
+                                <input type="number"
+                                       class="form-control"
+                                       min="1997"
+                                       t-model="state.nomina.iPeriodoAnio"/>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Salario bruto</label>
+
+                                <input type="number"
+                                       step="0.01"
+                                       min="0"
+                                       class="form-control"
+                                       t-model="state.nomina.fSalarioBruto"/>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Fecha de emisión</label>
+
+                                <input type="datetime-local"
+                                       class="form-control"
+                                       t-model="state.nomina.dFechaEmision"/>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input type="checkbox"
+                                       class="form-check-input"
+                                       id="nominaEmitida"
+                                       t-model="state.nomina.bEmitida"/>
+
+                                <label class="form-check-label"
+                                       for="nominaEmitida">
+                                    Nómina emitida
+                                </label>
+                            </div>
+
+                            <div class="alert alert-info">
+                                Para emitir una nómina debe tener al menos
+                                un concepto asociado. Puedes añadirlo desde
+                                el menú Conceptos.
+                            </div>
+
+                        </div>
+
+                        <div class="modal-footer">
+
+                            <button type="button"
+                                    class="btn btn-secondary"
+                                    data-bs-dismiss="modal">
+                                Cerrar
+                            </button>
+
+                            <button type="button"
+                                    class="btn btn-primary"
+                                    t-on-click="saveNomina">
+                                Guardar nómina
+                            </button>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </t>
+</templates>

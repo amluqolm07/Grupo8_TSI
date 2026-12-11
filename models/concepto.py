@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api
-###
+from odoo.exceptions import UserError
 
 class Concepto(models.Model):
     _name = 'rrhh_upo.concepto'
@@ -11,7 +11,7 @@ class Concepto(models.Model):
     #Autocalculado 
     name = fields.Char(string='Nombre del concepto',compute='generador_nombre_concepto',store=True)
     sNombre = fields.Char(string='Nombre', size=30, required=True, help='Escribe un nombre para el concepto')
-    sDescripcion = fields.Text()
+    sDescripcion = fields.Text(string='Descripción')
     #Esto solo se usa si el tipo de concepto no tiene porcentaje. Por defecto va a 0
     fImporteFijo = fields.Float(string='Importe fijo', default=0.0)
     #Autocalculado
@@ -60,3 +60,17 @@ class Concepto(models.Model):
                 record.name = f'{record.nomina_id.name} - {record.sNombre}'
             else:
                 record.name = False
+
+    def action_print_concepto(self):
+              self.ensure_one()
+              report = self.env.ref('rrhh_upo.action_concepto_report', raise_if_not_found=False)
+              if not report:
+                   report = self.env['ir.actions.report'].search(
+                        [('report_name', '=', 'rrhh_upo.concepto_template')], limit=1
+                   )
+              if not report:
+                   raise UserError(
+                        "No se encontró la acción de informe 'rrhh_upo.action_concepto_report' "
+                        "ni un reporte con report_name='rrhh_upo.concepto_template'."
+                   )
+              return report.report_action(self)

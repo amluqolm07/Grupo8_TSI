@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api
+from odoo.exceptions import UserError
 from datetime import date
-####
 
 class Nomina(models.Model):
     _name = 'rrhh_upo.nomina'
@@ -19,12 +19,12 @@ class Nomina(models.Model):
         ('octubre', 'Octubre'), ('noviembre', 'Noviembre'), ('diciembre', 'Diciembre'),
     ], string='Mes',required=True)
     iPeriodoAnio = fields.Integer(string='Año',required=True, help="Introduce el periodo del año")
-    fSalarioBruto = fields.Float(string='Salario bruto', required=True, help="Introduce el salario bruto")
-    dFechaEmision = fields.Datetime(string='Fecha de emisión', required=True, help="Introduce la fecha de emisión")
+    fSalarioBruto = fields.Float(string='Bruto', required=True, help="Introduce el salario bruto")
+    dFechaEmision = fields.Datetime(string='Emisión', required=True, help="Introduce la fecha de emisión")
     #Autocalculado
-    fTotalDeducciones = fields.Float(string='Total deducciones', compute='calcular_importe',store=True)
+    fTotalDeducciones = fields.Float(string='Deducciones', compute='calcular_importe',store=True)
     #Autocalculado
-    fSalarioNeto = fields.Float(string='Salario neto', compute='calcular_importe',store=True)
+    fSalarioNeto = fields.Float(string='Neto', compute='calcular_importe',store=True)
     #True = "Emitida", por defecto la nomina esta en False = "Borrador"
     bEmitida = fields.Boolean(string='Emitida', default=False)
     
@@ -92,10 +92,17 @@ class Nomina(models.Model):
             fecha = record.dFechaEmision
             record.name = f'{referencia} - {fecha}'
 
-    #Lo pongo como refuerzo de la validacion de salario bruto
-    @api.onchange('fSalarioBruto')
-    def onchange_salario_bruto(self):
-        if self.fSalarioBruto <= 0:
-            return {
-            'warning': {'title': 'Salario incorrecto','message': 'El salario bruto debe ser mayor que 0.'}
-        }
+    #Informe Nomina
+    def action_print_nomina(self):
+                      self.ensure_one()
+                      report = self.env.ref('rrhh_upo.action_nomina_report', raise_if_not_found=False)
+                      if not report:
+                           report = self.env['ir.actions.report'].search(
+                                [('report_name', '=', 'rrhh_upo.nomina_template')], limit=1
+                           )
+                      if not report:
+                           raise UserError(
+                                "No se encontró la acción de informe 'rrhh_upo.action_nomina_report' "
+                                "ni un reporte con report_name='rrhh_upo.nomina_template'."
+                           )
+                      return report.report_action(self)

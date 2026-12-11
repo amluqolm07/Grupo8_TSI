@@ -1,0 +1,189 @@
+<templates xml:space="preserve">
+    <t t-name="rrhh_upo.EventosComponent" owl="1">
+
+        <div class="EventosComponent-container">
+
+            <div class="row mx-2 mt-3">
+                <div class="col-lg-6">
+                    <h3>Gestión de eventos</h3>
+
+                    <button class="btn btn-primary"
+                            data-bs-toggle="modal"
+                            data-bs-target="#eventoModal"
+                            t-on-click="addEvento">
+                        Nuevo evento
+                    </button>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="input-group">
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Buscar por título o ubicación..."
+                               t-ref="search-input"
+                               t-on-keyup="searchEventos"/>
+
+                        <button class="btn btn-outline-primary"
+                                t-on-click="searchEventos">
+                            Buscar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row m-2">
+                <div class="col">
+                    <table class="table table-striped table-hover border">
+
+                        <thead>
+                            <tr>
+                                <th>Identificador</th>
+                                <th>Título</th>
+                                <th>Fecha de inicio</th>
+                                <th>Fecha de finalización</th>
+                                <th>Ubicación</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr t-foreach="state.eventoList"
+                                t-as="evento"
+                                t-key="evento.id">
+
+                                <td>
+                                    <span t-esc="evento.name"/>
+                                </td>
+
+                                <td>
+                                    <span t-esc="evento.sTitulo"/>
+                                </td>
+
+                                <td>
+                                    <span t-esc="evento.dFechaInicio"/>
+                                </td>
+
+                                <td>
+                                    <span t-esc="evento.dFechaFin"/>
+                                </td>
+
+                                <td>
+                                    <span t-esc="evento.sUbicacion"/>
+                                </td>
+
+                                <td>
+                                    <button class="btn btn-success me-2"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#eventoModal"
+                                            t-on-click="() => this.editEvento(evento)">
+                                        Editar
+                                    </button>
+
+                                    <button class="btn btn-danger"
+                                            t-on-click="() => this.deleteEvento(evento)">
+                                        Eliminar
+                                    </button>
+                                </td>
+
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+
+            <div class="modal fade"
+                 id="eventoModal"
+                 tabindex="-1"
+                 aria-hidden="true">
+
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <h5 class="modal-title">
+                                <t t-if="state.isEdit">
+                                    Editar evento
+                                </t>
+
+                                <t t-else="">
+                                    Nuevo evento
+                                </t>
+                            </h5>
+
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="modal"
+                                    aria-label="Close"/>
+                        </div>
+
+                        <div class="modal-body">
+
+                            <div class="mb-3">
+                                <label class="form-label">Título</label>
+
+                                <input type="text"
+                                       class="form-control"
+                                       maxlength="30"
+                                       t-model="state.evento.sTitulo"/>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Ubicación</label>
+
+                                <input type="text"
+                                       class="form-control"
+                                       maxlength="30"
+                                       t-model="state.evento.sUbicacion"/>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Fecha de inicio</label>
+
+                                <input type="datetime-local"
+                                       class="form-control"
+                                       t-model="state.evento.dFechaInicio"/>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Fecha de finalización</label>
+
+                                <input type="datetime-local"
+                                       class="form-control"
+                                       t-model="state.evento.dFechaFin"/>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Descripción</label>
+
+                                <textarea class="form-control"
+                                          rows="4"
+                                          t-model="state.evento.sDescripcion"/>
+                            </div>
+
+                        </div>
+
+                        <div class="modal-footer">
+
+                            <button type="button"
+                                    class="btn btn-secondary"
+                                    data-bs-dismiss="modal">
+                                Cerrar
+                            </button>
+
+                            <button type="button"
+                                    class="btn btn-primary"
+                                    t-on-click="saveEvento">
+                                Guardar evento
+                            </button>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </t>
+</templates>

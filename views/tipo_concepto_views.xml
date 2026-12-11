@@ -4,6 +4,9 @@
     <field name="model">rrhh_upo.tipo_concepto</field>
     <field name="arch" type="xml">
       <form string="Tipo de Concepto">
+      <header>
+        <button name="action_print_tipo_concepto" string="Imprimir tipo de concepto (PDF)" type="object" class="btn-primary"/>
+      </header>
         <sheet layout="auto">
           <group>
             <field name="name" />

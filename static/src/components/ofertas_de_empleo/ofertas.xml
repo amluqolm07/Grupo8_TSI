@@ -1,0 +1,224 @@
+<templates xml:space="preserve">
+    <t t-name="rrhh_upo.OfertasEmpleoComponent" owl="1">
+
+        <div class="OfertasEmpleoComponent-container">
+
+            <div class="row mx-2 mt-3">
+                <div class="col-lg-6">
+                    <h3>Gestión de ofertas de empleo</h3>
+
+                    <button class="btn btn-primary"
+                            data-bs-toggle="modal"
+                            data-bs-target="#ofertaModal"
+                            t-on-click="addOferta">
+                        Nueva oferta
+                    </button>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="input-group">
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Buscar por referencia o puesto..."
+                               t-ref="search-input"
+                               t-on-keyup="searchOfertas"/>
+
+                        <button class="btn btn-outline-primary"
+                                t-on-click="searchOfertas">
+                            Buscar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row m-2">
+                <div class="col">
+                    <table class="table table-striped table-hover border">
+
+                        <thead>
+                            <tr>
+                                <th>Referencia</th>
+                                <th>Puesto</th>
+                                <th>Publicación</th>
+                                <th>Fecha límite</th>
+                                <th>Vacantes</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr t-foreach="state.ofertaList"
+                                t-as="oferta"
+                                t-key="oferta.id">
+
+                                <td>
+                                    <span t-esc="oferta.name"/>
+                                </td>
+
+                                <td>
+                                    <span t-esc="oferta.sNombrePuesto"/>
+                                </td>
+
+                                <td>
+                                    <span t-esc="oferta.dFechaPublicacion"/>
+                                </td>
+
+                                <td>
+                                    <span t-esc="oferta.dFechaLimite"/>
+                                </td>
+
+                                <td>
+                                    <span t-esc="oferta.iVacantes"/>
+                                </td>
+
+                                <td>
+                                    <span t-if="oferta.bPublicada"
+                                          class="badge bg-success">
+                                        Publicada
+                                    </span>
+
+                                    <span t-else=""
+                                          class="badge bg-secondary">
+                                        Borrador
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <button class="btn btn-success me-2"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#ofertaModal"
+                                            t-on-click="() => this.editOferta(oferta)">
+                                        Editar
+                                    </button>
+
+                                    <button class="btn btn-danger"
+                                            t-on-click="() => this.deleteOferta(oferta)">
+                                        Eliminar
+                                    </button>
+                                </td>
+
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+
+            <div class="modal fade"
+                 id="ofertaModal"
+                 tabindex="-1"
+                 aria-hidden="true">
+
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <h5 class="modal-title">
+                                <t t-if="state.isEdit">
+                                    Editar oferta de empleo
+                                </t>
+
+                                <t t-else="">
+                                    Nueva oferta de empleo
+                                </t>
+                            </h5>
+
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="modal"
+                                    aria-label="Close"/>
+                        </div>
+
+                        <div class="modal-body">
+
+                            <div class="mb-3">
+                                <label class="form-label">Referencia</label>
+
+                                <input type="text"
+                                       class="form-control"
+                                       maxlength="10"
+                                       t-model="state.oferta.name"/>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Nombre del puesto</label>
+
+                                <input type="text"
+                                       class="form-control"
+                                       maxlength="20"
+                                       t-model="state.oferta.sNombrePuesto"/>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Descripción</label>
+
+                                <textarea class="form-control"
+                                          rows="3"
+                                          t-model="state.oferta.sDescripcion"/>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Fecha de publicación</label>
+
+                                <input type="datetime-local"
+                                       class="form-control"
+                                       t-model="state.oferta.dFechaPublicacion"/>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Fecha límite</label>
+
+                                <input type="datetime-local"
+                                       class="form-control"
+                                       t-model="state.oferta.dFechaLimite"/>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Número de vacantes</label>
+
+                                <input type="number"
+                                       min="1"
+                                       step="1"
+                                       class="form-control"
+                                       t-model="state.oferta.iVacantes"/>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input type="checkbox"
+                                       class="form-check-input"
+                                       id="ofertaPublicada"
+                                       t-model="state.oferta.bPublicada"/>
+
+                                <label class="form-check-label"
+                                       for="ofertaPublicada">
+                                    Oferta publicada
+                                </label>
+                            </div>
+
+                        </div>
+
+                        <div class="modal-footer">
+
+                            <button type="button"
+                                    class="btn btn-secondary"
+                                    data-bs-dismiss="modal">
+                                Cerrar
+                            </button>
+
+                            <button type="button"
+                                    class="btn btn-primary"
+                                    t-on-click="saveOferta">
+                                Guardar oferta
+                            </button>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </t>
+</templates>

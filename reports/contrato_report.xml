@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="contrato_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: Arial, sans-serif; color: #333;">
+
+                        <div style="background-color: #263b5e; color: white; padding: 18px; text-align: center; border-radius: 5px;">
+                            <h2 style="color: white; margin: 0;">INFORME DE CONTRATO</h2>
+                            <p style="margin: 5px 0 0 0;">Referencia: <span t-field="o.name"/></p>
+                        </div>
+
+                        <h3 style="color: #263b5e; border-bottom: 2px solid #263b5e; padding-bottom: 6px; margin-top: 25px;">
+                            Datos del contrato
+                        </h3>
+
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                            <tr style="background-color: #edf1f7;">
+                                <td style="padding: 10px; width: 35%;"><strong>Referencia</strong></td>
+                                <td style="padding: 10px;"><span t-field="o.name"/></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;"><strong>Fecha de inicio</strong></td>
+                                <td style="padding: 10px;"><span t-field="o.dFechaInicio"/></td>
+                            </tr>
+                            <tr style="background-color: #edf1f7;">
+                                <td style="padding: 10px;"><strong>Fecha de fin</strong></td>
+                                <td style="padding: 10px;">
+                                    <span t-if="o.dFechaFin" t-field="o.dFechaFin"/>
+                                    <span t-else="">Sin fecha de fin</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;"><strong>Estado</strong></td>
+                                <td style="padding: 10px;">
+                                    <span t-if="o.bActivo" style="color: #198754; font-weight: bold;">ACTIVO</span>
+                                    <span t-else="" style="color: #dc3545; font-weight: bold;">FINALIZADO</span>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <div style="background-color: #edf1f7; border-left: 4px solid #263b5e; padding: 15px; margin-top: 20px;">
+                            <strong style="color: #263b5e;">Salario base</strong>
+                            <h2 style="margin: 5px 0 0 0; color: #263b5e;">
+                                <span t-field="o.fSalarioBase"/> €
+                            </h2>
+                        </div>
+
+                        <h3 style="color: #263b5e; border-bottom: 2px solid #263b5e; padding-bottom: 6px; margin-top: 25px;">
+                            Tipo de contrato
+                        </h3>
+
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                            <tr style="background-color: #edf1f7;">
+                                <td style="padding: 10px; width: 35%;"><strong>Tipo</strong></td>
+                                <td style="padding: 10px;"><span t-field="o.tipo_contrato_id"/></td>
+                            </tr>
+                        </table>
+
+                        <p style="text-align: center; color: #888; font-size: 10px; margin-top: 35px;">
+                            Documento generado automáticamente por el sistema de Recursos Humanos.
+                        </p>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

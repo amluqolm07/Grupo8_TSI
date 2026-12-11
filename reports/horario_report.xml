@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="horario_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: Arial, sans-serif; color: #333;">
+                        <div style="background-color: #263b5e; color: white; padding: 18px; text-align: center; border-radius: 5px;">
+                            <h2 style="color: white; margin: 0;">INFORME DE HORARIO</h2>
+                            <p style="margin: 5px 0 0 0;"><span t-field="o.name"/></p>
+                        </div>
+
+                        <h3 style="color: #263b5e; border-bottom: 2px solid #263b5e; padding-bottom: 6px; margin-top: 25px;">
+                            Datos del horario
+                        </h3>
+
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                            <tr style="background-color: #edf1f7;">
+                                <td style="padding: 10px; width: 35%;"><strong>Nombre</strong></td>
+                                <td style="padding: 10px;"><span t-field="o.name"/></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;"><strong>Turno</strong></td>
+                                <td style="padding: 10px;"><span t-field="o.sTurno"/></td>
+                            </tr>
+                            <tr style="background-color: #edf1f7;">
+                                <td style="padding: 10px;"><strong>Hora de inicio</strong></td>
+                                <td style="padding: 10px;">
+                                    <t t-set="hora" t-value="int(o.fHoraInicio)"/>
+                                    <t t-set="minutos" t-value="int(round((o.fHoraInicio - hora) * 60))"/>
+                                    <span t-esc="'%02d:%02d' % (hora, minutos)"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;"><strong>Hora de finalización</strong></td>
+                                <td style="padding: 10px;">
+                                    <t t-set="hora" t-value="int(o.fHoraFin)"/>
+                                    <t t-set="minutos" t-value="int(round((o.fHoraFin - hora) * 60))"/>
+                                    <span t-esc="'%02d:%02d' % (hora, minutos)"/>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <h3 style="color: #263b5e; border-bottom: 2px solid #263b5e; padding-bottom: 6px; margin-top: 25px;">
+                            Jornada asociada
+                        </h3>
+
+                        <div style="background-color: #edf1f7; padding: 15px; margin-top: 10px;">
+                            <strong>Jornada:</strong>
+                            <span t-field="o.jornada_id"/>
+                        </div>
+
+                        <p style="text-align: center; color: #888; font-size: 10px; margin-top: 35px;">
+                            Documento generado automáticamente por el sistema de Recursos Humanos.
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

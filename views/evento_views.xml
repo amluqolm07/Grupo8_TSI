@@ -1,3 +1,76 @@
 <odoo>
-  
+  <record id="evento_form_view" model="ir.ui.view">
+    <field name="name">rrhh_upo.evento.form</field>
+    <field name="model">rrhh_upo.evento</field>
+    <field name="arch" type="xml">
+      <form string="Evento">
+      <header>
+        <button name="action_print_evento" string="Imprimir evento (PDF)" type="object" class="btn-primary"/>
+      </header> 
+        <sheet layout="auto">
+          <group>
+            <field name="name" />
+            <field name="sTitulo" />
+            <field name="dFechaInicio" />
+            <field name="dFechaFin" />
+            <field name="sDescripcion" />
+            <field name="sUbicacion" />
+            <field name="stand_ids" widget="one2many" />
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="evento_list_view" model="ir.ui.view">
+    <field name="name">rrhh_upo.evento.list</field>
+    <field name="model">rrhh_upo.evento</field>
+    <field name="arch" type="xml">
+      <list string="Eventos">
+            <field name="name" />
+            <field name="sTitulo" />
+            <field name="dFechaInicio" />
+            <field name="dFechaFin" />
+            <field name="sDescripcion" />
+            <field name="sUbicacion" />
+            <field name="stand_ids" widget="one2many" />
+      </list>
+    </field>
+  </record>
+
+<record id="evento_search_view" model="ir.ui.view">
+    <field name="name">rrhh_upo.evento.search</field>
+    <field name="model">rrhh_upo.evento</field>
+    <field name="arch" type="xml">
+      <search>
+            <field name="sTitulo"/>
+            <field name="sUbicacion"/>
+            <field name="dFechaInicio"/>
+        <filter name="filtro_eventos_futuros" string="Eventos futuros" domain="[('dFechaInicio','&gt;',context_today())]" />
+        <filter name="filtro_eventos_futuros" string="Eventos futuros" domain="[('dFechaFin','&lt;',context_today())]" />
+        <group expand="0" string="Agrupar por...">
+            <filter name="group_by_ubicacion" string="Ubicación" context="{'group_by':'sUbicacion'}" />
+            <filter name="group_by_fecha" string="Fecha de inicio" context="{'group_by':'dFechaInicio'}" />
+        </group>
+      </search>
+    </field>
+</record>
+
+
+
+  <record id="evento_list_action" model="ir.actions.act_window">
+    <field name="name">Evento</field>
+    <field name="res_model">rrhh_upo.evento</field>
+    <field name="search_view_id" ref="evento_search_view" />
+    <field name="view_mode">list,form</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">Añade el primer evento</p>
+    </field>
+  </record>
+
+
+  <record id="action_eventos_owl" model="ir.actions.client">
+    <field name="name">Gestión de eventos OWL</field>
+    <field name="tag">rrhh_upo.action_EventosComponent</field>
+</record>
 </odoo>

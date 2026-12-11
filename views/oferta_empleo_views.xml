@@ -1,3 +1,101 @@
 <odoo>
-  
+  <record id="oferta_empleo_form_view" model="ir.ui.view">
+    <field name="name">rrhh_upo.oferta_empleo.form</field>
+    <field name="model">rrhh_upo.oferta_empleo</field>
+    <field name="arch" type="xml">
+      <form string="Oferta de empleo">
+      <header>
+        <button name="action_print_oferta_empleo" string="Imprimir oferta de empleo (PDF)" type="object" class="btn-primary"/>
+      </header> 
+        <sheet layout="auto">
+          <group>
+            <field name="name" />
+            <field name="sNombrePuesto" />
+            <field name="sDescripcion" />
+            <field name="dFechaPublicacion" />
+            <field name="dFechaLimite" />
+            <field name="iVacantes" />
+            <field name="bPublicada" />
+            <!-- Linea inferior comentada para cargar el modulo en odoo (Relacion con modulo que no he programado yo) -->
+      <!-- <field name="requisito_ids" widget="one2many" /> -->
+            <!-- Linea inferior comentada para cargar el modulo en odoo (Relacion con modulo que no he programado yo) -->
+      <!-- <field name="solicitud_ids" widget="one2many" /> -->
+            <!-- Linea inferior comentada para cargar el modulo en odoo (Relacion con modulo que no he programado yo) -->
+      <!-- <field name="material_ids" widget="one2many" /> --> 
+            <field name="jornada_ids" widget="one2many" />
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="oferta_empleo_list_view" model="ir.ui.view">
+    <field name="name">rrhh_upo.oferta_empleo.list</field>
+    <field name="model">rrhh_upo.oferta_empleo</field>
+    <field name="arch" type="xml">
+      <list string="Ofertas de empleo">
+        <field name="name" />
+            <field name="sNombrePuesto" />
+            <field name="sDescripcion" />
+            <field name="dFechaPublicacion" />
+            <field name="dFechaLimite" />
+            <field name="iVacantes" />
+            <field name="bPublicada" />
+            <!-- Linea inferior comentada para cargar el modulo en odoo (Relacion con modulo que no he programado yo) -->
+      <!-- <field name="requisito_ids" widget="one2many" /> -->
+            <!-- Linea inferior comentada para cargar el modulo en odoo (Relacion con modulo que no he programado yo) -->
+      <!-- <field name="solicitud_ids" widget="one2many" /> -->
+            <!-- Linea inferior comentada para cargar el modulo en odoo (Relacion con modulo que no he programado yo) -->
+      <!-- <field name="material_ids" widget="one2many" /> --> 
+            <field name="jornada_ids" widget="one2many" />
+      </list>
+    </field>
+  </record>
+
+<record id="oferta_empleo_search_view" model="ir.ui.view">
+    <field name="name">rrhh_upo.oferta_empleo.search</field>
+    <field name="model">rrhh_upo.oferta_empleo</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name"/>
+        <field name="sNombrePuesto"/>
+        <field name="dFechaPublicacion"/>
+
+        <filter name="filtro_publicadas" string="Publicadas" domain="[('bPublicada','=',True)]"/>
+        <filter name="filtro_borrador" string="Borradores" domain="[('bPublicada','=',False)]"/>
+        <filter name="filtro_vigentes" string="Ofertas vigentes" domain="[('dFechaLimite','&gt;=',context_today()),('bPublicada','=',True)]"/>
+        <filter name="filtro_finalizadas" string="Plazo finalizado" domain="[('dFechaLimite','&lt;',context_today())]"/>
+
+        <group expand="0" string="Agrupar por...">
+            <filter name="group_by_estado" string="Estado de publicación" context="{'group_by':'bPublicada'}"/>
+        </group>
+      </search>
+    </field>
+</record>
+
+<record id="oferta_empleo_graph_view" model="ir.ui.view">
+  <field name="name">rrhh_upo.oferta_empleo.graph</field>
+  <field name="model">rrhh_upo.oferta_empleo</field>
+  <field name="arch" type="xml">
+    <graph string="Vacantes por puesto" type="bar">
+        <field name="sNombrePuesto" type="row"/>
+        <field name="iVacantes" type="measure" />
+    </graph>
+  </field>
+</record>
+
+  <record id="oferta_empleo_list_action" model="ir.actions.act_window">
+    <field name="name">Oferta de empleo</field>
+    <field name="res_model">rrhh_upo.oferta_empleo</field>
+    <field name="search_view_id" ref="oferta_empleo_search_view" />
+    <field name="view_mode">list,form,graph</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">Añade la primera oferta de empleo</p>
+    </field>
+  </record>
+
+  <record id="action_ofertas_empleo_owl" model="ir.actions.client">
+    <field name="name">Gestión de ofertas de empleo OWL</field>
+    <field name="tag">rrhh_upo.action_OfertasEmpleoComponent</field>
+</record>
 </odoo>

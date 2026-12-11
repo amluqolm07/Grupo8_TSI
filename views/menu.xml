@@ -17,5 +17,14 @@
   <menuitem name="Nóminas" id="nomina_menu" parent="rrhh_menu" groups="group_rrhh_manager" action="nomina_list_action"/>
   <menuitem name="Conceptos" id="concepto_menu" parent="rrhh_menu" groups="group_rrhh_manager" action="concepto_list_action"/>
   <menuitem name="Tipos de concepto" id="tipo_concepto_menu" parent="rrhh_menu" groups="group_rrhh_manager" action="tipo_concepto_list_action"/>
-
+  <menuitem name="Eventos" id="evento_menu" parent="rrhh_menu" groups="group_rrhh_manager" action="evento_list_action"/>
+  <menuitem name="Horarios" id="horario_menu" parent="rrhh_menu" groups="group_rrhh_manager" action="horario_list_action"/>
+  <menuitem name="Jornadas" id="jornada_menu" parent="rrhh_menu" groups="group_rrhh_manager" action="jornada_list_action"/>
+  <menuitem name="Ofertas de empleo" id="oferta_empleo_menu" parent="rrhh_menu" groups="group_rrhh_manager" action="oferta_empleo_list_action"/>
+  <menuitem name="Stands" id="stand_menu" parent="rrhh_menu" groups="group_rrhh_manager" action="stand_list_action"/>
+  <menuitem name="Contratos OWL" id="contrato_menu_owl" parent="rrhh_menu" groups="group_rrhh_manager" action="action_contratos_owl"/>
+  <menuitem name="Nóminas OWL" id="nomina_menu_owl" parent="rrhh_menu" groups="group_rrhh_manager" action="action_nominas_owl"/>
+  <menuitem name="Ofertas de empleo OWL" id="oferta_empleo_menu_owl" parent="rrhh_menu" groups="group_rrhh_manager" action="action_ofertas_empleo_owl"/>
+  <menuitem name="Eventos OWL" id="evento_menu_owl" parent="rrhh_menu" groups="group_rrhh_manager" action="action_eventos_owl"/>
+  <menuitem name="Jornadas OWL" id="jornada_menu_owl" parent="rrhh_menu" groups="group_rrhh_manager" action="action_jornadas_owl"/>
 </odoo>

@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api
+from odoo.exceptions import UserError
 
 class Stand(models.Model):
     _name= 'rrhh_upo.stand'
@@ -10,13 +11,13 @@ class Stand(models.Model):
     #Autocalculado
     name = fields.Char(string='Identificador del Stand',compute='generar_nombre_stand',store=True)
     sNombreStand = fields.Char(string='Nombre del Stand', size=30, required=True, help = 'Introduce el nombre del Stand')
-    sDescripcion = fields.Text()
+    sDescripcion = fields.Text(string='Descripción')
     sCalle = fields.Char(string='Calle del Stand', size=30, required=True, help = 'Introduce la calle del Stand')
-    iNumero = fields.Integer(string='Numero de la calle', size=4, required=True, help = 'Introduce el número del Stand')
+    iNumero = fields.Integer(string='Nº Calle', size=4, required=True, help = 'Introduce el número del Stand')
 
 
 
-    solicitud_ids = fields.One2many('rrhh_upo.solicitud','stand_id', 'Solicitud')
+    #solicitud_ids = fields.One2many('rrhh_upo.solicitud','stand_id', 'Solicitud')
     evento_id = fields.Many2one('rrhh_upo.evento', 'Evento', required=True)
 
 
@@ -48,3 +49,17 @@ class Stand(models.Model):
         for record in self:
             if record.iNumero <= 0:
                 raise models.ValidationError('El número de la calle debe ser mayor que 0')
+
+    def action_print_stand(self):
+                      self.ensure_one()
+                      report = self.env.ref('rrhh_upo.action_stand_report', raise_if_not_found=False)
+                      if not report:
+                           report = self.env['ir.actions.report'].search(
+                                [('report_name', '=', 'rrhh_upo.stand_template')], limit=1
+                           )
+                      if not report:
+                           raise UserError(
+                                "No se encontró la acción de informe 'rrhh_upo.action_stand_report' "
+                                "ni un reporte con report_name='rrhh_upo.stand_template'."
+                           )
+                      return report.report_action(self)

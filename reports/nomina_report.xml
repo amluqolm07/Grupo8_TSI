@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="nomina_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div style="background-color: #263b5e; color: white; padding: 20px; text-align: center; border-radius: 5px;">
+                            <h1 style="color: white; margin: 0;">INFORME DE NÓMINA</h1>
+                            <p style="margin: 5px 0 0 0;">Documento de información salarial</p>
+                        </div>
+
+                        <h3 style="color: #263b5e; margin-top: 25px;">Datos de la nómina</h3>
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr style="background-color: #edf1f7;">
+                                <td style="padding: 10px; width: 35%;"><strong>Identificador</strong></td>
+                                <td style="padding: 10px;"><span t-field="o.name"/></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;"><strong>Periodo</strong></td>
+                                <td style="padding: 10px;"><span t-field="o.sPeriodoMes"/> de <span t-field="o.iPeriodoAnio"/></td>
+                            </tr>
+                            <tr style="background-color: #edf1f7;">
+                                <td style="padding: 10px;"><strong>Fecha de emisión</strong></td>
+                                <td style="padding: 10px;"><span t-field="o.dFechaEmision"/></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;"><strong>Estado</strong></td>
+                                <td style="padding: 10px;">
+                                    <span t-if="o.bEmitida" style="color: green; font-weight: bold;">Emitida</span>
+                                    <span t-else="" style="color: #b7791f; font-weight: bold;">Borrador</span>
+                                </td>
+                            </tr>
+                            <tr style="background-color: #edf1f7;">
+                                <td style="padding: 10px;"><strong>Contrato asociado</strong></td>
+                                <td style="padding: 10px;"><span t-field="o.contrato_id"/></td>
+                            </tr>
+                        </table>
+
+                        <h3 style="color: #263b5e; margin-top: 25px;">Resumen económico</h3>
+                        <table style="width: 100%; border-collapse: collapse; text-align: center;">
+                            <tr style="background-color: #263b5e; color: white;">
+                                <th style="padding: 12px; color: white;">Salario bruto</th>
+                                <th style="padding: 12px; color: white;">Deducciones</th>
+                                <th style="padding: 12px; color: white;">Salario neto</th>
+                            </tr>
+                            <tr style="background-color: #edf1f7;">
+                                <td style="padding: 15px;"><span t-field="o.fSalarioBruto"/></td>
+                                <td style="padding: 15px;"><span t-field="o.fTotalDeducciones"/></td>
+                                <td style="padding: 15px; font-weight: bold; color: #263b5e;"><span t-field="o.fSalarioNeto"/></td>
+                            </tr>
+                        </table>
+
+                        <h3 style="color: #263b5e; margin-top: 25px;">Conceptos de la nómina</h3>
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background-color: #263b5e; color: white;">
+                                    <th style="padding: 10px; color: white; text-align: left;">Concepto</th>
+                                    <th style="padding: 10px; color: white; text-align: left;">Tipo</th>
+                                    <th style="padding: 10px; color: white; text-align: right;">Importe</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.concepto_ids" t-as="concepto" style="background-color: #edf1f7;">
+                                    <td style="padding: 10px;"><span t-field="concepto.sNombre"/></td>
+                                    <td style="padding: 10px;"><span t-field="concepto.tipo_concepto_id"/></td>
+                                    <td style="padding: 10px; text-align: right;"><span t-field="concepto.fImporte"/></td>
+                                </tr>
+                                <tr t-if="not o.concepto_ids">
+                                    <td colspan="3" style="padding: 12px; text-align: center; color: #777;">
+                                        No hay conceptos asociados a esta nómina.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div style="margin-top: 30px; padding: 12px; background-color: #edf1f7; border-left: 4px solid #263b5e;">
+                            <strong>Observación:</strong>
+                            Este documento recoge el resumen económico y los conceptos asociados a la nómina.
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
+
+

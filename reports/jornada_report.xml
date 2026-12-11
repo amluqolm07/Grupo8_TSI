@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="jornada_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: Arial, sans-serif; color: #333;">
+                        <div style="background-color: #263b5e; color: white; padding: 18px; text-align: center; border-radius: 5px;">
+                            <h2 style="color: white; margin: 0;">INFORME DE JORNADA</h2>
+                            <p style="margin: 5px 0 0 0;"><span t-field="o.name"/></p>
+                        </div>
+
+                        <h3 style="color: #263b5e; border-bottom: 2px solid #263b5e; padding-bottom: 6px; margin-top: 25px;">
+                            Datos de la jornada
+                        </h3>
+
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                            <tr style="background-color: #edf1f7;">
+                                <td style="padding: 10px; width: 35%;"><strong>Nombre</strong></td>
+                                <td style="padding: 10px;"><span t-field="o.name"/></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;"><strong>Tipo de jornada</strong></td>
+                                <td style="padding: 10px;"><span t-field="o.sTipo"/></td>
+                            </tr>
+                            <tr style="background-color: #edf1f7;">
+                                <td style="padding: 10px;"><strong>Horas diarias</strong></td>
+                                <td style="padding: 10px;"><span t-field="o.fHorasDiarias"/> horas</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;"><strong>Oferta de empleo</strong></td>
+                                <td style="padding: 10px;"><span t-field="o.oferta_empleo_id"/></td>
+                            </tr>
+                        </table>
+
+                        <h3 style="color: #263b5e; border-bottom: 2px solid #263b5e; padding-bottom: 6px; margin-top: 25px;">
+                            Observaciones
+                        </h3>
+                        <div style="background-color: #edf1f7; padding: 15px; margin-top: 10px;">
+                            <span t-if="o.sObservaciones" t-field="o.sObservaciones"/>
+                            <span t-else="">Sin observaciones.</span>
+                        </div>
+
+                        <h3 style="color: #263b5e; border-bottom: 2px solid #263b5e; padding-bottom: 6px; margin-top: 25px;">
+                            Horarios asociados
+                        </h3>
+
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                            <thead>
+                                <tr style="background-color: #263b5e; color: white;">
+                                    <th style="padding: 10px; text-align: left; color: white;">Nombre</th>
+                                    <th style="padding: 10px; text-align: left; color: white;">Turno</th>
+                                    <th style="padding: 10px; text-align: left; color: white;">Inicio</th>
+                                    <th style="padding: 10px; text-align: left; color: white;">Fin</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-if="o.horario_ids">
+                                    <t t-foreach="o.horario_ids" t-as="horario">
+                                        <tr style="background-color: #edf1f7;">
+                                            <td style="padding: 10px;"><span t-field="horario.name"/></td>
+                                            <td style="padding: 10px;"><span t-field="horario.sTurno"/></td>
+                                            <td style="padding: 10px;">
+                                                <t t-set="total_minutos" t-value="int(round(horario.fHoraInicio * 60))"/>
+                                                <t t-set="hora" t-value="total_minutos // 60"/>
+                                                <t t-set="minutos" t-value="total_minutos % 60"/>
+                                                <span t-esc="'%02d:%02d' % (hora, minutos)"/>
+                                            </td>
+                                            <td style="padding: 10px;">
+                                                <t t-set="total_minutos" t-value="int(round(horario.fHoraFin * 60))"/>
+                                                <t t-set="hora" t-value="total_minutos // 60"/>
+                                                <t t-set="minutos" t-value="total_minutos % 60"/>
+                                                <span t-esc="'%02d:%02d' % (hora, minutos)"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </t>
+                                <t t-else="">
+                                    <tr>
+                                        <td colspan="4" style="padding: 10px; text-align: center;">
+                                            No hay horarios asociados a esta jornada.
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
+

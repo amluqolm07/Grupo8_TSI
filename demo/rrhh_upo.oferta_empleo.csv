@@ -1,0 +1,6 @@
+id,name,sNombrePuesto,sDescripcion,dFechaPublicacion,dFechaLimite,iVacantes,bPublicada
+oferta_empleo_0,OF001,"Desarrollador Java","Desarrollo y mantenimiento de aplicaciones Java",2026-11-01 09:00:00,2027-01-31 23:59:59,3,True
+oferta_empleo_1,OF002,"Técnico informático","Mantenimiento de equipos y soporte técnico",2026-11-05 09:00:00,2027-02-15 23:59:59,2,True
+oferta_empleo_2,OF003,"Administrador de sistemas","Administración de servidores y redes",2026-11-10 09:00:00,2027-02-28 23:59:59,1,True
+oferta_empleo_3,OF004,"Analista de datos","Análisis y tratamiento de grandes volúmenes de datos",2026-11-15 09:00:00,2026-12-01 23:59:59,2,False
+oferta_empleo_4,OF005,"Desarrollador web","Desarrollo de aplicaciones web y mantenimiento",2026-11-20 09:00:00,2027-03-15 23:59:59,4,True

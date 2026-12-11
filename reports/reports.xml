@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<record id="action_concepto_report" model="ir.actions.report">
+    <field name="name">Informe de Concepto</field>
+    <field name="model">rrhh_upo.concepto</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">rrhh_upo.concepto_template</field>
+    <field name="report_file">rrhh_upo.concepto_template</field>
+    <field name="print_report_name">'Concepto - %s' % (object.name or '')</field>
+    <field name="binding_model_id" ref="model_rrhh_upo_concepto"/>
+    <field name="binding_type">report</field>
+</record>
+
+<record id="action_contrato_report" model="ir.actions.report">
+    <field name="name">Informe de Contrato</field>
+    <field name="model">rrhh_upo.contrato</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">rrhh_upo.contrato_template</field>
+    <field name="report_file">rrhh_upo.contrato_template</field>
+    <field name="print_report_name">'Contrato - %s' % (object.name or '')</field>
+    <field name="binding_model_id" ref="model_rrhh_upo_contrato"/>
+    <field name="binding_type">report</field>
+</record>
+
+<record id="action_evento_report" model="ir.actions.report">
+    <field name="name">Informe de Evento</field>
+    <field name="model">rrhh_upo.evento</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">rrhh_upo.evento_template</field>
+    <field name="report_file">rrhh_upo.evento_template</field>
+    <field name="print_report_name">'Evento - %s' % (object.sTitulo or '')</field>
+    <field name="binding_model_id" ref="model_rrhh_upo_evento"/>
+    <field name="binding_type">report</field>
+</record>
+
+
+<record id="action_horario_report" model="ir.actions.report">
+    <field name="name">Informe de Horario</field>
+    <field name="model">rrhh_upo.horario</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">rrhh_upo.horario_template</field>
+    <field name="report_file">rrhh_upo.horario_template</field>
+    <field name="print_report_name">'Horario - %s' % (object.name or '')</field>
+    <field name="binding_model_id" ref="model_rrhh_upo_horario"/>
+    <field name="binding_type">report</field>
+</record>
+
+
+<record id="action_jornada_report" model="ir.actions.report">
+    <field name="name">Informe de Jornada</field>
+    <field name="model">rrhh_upo.jornada</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">rrhh_upo.jornada_template</field>
+    <field name="report_file">rrhh_upo.jornada_template</field>
+    <field name="print_report_name">'Jornada - %s' % (object.name or '')</field>
+    <field name="binding_model_id" ref="model_rrhh_upo_jornada"/>
+    <field name="binding_type">report</field>
+</record>
+
+
+<record id="action_nomina_report" model="ir.actions.report">
+    <field name="name">Informe de Nómina</field>
+    <field name="model">rrhh_upo.nomina</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">rrhh_upo.nomina_template</field>
+    <field name="report_file">rrhh_upo.nomina_template</field>
+    <field name="print_report_name">'Nomina - %s' % (object.name or '')</field>
+    <field name="binding_model_id" ref="model_rrhh_upo_nomina"/>
+    <field name="binding_type">report</field>
+</record>
+
+
+<record id="action_oferta_empleo_report" model="ir.actions.report">
+    <field name="name">Informe de Oferta de Empleo</field>
+    <field name="model">rrhh_upo.oferta_empleo</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">rrhh_upo.oferta_empleo_template</field>
+    <field name="report_file">rrhh_upo.oferta_empleo_template</field>
+    <field name="print_report_name">'Oferta de empleo - %s' % (object.name or '')</field>
+    <field name="binding_model_id" ref="model_rrhh_upo_oferta_empleo"/>
+    <field name="binding_type">report</field>
+</record>
+
+
+<record id="action_stand_report" model="ir.actions.report">
+    <field name="name">Informe de Stand</field>
+    <field name="model">rrhh_upo.stand</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">rrhh_upo.stand_template</field>
+    <field name="report_file">rrhh_upo.stand_template</field>
+    <field name="print_report_name">'Stand - %s' % (object.name or '')</field>
+    <field name="binding_model_id" ref="model_rrhh_upo_stand"/>
+    <field name="binding_type">report</field>
+</record>
+
+
+<record id="action_tipo_concepto_report" model="ir.actions.report">
+    <field name="name">Informe de Tipo de Concepto</field>
+    <field name="model">rrhh_upo.tipo_concepto</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">rrhh_upo.tipo_concepto_template</field>
+    <field name="report_file">rrhh_upo.tipo_concepto_template</field>
+    <field name="print_report_name">'Tipo de concepto - %s' % (object.name or '')</field>
+    <field name="binding_model_id" ref="model_rrhh_upo_tipo_concepto"/>
+    <field name="binding_type">report</field>
+</record>
+
+
+<record id="action_tipo_contrato_report" model="ir.actions.report">
+    <field name="name">Informe de Tipo de Contrato</field>
+    <field name="model">rrhh_upo.tipo_contrato</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">rrhh_upo.tipo_contrato_template</field>
+    <field name="report_file">rrhh_upo.tipo_contrato_template</field>
+    <field name="print_report_name">'Tipo de contrato - %s' % (object.sNombre or '')</field>
+    <field name="binding_model_id" ref="model_rrhh_upo_tipo_contrato"/>
+    <field name="binding_type">report</field>
+</record>
+</odoo>

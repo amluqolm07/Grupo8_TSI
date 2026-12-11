@@ -1,0 +1,7 @@
+id,sNombreStand,sDescripcion,sCalle,iNumero,evento_id:id
+stand_0,"Stand de Microsoft","Información sobre prácticas y ofertas de empleo",Avenida de la Tecnología,1,rrhh_upo.evento_0
+stand_1,"Stand de Google","Información sobre oportunidades profesionales",Avenida de la Tecnología,2,rrhh_upo.evento_0
+stand_2,"Stand de Oracle","Demostraciones de soluciones de bases de datos",Calle de la Innovación,10,rrhh_upo.evento_1
+stand_3,"Stand de IBM","Información sobre inteligencia artificial y servicios tecnológicos",Calle de la Innovación,12,rrhh_upo.evento_2
+stand_4,"Stand de Python","Talleres y actividades de programación",Calle del Conocimiento,5,rrhh_upo.evento_3
+stand_5,"Stand de empresas","Información de distintas empresas participantes",Avenida Principal,20,rrhh_upo.evento_4

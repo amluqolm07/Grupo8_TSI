@@ -1,0 +1,125 @@
+<odoo>
+    <template id="rrhh_upo_requisito_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="oe_structure" />
+                        <div class="row" style="font-size: 24px; margin-bottom: 20px;">
+                            <span style="font-weight: bold; text-decoration: underline; ">Requisito:</span>
+                            <span style="color: #999999;" t-field="o.name" />
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-2" style="margin: auto; text-align: center; padding-left: 15px; padding-right: 15px; border-right: 2px solid #cccccc;">
+                                <p style="padding-top: 10px;">Ficha de requisito</p>
+                                <p t-field="o.name" style="font-size: 14px; font-weight: bold;" />
+                            </div>
+                            <div class="col-xs-8" style="text-align: left; margin: auto; padding-left: 15px; padding-top: 10px;">
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <p><strong>Requisito: </strong></p>
+                                            <p><strong>Oferta de Empleo: </strong></p>
+                                            <p><strong>Motivo: </strong></p>
+                                        </td>
+                                        <td style="padding-left: 10px;">
+                                            <p t-field="o.name" />
+                                            <p t-field="o.oferta_empleo_id" />
+                                            <p t-field="o.motivo" />
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <div t-if="o.aptitud_ids" class="row" style="margin-top: 40px; font-weight: bold; font-size: 19px;">
+                            Aptitudes de <span t-field="o.name" />
+                        </div>
+                        <div t-if="o.aptitud_ids" id="aptitudes_requeridas" class="row" style="margin-top: 10px;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Aptitud</th>
+                                        <th>Nivel de necesidad</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="o.aptitud_ids" t-as="linea">
+                                        <tr>
+                                            <td><p t-field="linea.aptitud_id" /></td>
+                                            <td><p t-field="linea.nivel_necesidad" /></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div t-if="o.lenguaje_programacion_ids" class="row" style="margin-top: 40px; font-weight: bold; font-size: 19px;">
+                            Lenguajes de <span t-field="o.name" />
+                        </div>
+                        <div t-if="o.lenguaje_programacion_ids" id="lenguajes_requeridos" class="row" style="margin-top: 10px;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Lenguaje</th>
+                                        <th>Nivel de necesidad</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="o.lenguaje_programacion_ids" t-as="linea">
+                                        <tr>
+                                            <td><p t-field="linea.lenguaje_programacion_id" /></td>
+                                            <td><p t-field="linea.nivel_necesidad" /></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div t-if="o.titulo_idioma_ids" class="row" style="margin-top: 40px; font-weight: bold; font-size: 19px;">
+                            Títulos de idioma de <span t-field="o.name" />
+                        </div>
+                        <div t-if="o.titulo_idioma_ids" id="idiomas_requeridos" class="row" style="margin-top: 10px;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Idioma</th>
+                                        <th>Academia</th>
+                                        <th>Nivel de necesidad</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="o.titulo_idioma_ids" t-as="linea">
+                                        <tr>
+                                            <td><p t-field="linea.titulo_idioma_id.idioma" /></td>
+                                            <td><p t-field="linea.titulo_idioma_id.academia" /></td>
+                                            <td><p t-field="linea.nivel_necesidad" /></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div t-if="o.titulo_academico_ids" class="row" style="margin-top: 40px; font-weight: bold; font-size: 19px;">
+                            Títulos académicos de <span t-field="o.name" />
+                        </div>
+                        <div t-if="o.titulo_academico_ids" id="titulos_requeridos" class="row" style="margin-top: 10px;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Título académico</th>
+                                        <th>Nivel de necesidad</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="o.titulo_academico_ids" t-as="linea">
+                                        <tr>
+                                            <td><p t-field="linea.titulo_academico_id" /></td>
+                                            <td><p t-field="linea.nivel_necesidad" /></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

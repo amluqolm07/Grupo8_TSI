@@ -1,23 +1,99 @@
 <odoo>
-    <record id="rrhh_upo_puesto_trabajo_form_view" model="ir.ui.view">
+    <record id="rrhh_upo_puesto_form_view" model="ir.ui.view">
         <field name="name">rrhh_upo.puesto_trabajo.form</field>
-        <field name="model">hr.job</field>
-        <field name="inherit_id" ref="hr.view_hr_job_form"/>
+        <field name="model">rrhh_upo.puesto_trabajo</field>
         <field name="arch" type="xml">
-            <field name="department_id" position="after">
-                <field name="categoria_profesional"/>
-            </field>
+            <form string="Puesto de trabajo">
+                <header>
+                    <button name="action_cerrar_contratacion" string="Cerrar contratación" type="object" class="oe_highlight"/>
+                    <button name="action_print_puesto_trabajo" string="Imprimir puesto" type="object" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                            <field name="categoria_profesional"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Contratación" name="contratacion">
+                            <group>
+                                <field name="department_id" widget="many2one"/>
+                                <field name="no_of_recruitment"/>
+                            </group>
+                        </page>
+                        <page string="Asignación" name="asignacion">
+                            <group>
+                                <field name="oferta_empleo_id" widget="many2one"/>
+                                <field name="empleado_id" widget="many2one"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
         </field>
     </record>
 
     <record id="rrhh_upo_puesto_trabajo_list_view" model="ir.ui.view">
         <field name="name">rrhh_upo.puesto_trabajo.list</field>
-        <field name="model">hr.job</field>
-        <field name="inherit_id" ref="hr.view_hr_job_tree"/>
+        <field name="model">rrhh_upo.puesto_trabajo</field>
         <field name="arch" type="xml">
-            <field name="name" position="after">
-                <field name="categoria_profesional" optional="show"/>
-            </field>
+            <list string="Puestos de trabajo">
+                <field name="name"/>
+                <field name="department_id" widget="many2one"/>
+                <field name="no_of_recruitment"/>
+                <field name="categoria_profesional"/>
+                <field name="oferta_empleo_id" widget="many2one"/>
+                <field name="empleado_id" widget="many2one"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="rrhh_upo_puesto_trabajo_pivot_view" model="ir.ui.view">
+        <field name="name">rrhh_upo.puesto_trabajo.pivot</field>
+        <field name="model">rrhh_upo.puesto_trabajo</field>
+        <field name="arch" type="xml">
+            <pivot string="Puestos de trabajo">
+                <field name="department_id" type="row"/>
+                <field name="no_of_recruitment" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="rrhh_upo_puesto_trabajo_graph_view" model="ir.ui.view">
+        <field name="name">rrhh_upo.puesto_trabajo.graph</field>
+        <field name="model">rrhh_upo.puesto_trabajo</field>
+        <field name="arch" type="xml">
+            <graph string="Plazas por puesto" type="bar">
+                <field name="name"/>
+                <field name="no_of_recruitment" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="rrhh_upo_puesto_trabajo_search_view" model="ir.ui.view">
+        <field name="name">rrhh_upo.puesto_trabajo.search</field>
+        <field name="model">rrhh_upo.puesto_trabajo</field>
+        <field name="arch" type="xml">
+            <search>
+                <filter name="search_plazas" string="Plazas > 10" domain="[('no_of_recruitment','>',10)]"/>
+                <separator orientation="vertical"/>
+                <group>
+                    <filter name="group_by_department" string="Departamento" context="{'group_by':'department_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="rrhh_upo_puesto_trabajo_list_action" model="ir.actions.act_window">
+        <field name="name">Puestos de trabajo</field>
+        <field name="res_model">rrhh_upo.puesto_trabajo</field>
+        <field name="search_view_id" ref="rrhh_upo_puesto_trabajo_search_view"/>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crea el primer puesto</p>
         </field>
     </record>
 </odoo>

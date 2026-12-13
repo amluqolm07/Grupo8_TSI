@@ -1,24 +1,59 @@
 <odoo>
-    <record id="rrhh_upo_titulo_academico_list_view" model="ir.ui.view">
-        <field name="name">rrhh_upo.titulo_academico.list</field>
-        <field name="model">hr.recruitment.degree</field>
-        <field name="inherit_id" ref="hr_recruitment.hr_recruitment_degree_tree"/>
+    <record id="rrhh_upo_titulo_academico_form_view" model="ir.ui.view">
+        <field name="name">rrhh_upo.titulo_academico.form</field>
+        <field name="model">rrhh_upo.titulo_academico</field>
         <field name="arch" type="xml">
-            <field name="name" position="after">
-                <field name="rama" optional="show"/>
-            </field>
+            <form string="Título académico">
+                <header>
+                    <button name="action_quitar_requisitos" string="Quitar requisitos" type="object" class="oe_highlight"/>
+                    <button name="action_print_titulo_academico" string="Imprimir título" type="object" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                            <field name="rama"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Requisitos" name="requisitos">
+                            <field name="requisito_ids">
+                                <list>
+                                    <field name="requisito_id"/>
+                                    <field name="nivel_necesidad"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Solicitudes" name="solicitudes">
+                            <field name="solicitud_ids" widget="many2many"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
         </field>
     </record>
 
-    <record id="rrhh_upo_titulo_academico_form_view" model="ir.ui.view">
-        <field name="name">rrhh_upo.titulo_academico.form</field>
-        <field name="model">hr.recruitment.degree</field>
-        <field name="inherit_id" ref="hr_recruitment.hr_recruitment_degree_form"/>
+    <record id="rrhh_upo_titulo_academico_list_view" model="ir.ui.view">
+        <field name="name">rrhh_upo.titulo_academico.list</field>
+        <field name="model">rrhh_upo.titulo_academico</field>
         <field name="arch" type="xml">
-            <field name="name" position="after">
+            <list string="Títulos académicos">
+                <field name="name"/>
                 <field name="rama"/>
-                <field name="requisito_ids" widget="many2many_tags"/>
-            </field>
+                <field name="requisito_ids"/>
+                <field name="solicitud_ids"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="titulo_academico_list_action" model="ir.actions.act_window">
+        <field name="name">Títulos académicos</field>
+        <field name="res_model">rrhh_upo.titulo_academico</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crea el primer título académico</p>
         </field>
     </record>
 </odoo>

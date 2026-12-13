@@ -1,0 +1,5 @@
+id,name,categoria_profesional,oferta_empleo_id/id,empleado_id/id
+demo_puesto_backend,Programador backend,Tecnico,oferta_empleo_1,empleado_1
+demo_puesto_frontend,Programador frontend,Tecnico,oferta_empleo_2,empleado_2
+demo_puesto_bd,Administrador de bases de datos,Especialista,oferta_empleo_1,empleado_2
+demo_puesto_redes,Tecnico de redes,Auxiliar,oferta_empleo_2,empleado_1

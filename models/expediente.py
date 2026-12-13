@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api
+from odoo.exceptions import ValidationError
 
 class Expediente(models.Model):
     
@@ -17,6 +18,7 @@ class Expediente(models.Model):
     
     
     grado_id = fields.Many2one('rrhh_upo.grado', string='Grado', required=True)
+    # alumno_id = fields.Many2one('rrhh_upo.alumno', string='Alumno', required=True)
     
     matricula_ids = fields.One2many('rrhh_upo.matricula', 'expediente_id', 'Matrículas del expediente')
     
@@ -43,16 +45,19 @@ class Expediente(models.Model):
     def _check_fechas(self):
         for record in self:
             if record.fecha_fin and record.fecha_fin < record.name:
-                raise models.ValidationError('La fecha de cierre no puede ser anterior a la de apertura.')
+                raise ValidationError('La fecha de cierre no puede ser anterior a la de apertura.')
 
     @api.constrains('estado', 'fecha_fin')
     def _check_cerrado(self):
         for record in self:
             if record.estado != 'abierto' and not record.fecha_fin:
-                raise models.ValidationError('Un expediente cerrado debe tener fecha de cierre.')
+                raise ValidationError('Un expediente cerrado debe tener fecha de cierre.')
 
     def btn_submit_to_abierto(self):
-        self.write({'estado': 'abierto'})
+        self.write({'estado': 'abierto', 'fecha_fin': False})
 
     def btn_submit_to_cerrado(self):
-        self.write({'estado': 'cerrado'})
+        self.write({'estado': 'cerrado', 'fecha_fin': fields.Date.today()})
+        
+    def btn_generate_report(self):
+        return self.env.ref('RRHH_UPO.action_rrhh_upo_expediente_report').report_action(self)

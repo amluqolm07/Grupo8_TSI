@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api
+from odoo.exceptions import ValidationError
 
 class Solicitud(models.Model):
     
@@ -21,6 +22,7 @@ class Solicitud(models.Model):
     # entrevista_ids = fields.One2many('rrhh_upo.entrevista', 'solicitud_id', 'Entrevistas de la solicitud')
     # contrato_ids = fields.One2many('rrhh_upo.contrato', 'solicitud_id', 'Contratos de la solicitud')
     # historial_ids = fields.One2many('rrhh_upo.historial', 'solicitud_id', 'Historial de la solicitud')
+    # experiencia_laboral_ids = fields.One2many('rrhh_upo.experiencia_laboral', 'solicitud_id', 'Experiencia laboral')
     # Titulo academico es many to many con una relacion intermedia 
     
     
@@ -38,22 +40,21 @@ class Solicitud(models.Model):
     def _check_concepto(self):
         for record in self:
             if record.concepto and len(record.concepto) < 10:
-                raise models.ValidationError("El concepto debe tener al menos 10 caracteres.")
+                raise ValidationError("El concepto debe tener al menos 10 caracteres.")
             
     @api.constrains('name')
     def _check_fecha_solicitud(self):
         for record in self:
             if record.name > fields.Datetime.now():
-                raise models.ValidationError("La fecha de solicitud no puede ser futura.")
+                raise ValidationError("La fecha de solicitud no puede ser futura.")
 
     @api.onchange('name')
     def _onchange_name(self):
-        if self.name > fields.Datetime.now():
-            self.name = fields.Datetime.now()
+        if self.name and self.name > fields.Datetime.now():
             return {
             'value': {'name': fields.Datetime.now()},
             'warning': {
                 'title': 'Fecha incorrecta',
-                'message': 'La fecha de solicitud no puede ser futura. Se ha puesto la fecha actual.'
+                'message': 'La fecha de solicitud no puede estar vaciía o ser futura. Se ha puesto la fecha actual.'
             }
         }

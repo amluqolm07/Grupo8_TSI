@@ -1,0 +1,6 @@
+id,name,prefijo,departamento_id/id
+tel_lsi_1,954349200,34,dep_lsi
+tel_lsi_2,954349201,34,dep_lsi
+tel_eco_1,954348300,34,dep_eco
+tel_bio_1,954977400,34,dep_bio
+tel_bio_2,213456789,351,dep_bio

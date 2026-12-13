@@ -1,0 +1,8 @@
+id,name,nombre,creditos,curso,tipo,cuatrimestre,grado_id/id
+asig_prog,FP101,"Fundamentos de Programación",6,1,basica,1,grado_giisi
+asig_mat,MAT101,"Matemáticas I",12,1,basica,0,grado_giisi
+asig_bd,BD201,"Bases de Datos",6,2,obligatoria,2,grado_giisi
+asig_tsi,TSI301,"Tecnologías de Sistemas de Información",6,3,obligatoria,1,grado_giisi
+asig_ia,IA401,"Inteligencia Artificial",6,4,optativa,1,grado_giisi
+asig_eco,ECO101,"Economía General",6,1,basica,1,grado_ade
+asig_gen,GEN201,"Genética",6,2,obligatoria,2,grado_bio

@@ -1,0 +1,11 @@
+id,nota,matricula_id/id,asignatura_id/id
+mca_1,7.5,mat_1,asig_prog
+mca_2,4.2,mat_1,asig_mat
+mca_3,8.0,mat_2,asig_bd
+mca_4,6.1,mat_2,asig_mat
+mca_5,9.0,mat_3,asig_tsi
+mca_6,3.5,mat_3,asig_ia
+mca_7,5.0,mat_4,asig_prog
+mca_8,6.5,mat_4,asig_mat
+mca_9,8.7,mat_5,asig_eco
+mca_10,7.0,mat_6,asig_gen

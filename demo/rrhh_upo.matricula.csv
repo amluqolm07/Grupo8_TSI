@@ -1,0 +1,7 @@
+id,name,fecha_matricula,estado,expediente_id/id
+mat_1,2023/2024,2023-09-15,pagado,exp_1
+mat_2,2024/2025,2024-09-10,pagado,exp_1
+mat_3,2025/2026,2025-09-12,pendiente,exp_1
+mat_4,2024/2025,2024-09-12,pagado,exp_2
+mat_5,2020/2021,2020-09-10,pagado,exp_3
+mat_6,2025/2026,2025-09-15,pendiente,exp_4

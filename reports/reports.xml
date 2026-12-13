@@ -1,5 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <record id="action_rrhh_upo_expediente_report" model="ir.actions.report">
+        <field name="name">Expediente</field>
+        <field name="model">rrhh_upo.expediente</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">RRHH_UPO.expediente_report_template</field>
+        <field name="report_file">RRHH_UPO.expediente_report_template</field>
+        <field name="print_report_name">'Expediente - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_rrhh_upo_expediente"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_rrhh_upo_asignatura_report" model="ir.actions.report">
+        <field name="name">Ficha de asignatura</field>
+        <field name="model">rrhh_upo.asignatura</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">RRHH_UPO.asignatura_report_template</field>
+        <field name="report_file">RRHH_UPO.asignatura_report_template</field>
+        <field name="print_report_name">'Asignatura - %s' % (object.nombre)</field>
+        <field name="binding_model_id" ref="model_rrhh_upo_asignatura"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_rrhh_upo_financiacion_report" model="ir.actions.report">
+        <field name="name">Ficha de financiación</field>
+        <field name="model">rrhh_upo.financiacion</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">RRHH_UPO.financiacion_report_template</field>
+        <field name="report_file">RRHH_UPO.financiacion_report_template</field>
+        <field name="print_report_name">'Financiación - %s' % (object.investigacion_id.name)</field>
+        <field name="binding_model_id" ref="model_rrhh_upo_financiacion"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_rrhh_upo_grado_report" model="ir.actions.report">
+        <field name="name">Ficha de grado</field>
+        <field name="model">rrhh_upo.grado</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">RRHH_UPO.grado_report_template</field>
+        <field name="report_file">RRHH_UPO.grado_report_template</field>
+        <field name="print_report_name">'Grado - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_rrhh_upo_grado"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_rrhh_upo_departamento_report" model="ir.actions.report">
+        <field name="name">Ficha de departamento</field>
+        <field name="model">rrhh_upo.departamento</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">RRHH_UPO.departamento_report_template</field>
+        <field name="report_file">RRHH_UPO.departamento_report_template</field>
+        <field name="print_report_name">'Departamento - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_rrhh_upo_departamento"/>
+        <field name="binding_type">report</field>
+    </record>
+
 
     <record id="action_rrhh_upo_cita_report" model="ir.actions.report">
         <field name="name">Informe de Cita</field>

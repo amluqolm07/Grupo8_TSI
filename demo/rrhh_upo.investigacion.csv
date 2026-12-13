@@ -1,0 +1,5 @@
+id,name,fecha_inicio,fecha_fin,estado,descripcion,tipo_investigacion_id/id
+inv_salud,"Diagnóstico precoz con IA",2025-01-15,,en_proceso,"Detección temprana de enfermedades mediante redes neuronales",tipo_aplicada
+inv_mercados,"Predicción de mercados financieros",2024-02-01,2025-06-30,finalizada,"Modelos predictivos aplicados a la bolsa",tipo_aplicada
+inv_cultivos,"Cultivos resistentes a la sequía",2025-03-01,,en_proceso,"Modificación genética de cereales",tipo_basica
+inv_blockchain,"Blockchain en la administración",2024-09-01,,cancelada,"Trazabilidad de expedientes con blockchain",tipo_desarrollo

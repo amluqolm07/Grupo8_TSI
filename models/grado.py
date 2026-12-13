@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api
+from odoo.exceptions import ValidationError
 
 class Grado(models.Model):
     
@@ -20,7 +21,7 @@ class Grado(models.Model):
     departamento_ids = fields.One2many('rrhh_upo.departamento', 'grado_id', 'Departamentos del grado')
     expediente_ids = fields.One2many('rrhh_upo.expediente', 'grado_id', 'Expedientes del grado')
     
-    # pdi_ids = fields.many2many('rrhh_upo.pdi', string='PDI del grado')
+    # pdi_ids = fields.Many2many('rrhh_upo.pdi', string='PDI del grado')
     
     _sql_constraints = [('rrhh_upo_grado_nombre_unique', 'UNIQUE(nombre)', 'El nombre del grado debe ser único.'),
                         ('rrhh_upo_grado_name_unique', 'UNIQUE(name)', 'El ID del grado debe ser único.')]
@@ -42,4 +43,4 @@ class Grado(models.Model):
     def _check_name_length(self):
         for record in self:
             if len(record.name) != 7:
-                raise models.ValidationError("El ID del grado debe tener exactamente 7 caracteres.")
+                raise ValidationError("El ID del grado debe tener exactamente 7 caracteres.")

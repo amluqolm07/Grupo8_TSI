@@ -22,10 +22,17 @@
 
     # always loaded
     'data': [
+        # security
         'security/security.xml',
         'security/ir.model.access.csv',
-        #Informes
+
+        # Informes
         'reports/reports.xml',
+        'reports/expediente_report.xml',
+        'reports/grado_report.xml',
+        'reports/departamento_report.xml',
+        'reports/financiacion_report.xml',
+        'reports/asignatura_report.xml',
         'reports/tipo_cita_report.xml',
         'reports/tipo_entrevista_report.xml',
         'reports/tipo_sesion_report.xml',
@@ -36,7 +43,6 @@
         'reports/sesion_report.xml',
         'reports/parte_horario_report.xml',
         'reports/historial_laboral_report.xml',
-        'reports/reports.xml',
         'reports/concepto_report.xml',
         'reports/contrato_report.xml',
         'reports/evento_report.xml',
@@ -48,19 +54,17 @@
         'reports/tipo_concepto_report.xml',
         'reports/tipo_contrato_report.xml',
 
-        #Vistas
-        'views/views.xml',
+        # Vistas
         'views/entrevista_views.xml',
         'views/historial_laboral_views.xml',
         'views/sala_views.xml',
         'views/sesion_views.xml',
         'views/parte_horario_views.xml',
         'views/cita_views.xml',
-        'views/entrevista_views.xml',
-        'views/historial_laboral_views.xml',
-        'views/sala_views.xml',
-        'views/sesion_views.xml',
-       
+        'views/tipo_cita_views.xml',
+        'views/tipo_entrevista_views.xml',
+        'views/tipo_sala_views.xml',
+        'views/tipo_sesion_views.xml',
 
         'views/requisito_views.xml',
         'views/puesto_trabajo_views.xml',
@@ -69,7 +73,7 @@
         'views/aptitud_views.xml',
         'views/lenguaje_programacion_views.xml',
         'views/material_views.xml',
-        
+
         'views/asignatura_views.xml',
         'views/departamento_views.xml',
         'views/equipo_investigacion_views.xml',
@@ -80,7 +84,7 @@
         'views/matricula_views.xml',
         'views/solicitud_views.xml',
         'views/tipo_investigacion_views.xml',
-        
+
         'views/tipo_contrato_views.xml',
         'views/contrato_views.xml',
         'views/nomina_views.xml',
@@ -91,8 +95,8 @@
         'views/jornada_views.xml',
         'views/oferta_empleo_views.xml',
         'views/stand_views.xml',
-        
-        'views/identificable/permiso_views.xml',       
+
+        'views/identificable/permiso_views.xml',
         'views/identificable/rol_views.xml',
         'views/personal/persona_views.xml',
         'views/identificable/usuario_views.xml',
@@ -101,7 +105,7 @@
         'views/personal/personal_docente_investigador_views.xml',
         'views/personal/personal_rrhh_views.xml',
         'views/personal/personal_externo_views.xml',
-        'views/personal/personal_tecnico_views.xml',
+        'views/personal/personal_tecnico.xml',
 
         'views/curso_advanced.xml',
         'views/inscripcion_curso_advanced.xml',
@@ -114,8 +118,11 @@
         'views/historial.xml',
         'views/tipo_curso.xml',
 
-        
-        #Demos por aqui
+        # OWL
+        'views/owl_views.xml',
+        'views/menu.xml',
+
+        # Demos
         'demo/rrhh_upo.tipo_cita.csv',
         'demo/rrhh_upo.tipo_sala.csv',
         'demo/rrhh_upo.tipo_entrevista.csv',
@@ -137,18 +144,32 @@
         'demo/rrhh_upo.contrato.csv',
         'demo/rrhh_upo.nomina.csv',
         'demo/rrhh_upo.concepto.csv',
+
+        'demo/rrhh_upo.tipo_investigacion.csv',
+        'demo/rrhh_upo.grado.csv',
+        'demo/rrhh_upo.asignatura.csv',
+        'demo/rrhh_upo.departamento.csv',
+        'demo/rrhh_upo.telefonos_departamentos.csv',
+        'demo/rrhh_upo.equipo_investigacion.csv',
+        'demo/rrhh_upo.investigacion.csv',
+        'demo/rrhh_upo.financiacion.csv',
+        'demo/rrhh_upo.equipo_trabaja_investigacion.csv',
+        'demo/rrhh_upo.expediente.csv',
+        'demo/rrhh_upo.matricula.csv',
+        'demo/rrhh_upo.matricula_contiene_asignatura.csv',
+        'demo/rrhh_upo.solicitud.csv',
     ],
-    # only loaded in demonstration mode
+    
+  
     'demo': [
 
     ],
     'assets': {
-            'web.assets_backend': [
-                'rrhh_upo/static/src/components/*/*.js',
-                'rrhh_upo/static/src/components/*/*.xml',
-                'rrhh_upo/static/src/components/*/*.scss',
+        'web.assets_backend': [
+            'RRHH_UPO/static/src/components/*/*.js',
+            'RRHH_UPO/static/src/components/*/*.xml',
+            'RRHH_UPO/static/src/components/*/*.scss',
         ],
     },
     'application': True,
 }
-

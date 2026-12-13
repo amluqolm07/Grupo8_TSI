@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="expediente_report_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+
+                        <h2>Expediente</h2>
+
+                        <div class="row" style="margin-bottom: 20px;">
+                            <div class="col-6">
+                                <p><strong>Grado: </strong><span t-field="o.grado_id.nombre"/></p>
+                                <p><strong>Estado: </strong><span t-field="o.estado"/></p>
+                            </div>
+
+                            <div class="col-6">
+                                <p><strong>Fecha de apertura: </strong><span t-field="o.name"/></p>
+                                <p t-if="o.fecha_fin"><strong>Fecha de cierre: </strong><span t-field="o.fecha_fin"/></p>
+                            </div>
+                        </div>
+
+                        <div class="row" style="margin-bottom: 30px; font-size: 18px;">
+                            <div class="col-6">
+                                <strong>Nota media: </strong><span t-esc="'%.2f' % o.nota_media"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Créditos superados: </strong><span t-esc="o.creditos_superados"/>
+                            </div>
+                        </div>
+
+                        <p t-if="not o.matricula_ids"><em>Este expediente no tiene matrículas.</em></p>
+
+                        <t t-foreach="o.matricula_ids" t-as="matricula">
+                            <h4 style="margin-top: 20px;">
+                                Curso <span t-field="matricula.name"/>
+                                (<span t-field="matricula.estado"/>)
+                            </h4>
+
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Código</th>
+                                        <th>Asignatura</th>
+                                        <th>Créditos</th>
+                                        <th>Nota</th>
+                                        <th>Resultado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="matricula.matricula_contiene_asignatura_ids" t-as="linea">
+                                        <tr>
+                                            <td><span t-field="linea.asignatura_id.name"/></td>
+                                            <td><span t-field="linea.asignatura_id.nombre"/></td>
+                                            <td><span t-esc="linea.asignatura_id.creditos"/></td>
+                                            <td><span t-esc="'%.2f' % linea.nota"/></td>
+                                            <td>
+                                                <span t-if="linea.nota &gt;= 5" style="color: green;">Superada</span>
+                                                <span t-if="linea.nota &lt; 5" style="color: red;">Suspensa</span>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+
+                            <t t-set="total_creditos" t-value="sum(matricula.matricula_contiene_asignatura_ids.mapped('asignatura_id.creditos'))"/>
+                            <p style="text-align: right;"><strong>Créditos matriculados: </strong><span t-esc="total_creditos"/></p>
+                        </t>
+
+                    </div>
+
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

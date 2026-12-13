@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api
+from odoo.exceptions import ValidationError
 
 class Departamento(models.Model):
     
@@ -23,7 +24,7 @@ class Departamento(models.Model):
     def _check_email(self):
         for record in self:
             if '@' not in record.email or '.' not in record.email.split('@')[-1]:
-                raise models.ValidationError('El email del departamento no es válido.')
+                raise ValidationError('El email del departamento no es válido.')
 
     @api.onchange('email')
     def _onchange_email(self):

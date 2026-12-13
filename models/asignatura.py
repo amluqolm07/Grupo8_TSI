@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api
+from odoo.exceptions import ValidationError
 
 class Asignaturas(models.Model):
     
@@ -29,10 +30,10 @@ class Asignaturas(models.Model):
     def _check_creditos(self):
         for record in self:
             if record.creditos <= 0 or record.creditos > 12:
-                raise models.ValidationError("Los créditos de la asignatura deben ser entre 1 y 12.")
+                raise ValidationError("Los créditos de la asignatura deben ser entre 1 y 12.")
             
     @api.constrains('curso')
     def _check_curso(self):
         for record in self:
             if record.curso < 1 or record.curso > 4:
-                raise models.ValidationError("El curso de la asignatura debe ser entre 1 y 4.")
+                raise ValidationError("El curso de la asignatura debe ser entre 1 y 4.")

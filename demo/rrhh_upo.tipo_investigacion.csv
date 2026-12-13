@@ -1,0 +1,4 @@
+id,name,descriptor
+tipo_basica,"Investigación básica","Generación de conocimiento sin aplicación inmediata"
+tipo_aplicada,"Investigación aplicada","Resolución de problemas prácticos concretos"
+tipo_desarrollo,"Desarrollo tecnológico","Creación de prototipos y productos"

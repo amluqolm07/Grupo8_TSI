@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="grado_report_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 t-esc="doc.name"/>
+                        <p><strong>Código:</strong> <span t-field="doc.name"/></p>
+                        <p><strong>Rama:</strong> <span t-field="doc.rama"/></p>
+                        <p><strong>Número de asignaturas:</strong> <span t-esc="len(doc.asignatura_ids)"/></p>
+                        <p><strong>Número de departamentos:</strong> <span t-esc="len(doc.departamento_ids)"/></p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

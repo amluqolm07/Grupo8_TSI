@@ -28,6 +28,13 @@
                         <!-- <field name="telefono_ids" widget="many2many_tags"/>
                         <fields name="edificio_id" widget="many2one"/> -->
                     </group>
+                    <notebook>
+                        <page name="telefonos" string="Teléfonos">
+                            <group>
+                                <field name="telefono_ids" widget="one2many"/>
+                            </group>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>

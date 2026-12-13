@@ -1,0 +1,4 @@
+id,name,especialidad,fecha_creacion,departamento_ids/id
+eq_ia,"Grupo de Inteligencia Artificial","Aprendizaje automático",2018-03-01,dep_lsi
+eq_datos,"Grupo de Ciencia de Datos","Big Data",2020-09-15,"dep_lsi,dep_eco"
+eq_bio,"Grupo de Biotecnología Vegetal","Genómica",2015-01-10,dep_bio

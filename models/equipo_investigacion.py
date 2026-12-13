@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api
+from odoo.exceptions import ValidationError
 
 class Equipo_Investigacion(models.Model):
     
@@ -11,7 +12,7 @@ class Equipo_Investigacion(models.Model):
     especialidad = fields.Char('Especialidad', required=True)
     fecha_creacion = fields.Date('Fecha de creación', required=True)
     
-    departamento_ids = fields.Many2many('rrhh_upo.departamento', String='Departamentos')
+    departamento_ids = fields.Many2many('rrhh_upo.departamento', string='Departamentos')
     
     equipo_trabaja_investigacion_ids = fields.One2many('rrhh_upo.equipo_trabaja_investigacion', 'equipo_investigacion_id', string='Equipo de investigación')
     

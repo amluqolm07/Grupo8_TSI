@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_rrhh_upo_curso_list" model="ir.ui.view">
+        <field name="name">rrhh_upo.curso.list</field>
+        <field name="model">rrhh_upo.curso</field>
+        <field name="arch" type="xml">
+            <list string="Cursos">
+                <field name="name"/>
+                <field name="tipoCurso_id"/>
+                <field name="ofertaEmpleo_id"/>
+                <field name="fEstimacionHoras" sum="Total horas"/>
+                <field name="fCreditosEcts" optional="show"/>
+                <field name="iNumInscritos" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_rrhh_upo_curso_form" model="ir.ui.view">
+        <field name="name">rrhh_upo.curso.form</field>
+        <field name="model">rrhh_upo.curso</field>
+        <field name="arch" type="xml">
+            <form string="Curso">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-users" disabled="1">
+                            <field name="iNumInscritos" widget="statinfo" string="Inscritos"/>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-graduation-cap" disabled="1">
+                            <field name="fCreditosEcts" widget="statinfo" string="Créditos ECTS"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Nombre del curso (máx. 30 caracteres)"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Datos del curso">
+                            <field name="tipoCurso_id" options="{'no_create': True}"/>
+                            <field name="fEstimacionHoras"/>
+                        </group>
+                        <group string="Oferta asociada">
+                            <field name="ofertaEmpleo_id" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Inscripciones" name="inscripciones">
+                            <field name="inscripcionCurso_ids">
+                                <list>
+                                    <field name="empleado_id"/>
+                                    <field name="dFechaInscripcion"/>
+                                    <field name="dFechaFin"/>
+                                    <field name="sEstado" widget="badge"
+                                           decoration-success="sEstado == 'aceptado'"
+                                           decoration-info="sEstado == 'preseleccionado'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_rrhh_upo_curso_search" model="ir.ui.view">
+        <field name="name">rrhh_upo.curso.search</field>
+        <field name="model">rrhh_upo.curso</field>
+        <field name="arch" type="xml">
+            <search string="Buscar cursos">
+                <field name="name"/>
+                <field name="tipoCurso_id"/>
+                <field name="ofertaEmpleo_id"/>
+                <filter name="con_inscritos" string="Con inscripciones" domain="[('iNumInscritos', '>', 0)]"/>
+                <filter name="sin_inscritos" string="Sin inscripciones" domain="[('iNumInscritos', '=', 0)]"/>
+                <separator/>
+                <filter name="largos" string="Más de 100 horas" domain="[('fEstimacionHoras', '>', 100)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_tipo" string="Tipo de curso" context="{'group_by': 'tipoCurso_id'}"/>
+                    <filter name="group_oferta" string="Oferta de empleo" context="{'group_by': 'ofertaEmpleo_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_rrhh_upo_curso_kanban" model="ir.ui.view">
+        <field name="name">rrhh_upo.curso.kanban</field>
+        <field name="model">rrhh_upo.curso</field>
+        <field name="arch" type="xml">
+            <kanban string="Cursos por tipo" default_group_by="tipoCurso_id">
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold fs-4"/>
+                        <field name="ofertaEmpleo_id" class="text-muted"/>
+                        <div class="d-flex justify-content-between mt-2">
+                            <span><field name="fEstimacionHoras"/> h</span>
+                            <span><i class="fa fa-users" title="Inscritos"/> <field name="iNumInscritos"/></span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_rrhh_upo_curso_pivot" model="ir.ui.view">
+        <field name="name">rrhh_upo.curso.pivot</field>
+        <field name="model">rrhh_upo.curso</field>
+        <field name="arch" type="xml">
+            <pivot string="Análisis de cursos">
+                <field name="tipoCurso_id" type="row"/>
+                <field name="fEstimacionHoras" type="measure"/>
+                <field name="iNumInscritos" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_rrhh_upo_curso" model="ir.actions.act_window">
+        <field name="name">Cursos</field>
+        <field name="res_model">rrhh_upo.curso</field>
+        <field name="view_mode">list,form,kanban,pivot</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crea tu primer curso</p>
+            <p>Cada curso pertenece a un tipo y está asociado a una oferta de empleo.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_rrhh_upo_cursos_root" name="Cursos" sequence="10"/>
+    <menuitem id="menu_rrhh_upo_curso" name="Cursos"
+              parent="menu_rrhh_upo_cursos_root"
+              action="action_rrhh_upo_curso" sequence="10"/>
+
+</odoo>

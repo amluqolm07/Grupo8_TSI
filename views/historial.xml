@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista Lista -->
+    <record id="view_rrhh_upo_historial_list" model="ir.ui.view">
+        <field name="name">rrhh_upo.historial.list</field>
+        <field name="model">rrhh_upo.historial</field>
+        <field name="arch" type="xml">
+            <list string="Historial de Solicitudes">
+                <field name="name"/>
+                <field name="solicitud_id"/>
+                <field name="dtFechaCambioHistorial"/>
+                <field name="sEstado" widget="badge" decoration-info="sEstado == 'recibida'" decoration-warning="sEstado == 'preseleccionado'" decoration-success="sEstado == 'aceptado'"/>
+                <field name="bEstadoFinal"/>
+                <field name="sMotivo"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista Formulario -->
+    <record id="view_rrhh_upo_historial_form" model="ir.ui.view">
+        <field name="name">rrhh_upo.historial.form</field>
+        <field name="model">rrhh_upo.historial</field>
+        <field name="arch" type="xml">
+            <form string="Registro de Historial">
+                <header>
+                    <field name="sEstado" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="solicitud_id"/>
+                            <field name="dtFechaCambioHistorial"/>
+                        </group>
+                        <group>
+                            <field name="bEstadoFinal"/>
+                            <field name="iLongitudMotivo"/>
+                        </group>
+                    </group>
+                    <group string="Motivo del Cambio">
+                        <field name="sMotivo" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista Kanban -->
+    <record id="view_rrhh_upo_historial_kanban" model="ir.ui.view">
+        <field name="name">rrhh_upo.historial.kanban</field>
+        <field name="model">rrhh_upo.historial</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="sEstado">
+                <field name="solicitud_id"/>
+                <field name="dtFechaCambioHistorial"/>
+                <field name="sEstado"/>
+                <field name="sMotivo"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                            <strong><field name="solicitud_id"/></strong>
+                            <div><field name="dtFechaCambioHistorial"/></div>
+                            <div class="text-muted"><field name="sMotivo"/></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Vista Pivot -->
+    <record id="view_rrhh_upo_historial_pivot" model="ir.ui.view">
+        <field name="name">rrhh_upo.historial.pivot</field>
+        <field name="model">rrhh_upo.historial</field>
+        <field name="arch" type="xml">
+            <pivot string="Análisis de Historial">
+                <field name="solicitud_id" type="row"/>
+                <field name="sEstado" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Vista Búsqueda -->
+    <record id="view_rrhh_upo_historial_search" model="ir.ui.view">
+        <field name="name">rrhh_upo.historial.search</field>
+        <field name="model">rrhh_upo.historial</field>
+        <field name="arch" type="xml">
+            <search string="Buscar en Historial">
+                <field name="solicitud_id"/>
+                <field name="sMotivo"/>
+                <filter string="Estado Final Alcanzado" name="filter_estado_final" domain="[('bEstadoFinal', '=', True)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Solicitud" name="group_solicitud" context="{'group_by': 'solicitud_id'}"/>
+                    <filter string="Estado" name="group_estado" context="{'group_by': 'sEstado'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Acción de Ventana -->
+    <record id="action_curso_historial" model="ir.actions.act_window">
+        <field name="name">historial</field>
+        <field name="res_model">rrhh_upo.historial</field>
+        <field name="view_mode">list,form,kanban,pivot</field>
+    </record>
+</odoo>

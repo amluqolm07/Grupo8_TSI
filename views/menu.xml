@@ -1,28 +1,123 @@
+
 <odoo>
     <!-- Menú principal -->
-    <menuitem name="RRHH_UPO" id="main_rrhh_upo_menu" groups="group_rrhh_upo_manager"/>
+    <menuitem name="RRHH UPO" id="main_rrhh_upo_menu" groups="group_rrhh_manager"/>
 
     <!--  Académico  -->
-    <menuitem name="Académico" id="academico_menu" parent="main_rrhh_upo_menu" groups="group_rrhh_upo_manager" sequence="10"/>
-    <menuitem name="Grados" id="grados_menu" parent="academico_menu" groups="group_rrhh_upo_manager" action="grado_list_action" sequence="1"/>
-    <menuitem name="Asignaturas" id="asignaturas_menu" parent="academico_menu" groups="group_rrhh_upo_manager" action="asignatura_list_action" sequence="2"/>
-    <menuitem name="Expedientes" id="expedientes_menu" parent="academico_menu" groups="group_rrhh_upo_manager" action="expediente_list_action" sequence="3"/>
-    <menuitem name="Matrículas" id="matriculas_menu" parent="academico_menu" groups="group_rrhh_upo_manager" action="matricula_list_action" sequence="4"/>
+    <menuitem name="Académico" id="academico_menu" parent="main_rrhh_upo_menu" groups="group_rrhh_manager" sequence="10"/>
+    <menuitem name="Grados" id="grados_menu" parent="academico_menu" groups="group_rrhh_manager" action="grado_list_action" sequence="1"/>
+    <menuitem name="Asignaturas" id="asignaturas_menu" parent="academico_menu" groups="group_rrhh_manager" action="asignatura_list_action" sequence="2"/>
+    <menuitem name="Expedientes" id="expedientes_menu" parent="academico_menu" groups="group_rrhh_manager" action="expediente_list_action" sequence="3"/>
+    <menuitem name="Matrículas" id="matriculas_menu" parent="academico_menu" groups="group_rrhh_manager" action="matricula_list_action" sequence="4"/>
 
     <!--  Departamentos  -->
-    <menuitem name="Departamentos" id="departamentos_root_menu" parent="main_rrhh_upo_menu" groups="group_rrhh_upo_manager" sequence="20"/>
-    <menuitem name="Departamentos" id="departamentos_menu" parent="departamentos_root_menu" groups="group_rrhh_upo_manager" action="departamento_list_action" sequence="1"/>
+    <menuitem name="Departamentos" id="departamentos_root_menu" parent="main_rrhh_upo_menu" groups="group_rrhh_manager" sequence="20"/>
+    <menuitem name="Departamentos" id="departamentos_menu" parent="departamentos_root_menu" groups="group_rrhh_manager" action="departamento_list_action" sequence="1"/>
 
     <!--  Investigación  -->
-    <menuitem name="Investigación" id="investigacion_root_menu" parent="main_rrhh_upo_menu" groups="group_rrhh_upo_manager" sequence="30"/>
-    <menuitem name="Investigaciones" id="investigaciones_menu" parent="investigacion_root_menu" groups="group_rrhh_upo_manager" action="investigacion_list_action" sequence="1"/>
-    <menuitem name="Equipos de investigación" id="equipos_investigacion_menu" parent="investigacion_root_menu" groups="group_rrhh_upo_manager" action="equipo_investigacion_list_action" sequence="2"/>
-    <menuitem name="Financiaciones" id="financiaciones_menu" parent="investigacion_root_menu" groups="group_rrhh_upo_manager" action="financiacion_list_action" sequence="3"/>
-    <menuitem name="Tipos de investigación" id="tipos_investigacion_menu" parent="investigacion_root_menu" groups="group_rrhh_upo_manager" action="tipo_investigacion_list_action" sequence="4"/>
-    <menuitem name="Resumen (OWL)" id="resumen_investigacion_owl_menu" parent="investigacion_root_menu" groups="group_rrhh_upo_manager" action="action_owl_resumen_investigacion" sequence="5"/>
+    <menuitem name="Investigación" id="investigacion_root_menu" parent="main_rrhh_upo_menu" groups="group_rrhh_manager" sequence="30"/>
+    <menuitem name="Investigaciones" id="investigaciones_menu" parent="investigacion_root_menu" groups="group_rrhh_manager" action="investigacion_list_action" sequence="1"/>
+    <menuitem name="Equipos de investigación" id="equipos_investigacion_menu" parent="investigacion_root_menu" groups="group_rrhh_manager" action="equipo_investigacion_list_action" sequence="2"/>
+    <menuitem name="Financiaciones" id="financiaciones_menu" parent="investigacion_root_menu" groups="group_rrhh_manager" action="financiacion_list_action" sequence="3"/>
+    <menuitem name="Tipos de investigación" id="tipos_investigacion_menu" parent="investigacion_root_menu" groups="group_rrhh_manager" action="tipo_investigacion_list_action" sequence="4"/>
+    <menuitem name="Resumen (OWL)" id="resumen_investigacion_owl_menu" parent="investigacion_root_menu" groups="group_rrhh_manager" action="action_owl_resumen_investigacion" sequence="5"/>
 
     <!--  Solicitudes  -->
-    <menuitem name="Solicitudes" id="solicitudes_root_menu" parent="main_rrhh_upo_menu" groups="group_rrhh_upo_manager" sequence="40"/>
-    <menuitem name="Solicitudes" id="solicitudes_menu" parent="solicitudes_root_menu" groups="group_rrhh_upo_manager" action="solicitud_list_action" sequence="1"/>
-    <menuitem name="Gestor (OWL)" id="gestor_solicitudes_owl_menu" parent="solicitudes_root_menu" groups="group_rrhh_upo_manager" action="action_owl_gestor_solicitudes" sequence="2"/>
+    <menuitem name="Solicitudes" id="solicitudes_root_menu" parent="main_rrhh_upo_menu" groups="group_rrhh_manager" sequence="40"/>
+    <menuitem name="Solicitudes" id="solicitudes_menu" parent="solicitudes_root_menu" groups="group_rrhh_manager" action="solicitud_list_action" sequence="1"/>
+    <menuitem name="Gestor (OWL)" id="gestor_solicitudes_owl_menu" parent="solicitudes_root_menu" groups="group_rrhh_manager" action="action_owl_gestor_solicitudes" sequence="2"/>
+
+    
+    <menuitem name="Gestión" id="rrhh_upo_menu" groups="group_rrhh_manager" parent="main_rrhh_upo_menu" sequence="50"/>
+
+    <record id="action_rrhh_upo_cita_owl_js" model="ir.actions.client">
+        <field name="name">Citas OWL</field>
+        <field name="tag">rrhh_upo.cita_owl_action</field>
+    </record>
+
+    <record id="action_rrhh_upo_entrevista_owl_js" model="ir.actions.client">
+        <field name="name">Entrevistas OWL</field>
+        <field name="tag">rrhh_upo.entrevista_owl_action</field>
+    </record>
+
+    <record id="action_rrhh_upo_sesion_owl_js" model="ir.actions.client">
+        <field name="name">Sesiones OWL</field>
+        <field name="tag">rrhh_upo.sesion_owl_action</field>
+    </record>
+
+    <record id="action_rrhh_upo_historial_laboral_owl_js" model="ir.actions.client">
+        <field name="name">Historial Laboral OWL</field>
+        <field name="tag">rrhh_upo.action_HistorialLaboralOwl_js</field>
+    </record>
+
+    <record id="action_rrhh_upo_sala_owl_js" model="ir.actions.client">
+        <field name="name">Salas OWL</field>
+        <field name="tag">rrhh_upo.sala_owl_action</field>
+    </record>
+
+    <record id="action_rrhh_upo_parte_horario_owl_js" model="ir.actions.client">
+        <field name="name">Partes Horarios OWL</field>
+        <field name="tag">rrhh_upo.parte_horario_owl_action</field>
+    </record>
+
+    <menuitem name="Citas" id="cita_menu" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_cita"/>
+    <menuitem name="Citas OWL" id="menu_rrhh_upo_cita_owl" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_cita_owl_js"/>
+
+    <menuitem name="Entrevistas" id="entrevista_menu" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_entrevista"/>
+    <menuitem name="Entrevistas OWL" id="menu_rrhh_upo_entrevista_owl" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_entrevista_owl_js"/>
+
+    <menuitem name="Sesiones" id="sesion_menu" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_sesion"/>
+    <menuitem name="Sesiones OWL" id="menu_rrhh_upo_sesion_owl" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_sesion_owl_js"/>
+
+    <menuitem name="Historial Laboral" id="historial_laboral_menu" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_historial_laboral"/>
+    <menuitem name="Historial Laboral OWL" id="menu_rrhh_upo_historial_laboral_owl" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_historial_laboral_owl_js"/>
+
+    <menuitem name="Salas" id="sala_menu" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_sala"/>
+    <menuitem name="Salas OWL" id="menu_rrhh_upo_sala_owl" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_sala_owl_js"/>
+
+    <menuitem name="Partes Horarios" id="parte_horario_menu" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_parte_horario"/>
+    <menuitem name="Partes Horarios OWL" id="menu_rrhh_upo_parte_horario_owl" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_parte_horario_owl_js"/>
+
+    <menuitem name="Tipos de Cita" id="tipo_cita_menu" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_tipo_cita"/>
+    <menuitem name="Tipos de Entrevista" id="tipo_entrevista_menu" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_tipo_entrevista"/>
+    <menuitem name="Tipos de Sala" id="tipo_sala_menu" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_tipo_sala"/>
+    <menuitem name="Tipos de Sesión" id="tipo_sesion_menu" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_tipo_sesion"/>
+
+    <menuitem name='Ayudas' id='ayuda_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_upo_ayuda'/>
+    <menuitem name='Cursos' id='curso_sub_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_upo_curso'/>
+    <menuitem name='Edificios' id='edificio_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_upo_edificio'/>
+    <menuitem name='Encuestas' id='encuesta_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_upo_encuesta'/>
+    <menuitem name='Entidades Externas' id='entidad_externa_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_upo_entidad_externa'/>
+    <menuitem name='Experiencias Laborales' id='experiencia_laboral_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_upo_experiencia_laboral'/>
+    <menuitem name='Historiales' id='historial_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_upo_historial'/>
+    <menuitem name='Inscripciones a Cursos' id='inscripcion_curso_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_upo_inscripcion_curso'/>
+    <menuitem name='Pruebas' id='prueba_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_upo_prueba'/>
+    <menuitem name='Tipos de Curso' id='tipo_curso_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_upo_tipo_curso'/>
+
+    <menuitem name='Permisos' id='permisos_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_permiso'/>
+    <menuitem name='Roles' id='rol_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_rol'/>
+    <menuitem name='Personas' id='persona_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_persona'/>
+    <menuitem name='Usuarios' id='usuario_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_usuario'/>
+    <menuitem name='Alumnos' id='alumno_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_alumno'/>
+    <menuitem name='Empleados' id='empleado_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_empleado'/>
+    <menuitem name='PDIs' id='pdi_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_personal_docente_investigador'/>
+    <menuitem name='Personal Externo' id='personal_externo_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_personal_externo'/>
+    <menuitem name='Personal RRHH' id='personal_rrhh_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_personal_rrhh'/>
+    <menuitem name='Personal Técnico' id='personal_tecnico_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_personal_tecnico'/>
+
+    <menuitem name="Tipos de contrato" id="tipo_contrato_menu" parent="rrhh_menu" groups="group_rrhh_manager" action="tipo_contrato_list_action"/>
+    <menuitem name="Contratos" id="contrato_menu" parent="rrhh_menu" groups="group_rrhh_manager" action="contrato_list_action"/>
+    <menuitem name="Nóminas" id="nomina_menu" parent="rrhh_menu" groups="group_rrhh_manager" action="nomina_list_action"/>
+    <menuitem name="Conceptos" id="concepto_menu" parent="rrhh_menu" groups="group_rrhh_manager" action="concepto_list_action"/>
+    <menuitem name="Tipos de concepto" id="tipo_concepto_menu" parent="rrhh_menu" groups="group_rrhh_manager" action="tipo_concepto_list_action"/>
+    <menuitem name="Eventos" id="evento_menu" parent="rrhh_menu" groups="group_rrhh_manager" action="evento_list_action"/>
+    <menuitem name="Horarios" id="horario_menu" parent="rrhh_menu" groups="group_rrhh_manager" action="horario_list_action"/>
+    <menuitem name="Jornadas" id="jornada_menu" parent="rrhh_menu" groups="group_rrhh_manager" action="jornada_list_action"/>
+    <menuitem name="Ofertas de empleo" id="oferta_empleo_menu" parent="rrhh_menu" groups="group_rrhh_manager" action="oferta_empleo_list_action"/>
+    <menuitem name="Stands" id="stand_menu" parent="rrhh_menu" groups="group_rrhh_manager" action="stand_list_action"/>
+    <menuitem name="Contratos OWL" id="contrato_menu_owl" parent="rrhh_menu" groups="group_rrhh_manager" action="action_contratos_owl"/>
+    <menuitem name="Nóminas OWL" id="nomina_menu_owl" parent="rrhh_menu" groups="group_rrhh_manager" action="action_nominas_owl"/>
+    <menuitem name="Ofertas de empleo OWL" id="oferta_empleo_menu_owl" parent="rrhh_menu" groups="group_rrhh_manager" action="action_ofertas_empleo_owl"/>
+    <menuitem name="Eventos OWL" id="evento_menu_owl" parent="rrhh_menu" groups="group_rrhh_manager" action="action_eventos_owl"/>
+    <menuitem name="Jornadas OWL" id="jornada_menu_owl" parent="rrhh_menu" groups="group_rrhh_manager" action="action_jornadas_owl"/>
 </odoo>

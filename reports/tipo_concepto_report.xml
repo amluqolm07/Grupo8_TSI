@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="tipo_concepto_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div style="background-color: #263b5e; color: white; padding: 20px; text-align: center; border-radius: 5px;">
+                            <h1 style="color: white; margin: 0;">TIPO DE CONCEPTO</h1>
+                            <p style="margin: 5px 0 0 0;">Información del tipo de concepto salarial</p>
+                        </div>
+
+                        <h3 style="color: #263b5e; margin-top: 25px;">Datos generales</h3>
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr style="background-color: #edf1f7;">
+                                <td style="padding: 10px; width: 35%;"><strong>Código</strong></td>
+                                <td style="padding: 10px;"><span t-field="o.name"/></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;"><strong>Nombre</strong></td>
+                                <td style="padding: 10px;"><span t-field="o.sNombre"/></td>
+                            </tr>
+                            <tr style="background-color: #edf1f7;">
+                                <td style="padding: 10px;"><strong>Porcentaje</strong></td>
+                                <td style="padding: 10px;"><span t-field="o.fPorcentaje"/> %</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;"><strong>Tipo</strong></td>
+                                <td style="padding: 10px;">
+                                    <span t-if="o.bEsDeduccion" style="color: #c0392b; font-weight: bold;">Deducción</span>
+                                    <span t-else="" style="color: green; font-weight: bold;">No es deducción</span>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <h3 style="color: #263b5e; margin-top: 25px;">Descripción</h3>
+                        <div style="background-color: #edf1f7; padding: 15px; min-height: 60px;">
+                            <span t-if="o.sDescripcion" t-field="o.sDescripcion"/>
+                            <span t-else="" style="color: #777;">No se ha proporcionado una descripción.</span>
+                        </div>
+
+                        <h3 style="color: #263b5e; margin-top: 25px;">Conceptos asociados</h3>
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background-color: #263b5e; color: white;">
+                                    <th style="padding: 10px; color: white; text-align: left;">Concepto</th>
+                                    <th style="padding: 10px; color: white; text-align: right;">Importe</th>
+                                    <th style="padding: 10px; color: white; text-align: left;">Nómina</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.concepto_ids" t-as="concepto" style="background-color: #edf1f7;">
+                                    <td style="padding: 10px;"><span t-field="concepto.sNombre"/></td>
+                                    <td style="padding: 10px; text-align: right;"><span t-field="concepto.fImporte"/></td>
+                                    <td style="padding: 10px;"><span t-field="concepto.nomina_id"/></td>
+                                </tr>
+                                <tr t-if="not o.concepto_ids">
+                                    <td colspan="3" style="padding: 12px; text-align: center; color: #777;">
+                                        No hay conceptos asociados a este tipo.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div style="margin-top: 30px; padding: 12px; background-color: #edf1f7; border-left: 4px solid #263b5e;">
+                            <strong>Información:</strong>
+                            Este tipo determina cómo se clasifica y calcula el importe de los conceptos asociados a las nóminas.
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

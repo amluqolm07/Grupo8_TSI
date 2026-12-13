@@ -1,0 +1,64 @@
+<odoo>
+    <template id="rrhh_upo_puesto_trabajo_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="oe_structure" />
+                        <div class="row" style="font-size: 24px; margin-bottom: 20px;">
+                            <span style="font-weight: bold; text-decoration: underline; ">Puesto:</span>
+                            <span style="color: #999999;" t-field="o.name" />
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-2" style="margin: auto; text-align: center; padding-left: 15px; padding-right: 15px; border-right: 2px solid #cccccc;">
+                                <p style="padding-top: 10px;">Ficha de puesto</p>
+                                <p t-field="o.name" style="font-size: 14px; font-weight: bold;" />
+                            </div>
+                            <div class="col-xs-8" style="text-align: left; margin: auto; padding-left: 15px; padding-top: 10px;">
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <p><strong>Puesto: </strong></p>
+                                            <p><strong>Categoría profesional: </strong></p>
+                                            <p><strong>Departamento: </strong></p>
+                                            <p><strong>Plazas: </strong></p>
+                                            <p><strong>Empleado: </strong></p>
+                                        </td>
+                                        <td style="padding-left: 10px;">
+                                            <p t-field="o.name" />
+                                            <p t-field="o.categoria_profesional" />
+                                            <p t-field="o.department_id" />
+                                            <p t-field="o.no_of_recruitment" />
+                                            <p t-field="o.empleado_id" />
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <div t-if="o.oferta_empleo_id" class="row" style="margin-top: 40px; font-weight: bold; font-size: 19px;">
+                            Oferta de empleo de <span t-field="o.name" />
+                        </div>
+                        <div t-if="o.oferta_empleo_id" id="oferta_puesto" class="row" style="margin-top: 10px;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Oferta</th>
+                                        <th>Vacantes</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="o.oferta_empleo_id" t-as="linea">
+                                        <tr>
+                                            <td><p t-field="linea.display_name" /></td>
+                                            <td><p t-field="linea.iVacantes" /></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

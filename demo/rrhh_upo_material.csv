@@ -1,0 +1,5 @@
+id,name,state,cantidad,descriptor,oferta_empleo_id/id
+demo_material_portatil,Portatil,disponible,10,"Portátil de 15 pulgadas con 16 GB de RAM.",oferta_empleo_1
+demo_material_monitor,Monitor,disponible,15,"Monitor de 24 pulgadas.",oferta_empleo_1
+demo_material_cuaderno,Cuaderno,disponible,200,"Cuaderno A4 cuadriculado para el personal nuevo.",oferta_empleo_2
+demo_material_silla,Silla ergonomica,no disponible,5,"Pendiente de reposición.",

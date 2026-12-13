@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista Lista -->
+    <record id="view_rrhh_upo_experiencia_laboral_list" model="ir.ui.view">
+        <field name="name">rrhh_upo.experiencia_laboral.list</field>
+        <field name="model">rrhh_upo.experiencia_laboral</field>
+        <field name="arch" type="xml">
+            <list string="Experiencias Laborales">
+                <field name="name"/>
+                <field name="solicitud_id"/>
+                <field name="sNombreEmpresa"/>
+                <field name="sCargo"/>
+                <field name="dFechaInicioExperiencia"/>
+                <field name="dFechaFinExperiencia"/>
+                <field name="bTrabajoActual"/>
+                <field name="iDiasTrabajados"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista Formulario -->
+    <record id="view_rrhh_upo_experiencia_laboral_form" model="ir.ui.view">
+        <field name="name">rrhh_upo.experiencia_laboral.form</field>
+        <field name="model">rrhh_upo.experiencia_laboral</field>
+        <field name="arch" type="xml">
+            <form string="Experiencia Laboral">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Datos del Puesto">
+                            <field name="solicitud_id"/>
+                            <field name="sNombreEmpresa"/>
+                            <field name="sCargo"/>
+                        </group>
+                        <group string="Periodo">
+                            <field name="dFechaInicioExperiencia"/>
+                            <field name="dFechaFinExperiencia"/>
+                            <field name="bTrabajoActual"/>
+                            <field name="iDiasTrabajados"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista Calendario -->
+    <record id="view_rrhh_upo_experiencia_laboral_calendar" model="ir.ui.view">
+        <field name="name">rrhh_upo.experiencia_laboral.calendar</field>
+        <field name="model">rrhh_upo.experiencia_laboral</field>
+        <field name="arch" type="xml">
+            <calendar string="Cronología de Experiencia" date_start="dFechaInicioExperiencia" date_stop="dFechaFinExperiencia" color="solicitud_id">
+                <field name="solicitud_id"/>
+                <field name="sNombreEmpresa"/>
+                <field name="sCargo"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Vista Gráfico -->
+    <record id="view_rrhh_upo_experiencia_laboral_graph" model="ir.ui.view">
+        <field name="name">rrhh_upo.experiencia_laboral.graph</field>
+        <field name="model">rrhh_upo.experiencia_laboral</field>
+        <field name="arch" type="xml">
+            <graph string="Días de Experiencia por Empresa" type="bar">
+                <field name="sNombreEmpresa"/>
+                <field name="iDiasTrabajados" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Vista Búsqueda -->
+    <record id="view_rrhh_upo_experiencia_laboral_search" model="ir.ui.view">
+        <field name="name">rrhh_upo.experiencia_laboral.search</field>
+        <field name="model">rrhh_upo.experiencia_laboral</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Experiencia Laboral">
+                <field name="solicitud_id"/>
+                <field name="sNombreEmpresa"/>
+                <field name="sCargo"/>
+                <filter string="Trabajo Actual" name="filter_trabajo_actual" domain="[('bTrabajoActual', '=', True)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Solicitud" name="group_solicitud" context="{'group_by': 'solicitud_id'}"/>
+                    <filter string="Empresa" name="group_empresa" context="{'group_by': 'sNombreEmpresa'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Acción de Ventana -->
+    <record id="action_curso_experiencia_laboral" model="ir.actions.act_window">
+        <field name="name">experiencia_laboral</field>
+        <field name="res_model">rrhh_upo.experiencia_laboral</field>
+        <field name="view_mode">list,form,calendar,graph</field>
+    </record>
+</odoo>

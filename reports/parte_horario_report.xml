@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_rrhh_upo_parte_horario_report" model="ir.actions.report">
+        <field name="name">Informe de Parte Horario</field>
+        <field name="model">rrhh_upo.parte_horario</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">RRHH_UPO.report_parte_horario_template</field>
+        <field name="report_file">RRHH_UPO.report_parte_horario_template</field>
+        <field name="print_report_name">'Parte_Horario_%s' % (object.name or 'registro')</field>
+        <field name="binding_model_id" ref="model_rrhh_upo_parte_horario"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_parte_horario_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: Arial, sans-serif; color: #222222;">
+                        <div style="border-bottom: 3px solid #4A2C5A; padding-bottom: 10px; margin-bottom: 16px;">
+                            <div style="font-size: 11px; color: #4A2C5A; font-weight: bold; text-transform: uppercase;">
+                                Control de jornada · RRHH UPO
+                            </div>
+                            <h2 style="margin: 2px 0 0 0; font-size: 20px; color: #4A2C5A;">
+                                Parte Horario — <span t-field="o.name"/>
+                            </h2>
+                        </div>
+
+                        <div class="row" style="margin-bottom: 16px;">
+                            <div class="col-6">
+                                <div style="border: 1px solid #D5C7DC; background-color: #F9F5FB; padding: 10px 12px; border-radius: 4px;">
+                                    <div style="font-size: 11px; color: #4A2C5A; font-weight: bold;">ENTRADA</div>
+                                    <div style="font-size: 14px; margin-top: 4px;"><span t-field="o.dFecha_hora_entrada"/></div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div style="border: 1px solid #D5C7DC; background-color: #F9F5FB; padding: 10px 12px; border-radius: 4px;">
+                                    <div style="font-size: 11px; color: #4A2C5A; font-weight: bold;">SALIDA</div>
+                                    <div style="font-size: 14px; margin-top: 4px;"><span t-field="o.dFecha_hora_salida"/></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <table class="table table-sm table-bordered" style="margin-bottom: 16px;">
+                            <tr>
+                                <th style="width: 35%; background-color: #F2ECF5; color: #4A2C5A;">Horas trabajadas</th>
+                                <td><span t-field="o.fHoras_trabajadas"/> h</td>
+                            </tr>
+                            <tr>
+                                <th style="background-color: #F2ECF5; color: #4A2C5A;">Método de validación</th>
+                                <td><span t-field="o.sMetodo_validacion"/></td>
+                            </tr>
+                            <tr>
+                                <th style="background-color: #F2ECF5; color: #4A2C5A;">Validado</th>
+                                <td>
+                                    <t t-if="o.bValidado">Sí</t>
+                                    <t t-else="">No</t>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <div style="border: 1px dashed #4A2C5A; padding: 10px 12px; border-radius: 4px;">
+                            <div style="font-weight: bold; color: #4A2C5A; margin-bottom: 4px;">
+                                Incidencias / Justificaciones
+                            </div>
+                            <div t-field="o.sIncidencias"/>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

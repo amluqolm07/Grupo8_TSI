@@ -1,0 +1,5 @@
+id,name,rama,solicitud_ids/id
+demo_titulo_informatica,Grado Informatica,Ingenieria,solicitud_1
+demo_titulo_telecos,Grado Telecos,Ingenieria,solicitud_2
+demo_titulo_ade,Grado en ADE,Ciencias Sociales,solicitud_1
+demo_titulo_master,Master en Datos,Ingenieria,solicitud_2

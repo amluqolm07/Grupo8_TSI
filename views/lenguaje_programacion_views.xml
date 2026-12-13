@@ -1,0 +1,72 @@
+<odoo>
+    <record id="rrhh_upo_lenguaje_form_view" model="ir.ui.view">
+        <field name="name">rrhh_upo.lenguaje_programacion.form</field>
+        <field name="model">rrhh_upo.lenguaje_programacion</field>
+        <field name="arch" type="xml">
+            <form string="Lenguaje de programación">
+                <header>
+                    <button name="action_quitar_requisitos" string="Quitar requisitos" type="object" class="oe_highlight"/>
+                    <button name="action_print_lenguaje_programacion" string="Imprimir lenguaje" type="object" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Propósito" name="proposito">
+                            <group>
+                                <field name="proposito_id" widget="many2one"/>
+                            </group>
+                        </page>
+                        <page string="Requisitos" name="requisitos">
+                            <field name="requisito_id">
+                                <list>
+                                    <field name="requisito_id"/>
+                                    <field name="nivel_necesidad"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="rrhh_upo_lenguaje_list_view" model="ir.ui.view">
+        <field name="name">rrhh_upo.lenguaje_programacion.list</field>
+        <field name="model">rrhh_upo.lenguaje_programacion</field>
+        <field name="arch" type="xml">
+            <list string="Lenguajes">
+                <field name="name"/>
+                <field name="proposito_id" widget="many2one"/>
+                <field name="requisito_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="rrhh_upo_lenguaje_search_view" model="ir.ui.view">
+        <field name="name">rrhh_upo.lenguaje_programacion.search</field>
+        <field name="model">rrhh_upo.lenguaje_programacion</field>
+        <field name="arch" type="xml">
+            <search>
+                <filter name="search_proposito" string="Con propósito" domain="[('proposito_id','!=',False)]"/>
+                <separator orientation="vertical"/>
+                <group>
+                    <filter name="group_by_proposito" string="Propósito" context="{'group_by':'proposito_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="lenguaje_list_action" model="ir.actions.act_window">
+        <field name="name">Lenguajes de programación</field>
+        <field name="res_model">rrhh_upo.lenguaje_programacion</field>
+        <field name="search_view_id" ref="rrhh_upo_lenguaje_search_view"/>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crea el primer lenguaje</p>
+        </field>
+    </record>
+</odoo>

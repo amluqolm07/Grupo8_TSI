@@ -1,0 +1,96 @@
+<odoo>
+    <record id="rrhh_upo_material_form_view" model="ir.ui.view">
+        <field name="name">rrhh_upo.material.form</field>
+        <field name="model">rrhh_upo.material</field>
+        <field name="arch" type="xml">
+            <form string="Material">
+                <header>
+                    <button name="action_reponer50" string="Reponer 50" type="object" class="oe_highlight"/>
+                    <button name="action_print_material" string="Imprimir material" type="object" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                            <field name="cantidad"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Oferta" name="oferta">
+                            <group>
+                                <field name="oferta_empleo_id" widget="many2one"/>
+                            </group>
+                        </page>
+                        <page string="Especificaciones" name="especificaciones">
+                            <group>
+                                <field name="descriptor"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="rrhh_upo_material_list_view" model="ir.ui.view">
+        <field name="name">rrhh_upo.material.list</field>
+        <field name="model">rrhh_upo.material</field>
+        <field name="arch" type="xml">
+            <list string="Materiales">
+                <field name="name"/>
+                <field name="state"/>
+                <field name="cantidad"/>
+                <field name="descriptor"/>
+                <field name="oferta_empleo_id" widget="many2one"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="rrhh_upo_material_pivot_view" model="ir.ui.view">
+        <field name="name">rrhh_upo.material.pivot</field>
+        <field name="model">rrhh_upo.material</field>
+        <field name="arch" type="xml">
+            <pivot string="Materiales">
+                <field name="state" type="row"/>
+                <field name="cantidad" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="rrhh_upo_material_graph_view" model="ir.ui.view">
+        <field name="name">rrhh_upo.material.graph</field>
+        <field name="model">rrhh_upo.material</field>
+        <field name="arch" type="xml">
+            <graph string="Cantidad por material" type="bar">
+                <field name="name"/>
+                <field name="cantidad" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="rrhh_upo_material_search_view" model="ir.ui.view">
+        <field name="name">rrhh_upo.material.search</field>
+        <field name="model">rrhh_upo.material</field>
+        <field name="arch" type="xml">
+            <search>
+                <filter name="search_disponible" string="Disponibles" domain="[('state','=','disponible')]"/>
+                <separator orientation="vertical"/>
+                <group>
+                    <filter name="group_by_oferta" string="Oferta" context="{'group_by':'oferta_empleo_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="material_list_action" model="ir.actions.act_window">
+        <field name="name">Materiales</field>
+        <field name="res_model">rrhh_upo.material</field>
+        <field name="search_view_id" ref="rrhh_upo_material_search_view"/>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crea el primer material</p>
+        </field>
+    </record>
+</odoo>

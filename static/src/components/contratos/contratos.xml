@@ -1,0 +1,238 @@
+<templates xml:space="preserve">
+    <t t-name="rrhh_upo.ContratosComponent" owl="1">
+        <div class="ContratosComponent-container">
+
+            
+            <div class="row mx-2 mt-3">
+                <div class="col-lg-6">
+                    <h3>Gestión de contratos</h3>
+
+                    <button class="btn btn-primary"
+                            data-bs-toggle="modal"
+                            data-bs-target="#contratoModal"
+                            t-on-click="addContrato">
+                        Nuevo contrato
+                    </button>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="input-group">
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Buscar por referencia..."
+                               t-ref="search-input"
+                               t-on-keyup="searchContratos"/>
+
+                        <button class="btn btn-outline-primary"
+                                t-on-click="searchContratos">
+                            Buscar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="row m-2">
+                <div class="col">
+                    <table class="table table-striped table-hover border">
+                        <thead>
+                            <tr>
+                                <th>Referencia</th>
+                                <th>Fecha inicio</th>
+                                <th>Fecha fin</th>
+                                <th>Salario base</th>
+                                <th>Tipo de contrato</th>
+                                <th>Activo</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr t-foreach="state.contratoList"
+                                t-as="contrato"
+                                t-key="contrato.id">
+
+                                <td>
+                                    <span t-esc="contrato.name"/>
+                                </td>
+
+                                <td>
+                                    <span t-esc="contrato.dFechaInicio"/>
+                                </td>
+
+                                <td>
+                                    <span t-esc="contrato.dFechaFin"/>
+                                </td>
+
+                                <td>
+                                    <span t-esc="contrato.fSalarioBase"/>
+                                </td>
+
+                                <td>
+                                    <span t-if="contrato.tipo_contrato_id"
+                                          t-esc="contrato.tipo_contrato_id[1]"/>
+                                </td>
+
+                                <td>
+                                    <span t-if="contrato.bActivo"
+                                          class="badge bg-success">
+                                        Sí
+                                    </span>
+
+                                    <span t-else=""
+                                          class="badge bg-danger">
+                                        No
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <button class="btn btn-success me-2"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#contratoModal"
+                                            t-on-click="() => this.editContrato(contrato)">
+                                        Editar
+                                    </button>
+
+                                    <button class="btn btn-danger"
+                                            t-on-click="() => this.deleteContrato(contrato)">
+                                        Eliminar
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            
+            <div class="modal fade"
+                 id="contratoModal"
+                 tabindex="-1"
+                 aria-hidden="true">
+
+                <div class="modal-dialog">
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <h5 class="modal-title">
+                                <t t-if="state.isEdit">
+                                    Editar contrato
+                                </t>
+                                <t t-else="">
+                                    Nuevo contrato
+                                </t>
+                            </h5>
+
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="modal"
+                                    aria-label="Close"/>
+                        </div>
+
+                        <div class="modal-body">
+
+                            
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Referencia
+                                </label>
+
+                                <input type="text"
+                                       class="form-control"
+                                       t-model="state.contrato.name"/>
+                            </div>
+
+                            
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Fecha de inicio
+                                </label>
+
+                                <input type="datetime-local"
+                                       class="form-control"
+                                       t-model="state.contrato.dFechaInicio"/>
+                            </div>
+
+                           
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Fecha de fin
+                                </label>
+
+                                <input type="datetime-local"
+                                       class="form-control"
+                                       t-model="state.contrato.dFechaFin"/>
+                            </div>
+
+                            
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Salario base
+                                </label>
+
+                                <input type="number"
+                                       step="0.01"
+                                       min="0"
+                                       class="form-control"
+                                       t-model="state.contrato.fSalarioBase"/>
+                            </div>
+
+                            
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Tipo de contrato
+                                </label>
+
+                                <select class="form-select"
+                                        t-model="state.contrato.tipo_contrato_id">
+
+                                    <option value="">
+                                        Selecciona un tipo
+                                    </option>
+
+                                    <option t-foreach="state.tipoContratoList"
+                                            t-as="tipo"
+                                            t-key="tipo.id"
+                                            t-att-value="tipo.id">
+                                        <t t-esc="tipo.sNombre"/>
+                                    </option>
+                                </select>
+                            </div>
+
+                            
+                            <div class="form-check mb-3">
+                                <input type="checkbox"
+                                       class="form-check-input"
+                                       id="contratoActivo"
+                                       t-model="state.contrato.bActivo"/>
+
+                                <label class="form-check-label"
+                                       for="contratoActivo">
+                                    Contrato activo
+                                </label>
+                            </div>
+
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button"
+                                    class="btn btn-secondary"
+                                    data-bs-dismiss="modal">
+                                Cerrar
+                            </button>
+
+                            <button type="button"
+                                    class="btn btn-primary"
+                                    t-on-click="saveContrato">
+                                Guardar contrato
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </t>
+</templates>
+

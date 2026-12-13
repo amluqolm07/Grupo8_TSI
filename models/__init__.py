@@ -1,5 +1,23 @@
 # -*- coding: utf-8 -*-
 
+from . import cita
+from . import curso
+from . import entrevista
+from . import historial_laboral
+from . import parte_horario
+from . import sala
+from . import sesion
+from . import tipo_cita
+from . import tipo_entrevista
+from . import tipo_sala
+from . import tipo_sesion
+from . import aptitud
+from . import lenguaje_programacion
+from . import material
+from . import puesto_trabajo
+from . import titulo_academico
+from . import titulo_idioma
+from . import requisito
 from . import asignatura
 from . import departamento
 from . import equipo_investigacion
@@ -13,3 +31,16 @@ from . import tipo_investigacion
 from . import matricula_contiene_asignatura
 from . import telefonos_departamentos
 from . import equipo_trabaja_investigacion
+from . import nomina
+from . import contrato
+from . import concepto
+from . import evento
+from . import horario
+from . import jornada
+from . import oferta_empleo
+from . import stand
+from . import tipo_concepto
+from . import tipo_contrato
+from . import identificable
+from . import personal
+

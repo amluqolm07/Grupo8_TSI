@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista Lista -->
+    <record id="view_rrhh_upo_tipo_curso_list" model="ir.ui.view">
+        <field name="name">rrhh_upo.tipo_curso.list</field>
+        <field name="model">rrhh_upo.tipo_curso</field>
+        <field name="arch" type="xml">
+            <list string="Tipos de Curso">
+                <field name="name"/>
+                <field name="sDescripcion"/>
+                <field name="iNumCursos"/>
+                <field name="fTotalHorasCursos"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista Formulario -->
+    <record id="view_rrhh_upo_tipo_curso_form" model="ir.ui.view">
+        <field name="name">rrhh_upo.tipo_curso.form</field>
+        <field name="model">rrhh_upo.tipo_curso</field>
+        <field name="arch" type="xml">
+            <form string="Tipo de Curso">
+                <sheet>
+                    <group>
+                        <group string="Información General">
+                            <field name="name"/>
+                            <field name="sDescripcion"/>
+                        </group>
+                        <group string="Métricas">
+                            <field name="iNumCursos"/>
+                            <field name="fTotalHorasCursos"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Cursos Asociados">
+                            <field name="curso_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista Gráfico -->
+    <record id="view_rrhh_upo_tipo_curso_graph" model="ir.ui.view">
+        <field name="name">rrhh_upo.tipo_curso.graph</field>
+        <field name="model">rrhh_upo.tipo_curso</field>
+        <field name="arch" type="xml">
+            <graph string="Horas Ofertadas por Tipo de Curso" type="pie">
+                <field name="name"/>
+                <field name="fTotalHorasCursos" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Vista Búsqueda -->
+    <record id="view_rrhh_upo_tipo_curso_search" model="ir.ui.view">
+        <field name="name">rrhh_upo.tipo_curso.search</field>
+        <field name="model">rrhh_upo.tipo_curso</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Tipo de Curso">
+                <field name="name"/>
+                <field name="sDescripcion"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Acción de Ventana -->
+    <record id="action_curso_tipo_curso" model="ir.actions.act_window">
+        <field name="name">tipo_curso</field>
+        <field name="res_model">rrhh_upo.tipo_curso</field>
+        <field name="view_mode">list,form,graph</field>
+    </record>
+</odoo>

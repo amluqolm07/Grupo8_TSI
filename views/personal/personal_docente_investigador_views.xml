@@ -1,0 +1,123 @@
+
+<odoo>
+    <record id='rrhh_upo_personal_docente_investigador_form_view' model='ir.ui.view'>
+        <field name='name'>rrhh_upo.personal_docente_investigador.form</field>
+        <field name='model'>rrhh_upo.personal_docente_investigador</field>
+        <field name='inherit_id' ref='rrhh_upo_empleado_form_view'/>
+        <field name='arch' type='xml'>
+            <xpath expr="//field[@name='sFuncion']" position='before'>
+                <group string='Información de Personal Docente Investigador'>
+                    <group string='Información del Docente'>
+                        <field name='empleado_id'/>
+                        <field name='sDespacho'/>
+                        <field name='sCategoria'/>
+                        <field name='sArea'/>
+                    </group>
+
+                    <group string='Carga de Trabajo'>
+                        <field name='iInvestigaciones'/>
+                        <field name='fHorasCurso'/>
+                    </group>
+
+                    <group string='Nota Media de Encuestas'>
+                        <field name='fNotaMedia'/>
+                    </group>
+                </group>
+            </xpath>
+
+            <xpath expr="//page[@name='cita']" position='after'>
+                <page name='grado' string='Grados'>
+                    <field name='grado_ids' widget='many2many'>
+                        <list>
+                            <field name="name"/>
+                            <field name="nombre"/>
+                            <field name="rama"/>
+                        </list>
+                    </field>
+                </page>
+
+                <page name='sesion' string='Sesiones Apuntadas'>
+                    <button name='btn_ver_calendario_sesiones' type='object' string='Ver Calendario' class='oe_highlight'/>
+                    
+                    <field name='sesion_ids' widget='one2many'>
+                        <list>
+                            <field name='asignatura_id'>
+                            <field name="dFecha_hora_inicio"/>
+                            <field name="sala_id"/>
+                            <field name="sEstado"/>
+                        </list>
+                    </field>
+                </page>
+                
+                <page name='investigacion' string='Investigaciones'>
+                    <field name='investigacion_ids' widget='many2many'>
+                        <list>
+                            <field name="name"/>
+                            <field name="fecha_inicio"/>
+                            <field name="fecha_fin"/>
+                            <field name="estado"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id='rrhh_upo_personal_docente_investigador_list_view' model='ir.ui.view'>
+        <field name='name'>rrhh_upo.personal_docente_investigador.list</field>
+        <field name='model'>rrhh_upo.personal_docente_investigador</field>
+        <field name='arch' type='xml'>
+            <list string='Personal Docente Investigador'>
+                <field name='name'/>
+                <field name='sNombre'/>
+                <field name='sPrimerApellido'/>
+                <field name='sSegundoApellido'/>
+                <field name='sEmail'/>
+                <field name='sTelefono'/>
+                <field name='sDespacho'/>
+                <field name='sCategoria'/>
+                <field name='sArea'/>
+            </list>
+        </field>
+    </record>
+
+    <record id='rrhh_upo_personal_docente_investigador_search_view' model='ir.ui.view'>
+        <field name='name'>rrhh_upo.personal_docente_investigador.search</field>
+        <field name='model'>rrhh_upo.personal_docente_investigador</field>
+        <field name='arch' type='xml'>
+            <search string='Buscar Personal Docente Investigador'>
+                <field name='name'/>
+                <field name='sNombre'/>
+                <field name='sPrimerApellido'/>
+                <field name='sDespacho'/>
+
+                <separator/>
+                <filter name='search_computacion' string='Ciencia de la Computación' domain="[('sArea', '=', 'computacion')]"/>
+                <filter name='search_ia' string='Inteligencia Artificial' domain="[('sArea', '=', 'ia')]"/>
+                <filter name='search_sistemas' string='Lenguajes y Sistemas Informáticos' domain="[('sArea', '=', 'sistemas')]"/>
+                <filter name='search_computadores' string='Arquitectura y Tecnología de Computadores' domain="[('sArea', '=', 'computadores')]"/>
+                <filter name='search_estadistica' string='Estadística' domain="[('sArea', '=', 'estadistica')]"/>
+                <filter name='search_matematica' string='Matemática Aplicada' domain="[('sArea', '=', 'matematica')]"/>
+                <filter name='search_economia' string='Economía Financiera y Contabilidad' domain="[('sArea', '=', 'economia')]"/>
+                <filter name='search_empresa' string='Organización de Empresas' domain="[('sArea', '=', 'empresa')]"/>
+                <filter name='search_derecho' string='Derecho Administrativo' domain="[('sArea', '=', 'derecho')]"/>
+
+                <separator orientation='vertical'/>
+                <group expand='0' string='Agrupar Por'>
+                    <filter name='group_area'  string='Área de Conocimiento' context="{'group_by' : 'sArea'}"/>
+                    <filter name='group_categoria' string='Categoría' context="{'group_by' : 'sCategoria'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id='personal_docente_investigador_list_action' model='ir.actions.act_window'>
+        <field name='name'>Personal Docente Investigador</field>
+        <field name='res_model'>rrhh_upo.personal_docente_investigador</field>
+        <field name='view_mode'>form,list</field>
+        <field name='search_view_id' ref='rrhh_upo_personal_docente_investigador_search_view'/>
+        <field name='help' type='html'>
+            <p class='o_view_nocontent_smiling_face'>Crea el primer Personal Docente Investigador</p>
+        </field>
+    </record>
+</odoo>

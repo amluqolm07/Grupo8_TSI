@@ -1,0 +1,118 @@
+
+<odoo>
+    <record id='rrhh_upo_alumno_form_view' model='ir.ui.view'>
+        <field name='name'>rrhh_upo.alumno.form</field>
+        <field name='model'>rrhh_upo.alumno</field>
+        <field name='arch' type='xml'>
+            <form string='Alumno'>
+                <header>
+                    <button name='btn_bloquear' type='object' string='Bloquear' class='oe_highlight'/>
+                    <button name='btn_desbloquear' type='object' string='Desbloquear' class='oe_highlight'/>
+                </header>
+                
+                <sheet layout='auto'>
+                    <group string='Identificación de Alumno'>
+                        <field name='name'/>
+                        <field name='sNombre'/>
+                        <field name='sPrimerApellido'/>
+                        <field name='sSegundoApellido'/>
+                    </group>
+
+                    <group>
+                        <group string='Datos Personales'>
+                            <field name='sEmail'/>
+                            <field name='sTelefono'/>
+                            <field name='dFechaNacimiento'/>
+                            <field name='iEdad'/>
+                            <field name='paisResidencia_id' widget='many2one'/>
+                        </group>
+
+                        <group string='Información de Alumno'>
+                            <field name='sTipoAcceso'/>
+                            <field name='sGradosMatriculado'/>
+                            <field name='bDiscapacidad'/>
+                            <field name='active'/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page name='sesion' string='Sesiones Apuntadas'>
+                            <button name='btn_ver_calendario_sesiones' type='object' string='Ver Calendario' class='oe_highlight'/>
+
+                            <field name='sesion_ids' widget='many2many'>
+                                <list>
+                                    <field name='asignatura_id'>
+                                    <field name="dFecha_hora_inicio"/>
+                                    <field name="sala_id"/>
+                                    <field name="sEstado"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page name='expediente' string='Expedientes'>
+                            <field name='expediente_ids' widget='one2many'>
+                                <list>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id='rrhh_upo_alumno_list_view' model='ir.ui.view'>
+        <field name='name'>rrhh_upo.alumno.list</field>
+        <field name='model'>rrhh_upo.alumno</field>
+        <field name='arch' type='xml'>
+            <list string='Alumnos'>
+                <field name='name'/>
+                <field name='sNombre'/>
+                <field name='sPrimerApellido'/>
+                <field name='sSegundoApellido'/>
+                <field name='sSeguridadSocial'/>
+                <field name='sEmail'/>
+                <field name='sTelefono'/>
+                <field name='sTipoAcceso'/>
+                <field name='sGradosMatriculado'/>
+                <field name='bDiscapacidad'/>
+                <field name='active'/>
+            </list>
+        </field>
+    </record>
+
+    <record id='rrhh_upo_alumno_search_view' model='ir.ui.view'>
+        <field name='name'>rrhh_upo.alumno.search</field>
+        <field name='model'>rrhh_upo.alumno</field>
+        <field name='arch' type='xml'>
+            <search string='Buscar Alumno'>
+                <field name='name'/>
+                <field name='sNombre'/>
+                <field name='sEmail'/>
+                <field name='sTelefono'/>
+
+                <separator/>
+                <filter name='search_active' string='Solo Alumnos Activos' domain="[('active', '=', True)]"/>
+
+                <separator/>
+                <filter name='search_inactive' string='Solo Alumnos Inactivos' domain="[('active', '=', False)]"/>
+                
+                <separator orientation='vertical'/>
+                <group expand='0' string='Agrupar Por'>
+                    <filter name='group_tipo_acceso' string='Tipo de Acceso' context="{'group_by' : 'sTipoAcceso'}"/>
+                    <filter name='group_discapacidad' string='Discapacidad' context="{'group_by' : 'bDiscapacidad'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id='empleado_list_action' model='ir.actions.act_window'>
+        <field name='name'>Alumno<field/>
+        <field name='model'>rrhh_upo.alumno</field>
+        <field name='view_mode'>form,list</field>
+        <field name='search_view_id' reference='rrhh_upo_alumno_search_view'/>
+        <field name='help' type='html'>
+            <p class='o_view_nocontent_smiling_face'>Crea el primer Alumno</p>
+        </field>
+    </record>
+</odoo>

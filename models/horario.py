@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api
+from odoo.exceptions import UserError
 
 class Horario(models.Model):
     _name='rrhh_upo.horario'
@@ -10,12 +11,12 @@ class Horario(models.Model):
     #Autocalculado
     name = fields.Char(string='Nombre de la jornada', compute='generador_nombre_horario',store=True)
     sTurno = fields.Selection([
-        ('manana', 'Mañana'),
+        ('mañana', 'Mañana'),
         ('tarde', 'Tarde'),
         ('noche', 'Noche')
     ],string='Turno',required=True)
-    fHoraInicio = fields.Float(string='Hora de inicio',required=True, help='Introduce la hora de inicio')
-    fHoraFin = fields.Float(string='Hora de finalización',required=True, help='Introduce la hora de finalización')
+    fHoraInicio = fields.Float(string='Inicio',required=True, help='Introduce la hora de inicio')
+    fHoraFin = fields.Float(string='Finalización',required=True, help='Introduce la hora de finalización')
 
 
     jornada_id = fields.Many2one('rrhh_upo.jornada','Jornada',required=True)
@@ -43,3 +44,17 @@ class Horario(models.Model):
 
             if record.fHoraFin <= record.fHoraInicio:
                  raise models.ValidationError('La hora de finalización debe ser posterior a la de inicio')
+
+    def action_print_horario(self):
+                      self.ensure_one()
+                      report = self.env.ref('rrhh_upo.action_horario_report', raise_if_not_found=False)
+                      if not report:
+                           report = self.env['ir.actions.report'].search(
+                                [('report_name', '=', 'rrhh_upo.horario_template')], limit=1
+                           )
+                      if not report:
+                           raise UserError(
+                                "No se encontró la acción de informe 'rrhh_upo.action_horario_report' "
+                                "ni un reporte con report_name='rrhh_upo.horario_template'."
+                           )
+                      return report.report_action(self)

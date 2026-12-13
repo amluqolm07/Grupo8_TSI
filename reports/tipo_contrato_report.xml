@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="tipo_contrato_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div style="background-color: #263b5e; color: white; padding: 20px; text-align: center; border-radius: 5px;">
+                            <h1 style="color: white; margin: 0;">TIPO DE CONTRATO</h1>
+                            <p style="margin: 5px 0 0 0;">Información de la modalidad contractual</p>
+                        </div>
+
+                        <h3 style="color: #263b5e; margin-top: 25px;">Datos del tipo de contrato</h3>
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr style="background-color: #edf1f7;">
+                                <td style="padding: 10px; width: 35%;"><strong>Tipo</strong></td>
+                                <td style="padding: 10px;"><span t-field="o.name"/></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;"><strong>Nombre</strong></td>
+                                <td style="padding: 10px;"><span t-field="o.sNombre"/></td>
+                            </tr>
+                            <tr style="background-color: #edf1f7;">
+                                <td style="padding: 10px;"><strong>Duración</strong></td>
+                                <td style="padding: 10px;">
+                                    <span t-if="o.name == 'indefinido'">Indefinido (sin duración determinada)</span>
+                                    <span t-else=""><span t-field="o.iDuracion"/> meses</span>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <h3 style="color: #263b5e; margin-top: 25px;">Descripción</h3>
+                        <div style="background-color: #edf1f7; padding: 15px; min-height: 60px;">
+                            <span t-if="o.sDescripcion" t-field="o.sDescripcion"/>
+                            <span t-else="" style="color: #777;">No se ha proporcionado una descripción.</span>
+                        </div>
+
+                        <h3 style="color: #263b5e; margin-top: 25px;">Contratos asociados</h3>
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background-color: #263b5e; color: white;">
+                                    <th style="padding: 10px; color: white; text-align: left;">Referencia</th>
+                                    <th style="padding: 10px; color: white; text-align: left;">Fecha de inicio</th>
+                                    <th style="padding: 10px; color: white; text-align: left;">Fecha de fin</th>
+                                    <th style="padding: 10px; color: white; text-align: right;">Salario base</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.contrato_ids" t-as="contrato" style="background-color: #edf1f7;">
+                                    <td style="padding: 10px;"><span t-field="contrato.name"/></td>
+                                    <td style="padding: 10px;"><span t-field="contrato.dFechaInicio"/></td>
+                                    <td style="padding: 10px;">
+                                        <span t-if="contrato.dFechaFin" t-field="contrato.dFechaFin"/>
+                                        <span t-else="">Sin fecha de fin</span>
+                                    </td>
+                                    <td style="padding: 10px; text-align: right;"><span t-field="contrato.fSalarioBase"/></td>
+                                </tr>
+                                <tr t-if="not o.contrato_ids">
+                                    <td colspan="4" style="padding: 12px; text-align: center; color: #777;">
+                                        No hay contratos asociados a este tipo.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div style="margin-top: 30px; padding: 12px; background-color: #edf1f7; border-left: 4px solid #263b5e;">
+                            <strong>Información:</strong>
+                            Este documento recoge las características de la modalidad contractual y los contratos que pertenecen a ella.
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
+

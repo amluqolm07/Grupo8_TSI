@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="evento_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: Arial, sans-serif; color: #333;">
+                        <div style="background-color: #263b5e; color: white; padding: 18px; text-align: center; border-radius: 5px;">
+                            <h2 style="color: white; margin: 0;">INFORME DE EVENTO</h2>
+                            <p style="margin: 5px 0 0 0;"><span t-field="o.sTitulo"/></p>
+                        </div>
+
+                        <h3 style="color: #263b5e; border-bottom: 2px solid #263b5e; padding-bottom: 6px; margin-top: 25px;">
+                            Datos del evento
+                        </h3>
+
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                            <tr style="background-color: #edf1f7;">
+                                <td style="padding: 10px; width: 35%;"><strong>Identificador</strong></td>
+                                <td style="padding: 10px;"><span t-field="o.name"/></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;"><strong>Título</strong></td>
+                                <td style="padding: 10px;"><span t-field="o.sTitulo"/></td>
+                            </tr>
+                            <tr style="background-color: #edf1f7;">
+                                <td style="padding: 10px;"><strong>Ubicación</strong></td>
+                                <td style="padding: 10px;"><span t-field="o.sUbicacion"/></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;"><strong>Fecha de inicio</strong></td>
+                                <td style="padding: 10px;"><span t-field="o.dFechaInicio"/></td>
+                            </tr>
+                            <tr style="background-color: #edf1f7;">
+                                <td style="padding: 10px;"><strong>Fecha de finalización</strong></td>
+                                <td style="padding: 10px;"><span t-field="o.dFechaFin"/></td>
+                            </tr>
+                        </table>
+
+                        <h3 style="color: #263b5e; border-bottom: 2px solid #263b5e; padding-bottom: 6px; margin-top: 25px;">
+                            Descripción
+                        </h3>
+                        <div style="background-color: #edf1f7; padding: 15px; margin-top: 10px;">
+                            <span t-if="o.sDescripcion" t-field="o.sDescripcion"/>
+                            <span t-else="">No hay descripción disponible.</span>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

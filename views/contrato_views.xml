@@ -4,6 +4,9 @@
     <field name="model">rrhh_upo.contrato</field>
     <field name="arch" type="xml">
       <form string="Contrato">
+      <header>
+        <button name="action_print_contrato" string="Imprimir contrato (PDF)" type="object" class="btn-primary"/>
+      </header> 
         <sheet layout="auto">
           <group>
             <field name="name" />
@@ -12,10 +15,12 @@
             <field name="bActivo" />
             <field name="fSalarioBase" />
             <field name="tipo_contrato_id" widget="many2one" />
-            <field name="solicitud_id" widget="many2one" />
+            <!-- Linea inferior comentada para cargar el modulo en odoo (Relacion con modulo que no he programado yo) -->
+      <!--  <field name="solicitud_id" widget="many2one" /> -->
             <field name="nomina_ids" widget="one2many" />
-            <field name="empleado_id" widget="many2one" />
-            <field name="parte_horario_ids" widget="one2many" />
+            <!-- Linea inferior comentada para cargar el modulo en odoo (Relacion con modulo que no he programado yo) -->
+      <!-- <field name="empleado_id" widget="many2one" /> -->
+      <!-- <field name="parte_horario_ids" widget="one2many" /> -->
           </group>
         </sheet>
       </form>
@@ -33,7 +38,8 @@
         <field name="bActivo" />
         <field name="fSalarioBase" />
         <field name="tipo_contrato_id" widget="many2one" />
-        <field name="empleado_id" widget="many2one" />
+        <!-- Linea inferior comentada para cargar el modulo en odoo (Relacion con modulo que no he programado yo) -->
+  <!-- <field name="empleado_id" widget="many2one" /> -->
       </list>
     </field>
   </record>
@@ -59,4 +65,11 @@
       <p class="o_view_nocontent_smiling_face">Añade el primer contrato</p>
     </field>
   </record>
+
+  
+  <record id="action_contratos_owl" model="ir.actions.client">
+    <field name="name">Gestión de contratos OWL</field>
+    <field name="tag">rrhh_upo.action_ContratosComponent</field>
+  </record>
+  
 </odoo>

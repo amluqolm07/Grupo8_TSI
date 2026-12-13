@@ -1,3 +1,65 @@
 <odoo>
-  
+  <record id="horario_form_view" model="ir.ui.view">
+    <field name="name">rrhh_upo.horario.form</field>
+    <field name="model">rrhh_upo.horario</field>
+    <field name="arch" type="xml">
+      <form string="Horario">
+      <header>
+        <button name="action_print_horario" string="Imprimir horario (PDF)" type="object" class="btn-primary"/>
+      </header> 
+        <sheet layout="auto">
+          <group>
+            <field name="name" />
+            <field name="sTurno" />
+            <field name="fHoraInicio" />
+            <field name="fHoraFin" />
+            <field name="jornada_id" widget="many2one" />
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="horario_list_view" model="ir.ui.view">
+    <field name="name">rrhh_upo.horario.list</field>
+    <field name="model">rrhh_upo.horario</field>
+    <field name="arch" type="xml">
+      <list string="Horarios">
+        <field name="name" />
+            <field name="sTurno" />
+            <field name="fHoraInicio" />
+            <field name="fHoraFin" />
+            <field name="jornada_id" widget="many2one" />
+      </list>
+    </field>
+  </record>
+
+<record id="horario_search_view" model="ir.ui.view">
+    <field name="name">rrhh_upo.horario.search</field>
+    <field name="model">rrhh_upo.horario</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="sTurno" />
+        <filter name="filtro_mañana" string="Mañana" domain="[('sTurno','=','mañana')]" />
+        <filter name="filtro_tarde" string="Tarde" domain="[('sTurno','=','tarde')]" />
+        <filter name="filtro_noche" string="Noche" domain="[('sTurno','=','noche')]" />
+        <group expand="0" string="Agrupar por...">
+            <filter name="group_by_turno" string="Turno" context="{'group_by':'sTurno'}" />
+            <filter name="group_by_jornada" string="Jornada" context="{'group_by':'jornada_id'}" />
+        </group>
+      </search>
+    </field>
+</record>
+
+
+
+  <record id="horario_list_action" model="ir.actions.act_window">
+    <field name="name">Horario</field>
+    <field name="res_model">rrhh_upo.horario</field>
+    <field name="search_view_id" ref="horario_search_view" />
+    <field name="view_mode">list,form</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">Añade el primer horario</p>
+    </field>
+  </record>
 </odoo>

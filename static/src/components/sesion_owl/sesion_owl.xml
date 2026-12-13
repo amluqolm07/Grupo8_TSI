@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="RRHH_UPO.SesionOwl">
+        <div class="p-4 o_action">
+            <h3 class="mb-3">Control de Asistencia y Sala en Sesiones</h3>
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Sesión</th>
+                        <th>Sala</th>
+                        <th>Asistentes (Real / Prev.)</th>
+                        <th>Grabada</th>
+                        <th>Incidencias</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="state.sesiones" t-as="s" t-key="s.id">
+                        <tr>
+                            <td><strong t-esc="s.name"/><br/><small t-esc="s.dFecha_hora_inicio"/></td>
+                            <td t-esc="s.sala_id ? s.sala_id[1] : '-'"/>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <button class="btn btn-sm btn-outline-secondary" t-on-click="() => this.modificarAsistentes(s, -1)">-</button>
+                                    <span><strong t-esc="s.iAsistentes_reales"/> / <t t-esc="s.iAsistentes_previstos"/></span>
+                                    <button class="btn btn-sm btn-outline-primary" t-on-click="() => this.modificarAsistentes(s, 1)">+</button>
+                                </div>
+                            </td>
+                            <td>
+                                <input type="checkbox" class="form-check-input" t-att-checked="s.bGrabada"
+                                       t-on-change="() => this.toggleGrabada(s)"/>
+                            </td>
+                            <td>
+                                <input type="text" class="form-control form-control-sm" t-att-value="s.sIncidencias || ''"
+                                       t-on-change="(ev) => this.guardarIncidencia(s, ev)"/>
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+        </div>
+    </t>
+</templates>

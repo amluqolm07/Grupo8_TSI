@@ -1,0 +1,6 @@
+id,name,sDescripcion,fDuracion_estimada,bReagendable,iMargen_antelacion,sFormato
+tipo_cita_1,Tutoria academica,Consulta presencial sobre asignaturas o evaluacion,0.5,True,1,presencial
+tipo_cita_2,Revision contrato,Revision de condiciones laborales y documentacion con RRHH,1.0,True,2,presencial
+tipo_cita_3,Consulta telematica,Atencion rapida por videollamada para gestiones administrativas,0.5,True,1,telematico
+tipo_cita_4,Orientacion laboral,Asesoramiento sobre itinerarios profesionales y vacantes,0.75,True,2,mixto
+tipo_cita_5,Firma documental,Revision y firma de acuerdos o anexos de puesto,0.5,False,1,presencial

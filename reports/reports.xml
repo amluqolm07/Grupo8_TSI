@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_rrhh_upo_cita_report" model="ir.actions.report">
+        <field name="name">Informe de Cita</field>
+        <field name="model">rrhh_upo.cita</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">RRHH_UPO.report_cita_template</field>
+        <field name="report_file">RRHH_UPO.report_cita_template</field>
+        <field name="print_report_name">'Cita - %s' % (object.name or '')</field>
+        <field name="binding_model_id" ref="model_rrhh_upo_cita"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_rrhh_upo_entrevista_report" model="ir.actions.report">
+        <field name="name">Informe de Entrevista</field>
+        <field name="model">rrhh_upo.entrevista</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">RRHH_UPO.report_entrevista_template</field>
+        <field name="report_file">RRHH_UPO.report_entrevista_template</field>
+        <field name="print_report_name">'Entrevista - %s' % (object.name or '')</field>
+        <field name="binding_model_id" ref="model_rrhh_upo_entrevista"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_rrhh_upo_sesion_report" model="ir.actions.report">
+        <field name="name">Informe de Sesión</field>
+        <field name="model">rrhh_upo.sesion</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">RRHH_UPO.report_sesion_template</field>
+        <field name="report_file">RRHH_UPO.report_sesion_template</field>
+        <field name="print_report_name">'Sesion - %s' % (object.name or '')</field>
+        <field name="binding_model_id" ref="model_rrhh_upo_sesion"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_rrhh_upo_sala_report" model="ir.actions.report">
+        <field name="name">Informe de Sala</field>
+        <field name="model">rrhh_upo.sala</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">RRHH_UPO.report_sala_template</field>
+        <field name="report_file">RRHH_UPO.report_sala_template</field>
+        <field name="print_report_name">'Sala - %s' % (object.name or '')</field>
+        <field name="binding_model_id" ref="model_rrhh_upo_sala"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_rrhh_upo_historial_laboral_report" model="ir.actions.report">
+        <field name="name">Informe de Historial Laboral</field>
+        <field name="model">rrhh_upo.historial_laboral</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">RRHH_UPO.report_historial_laboral_template</field>
+        <field name="report_file">RRHH_UPO.report_historial_laboral_template</field>
+        <field name="print_report_name">'Historial Laboral - %s' % (object.name or '')</field>
+        <field name="binding_model_id" ref="model_rrhh_upo_historial_laboral"/>
+        <field name="binding_type">report</field>
+    </record>
+
+
+    <record id="action_rrhh_upo_parte_horario_report" model="ir.actions.report">
+        <field name="name">Informe de Parte Horario</field>
+        <field name="model">rrhh_upo.parte_horario</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">RRHH_UPO.report_parte_horario_template</field>
+        <field name="report_file">RRHH_UPO.report_parte_horario_template</field>
+        <field name="print_report_name">'Parte Horario - %s' % (object.name or '')</field>
+        <field name="binding_model_id" ref="model_rrhh_upo_parte_horario"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_rrhh_upo_tipo_cita_report" model="ir.actions.report">
+        <field name="name">Informe de Tipo de Cita</field>
+        <field name="model">rrhh_upo.tipo_cita</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">RRHH_UPO.report_tipo_cita_template</field>
+        <field name="report_file">RRHH_UPO.report_tipo_cita_template</field>
+        <field name="print_report_name">'Tipo Cita - %s' % (object.name or '')</field>
+        <field name="binding_model_id" ref="model_rrhh_upo_tipo_cita"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_rrhh_upo_tipo_entrevista_report" model="ir.actions.report">
+        <field name="name">Informe de Tipo de Entrevista</field>
+        <field name="model">rrhh_upo.tipo_entrevista</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">RRHH_UPO.report_tipo_entrevista_template</field>
+        <field name="report_file">RRHH_UPO.report_tipo_entrevista_template</field>
+        <field name="print_report_name">'Tipo Entrevista - %s' % (object.name or '')</field>
+        <field name="binding_model_id" ref="model_rrhh_upo_tipo_entrevista"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_rrhh_upo_tipo_sala_report" model="ir.actions.report">
+        <field name="name">Informe de Tipo de Sala</field>
+        <field name="model">rrhh_upo.tipo_sala</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">RRHH_UPO.report_tipo_sala_template</field>
+        <field name="report_file">RRHH_UPO.report_tipo_sala_template</field>
+        <field name="print_report_name">'Tipo Sala - %s' % (object.name or '')</field>
+        <field name="binding_model_id" ref="model_rrhh_upo_tipo_sala"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_rrhh_upo_tipo_sesion_report" model="ir.actions.report">
+        <field name="name">Informe de Tipo de Sesión</field>
+        <field name="model">rrhh_upo.tipo_sesion</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">RRHH_UPO.report_tipo_sesion_template</field>
+        <field name="report_file">RRHH_UPO.report_tipo_sesion_template</field>
+        <field name="print_report_name">'Tipo Sesion - %s' % (object.name or '')</field>
+        <field name="binding_model_id" ref="model_rrhh_upo_tipo_sesion"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,7 @@
+id,name,proposito_id/id
+demo_lenguaje_python,Python,demo_proposito_general
+demo_lenguaje_java,Java,demo_proposito_general
+demo_lenguaje_javascript,JavaScript,demo_proposito_web
+demo_lenguaje_php,PHP,demo_proposito_web
+demo_lenguaje_kotlin,Kotlin,demo_proposito_movil
+demo_lenguaje_sql,SQL,demo_proposito_datos

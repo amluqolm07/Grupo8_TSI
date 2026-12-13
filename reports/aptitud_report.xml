@@ -1,0 +1,62 @@
+<odoo>
+    <template id="rrhh_upo_aptitud_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="oe_structure" />
+                        <div class="row" style="font-size: 24px; margin-bottom: 20px;">
+                            <span style="font-weight: bold; text-decoration: underline; ">Aptitud:</span>
+                            <span style="color: #999999;" t-field="o.name" />
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-2" style="margin: auto; text-align: center; padding-left: 15px; padding-right: 15px; border-right: 2px solid #cccccc;">
+                                <p style="padding-top: 10px;">Ficha de aptitud</p>
+                                <p t-field="o.name" style="font-size: 14px; font-weight: bold;" />
+                            </div>
+                            <div class="col-xs-8" style="text-align: left; margin: auto; padding-left: 15px; padding-top: 10px;">
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <p><strong>Aptitud: </strong></p>
+                                            <p><strong>Tipo: </strong></p>
+                                            <p><strong>Descripción: </strong></p>
+                                        </td>
+                                        <td style="padding-left: 10px;">
+                                            <p t-field="o.name" />
+                                            <p t-field="o.skill_type_id" />
+                                            <p t-field="o.descripcion" />
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <div t-if="o.requisito_ids" class="row" style="margin-top: 40px; font-weight: bold; font-size: 19px;">
+                            Requisitos que exigen <span t-field="o.name" />
+                        </div>
+                        <div t-if="o.requisito_ids" id="requisitos_aptitud" class="row" style="margin-top: 10px;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>Motivo</th>
+                                        <th>Oferta de Empleo</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="o.requisito_ids" t-as="linea">
+                                        <tr>
+                                            <td><p t-field="linea.name" /></td>
+                                            <td><p t-field="linea.motivo" /></td>
+                                            <td><p t-field="linea.oferta_empleo_id" /></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

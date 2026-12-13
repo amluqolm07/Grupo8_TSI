@@ -1,0 +1,5 @@
+id,name,skill_type_id/id,descripcion
+demo_aptitud_bd,Bases de datos,tipo_aptitud_1,Diseño y consulta de bases de datos relacionales.
+demo_aptitud_redes,Redes,tipo_aptitud_1,Configuración y mantenimiento de redes locales.
+demo_aptitud_equipo,Trabajo en equipo,tipo_aptitud_1,Capacidad para colaborar con otras personas.
+demo_aptitud_comunicacion,Comunicacion,tipo_aptitud_1,Capacidad para expresar ideas con claridad.

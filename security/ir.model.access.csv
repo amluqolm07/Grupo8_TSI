@@ -43,7 +43,6 @@ matricula_manager,matricula_manager,model_rrhh_upo_matricula,group_rrhh_upo_mana
 solicitud_manager,solicitud_manager,model_rrhh_upo_solicitud,group_rrhh_upo_manager,1,1,1,1
 tipo_investigacion_manager,tipo_investigacion_manager,model_rrhh_upo_tipo_investigacion,group_rrhh_upo_manager,1,1,1,1
 matricula_contiene_asignatura_manager,matricula_contiene_asignatura_manager,model_rrhh_upo_matricula_contiene_asignatura,group_rrhh_upo_manager,1,1,1,1
-<<<<<<< HEAD
 equipo_trabaja_investigacion_manager,equipo_trabaja_investigacion_manager,model_rrhh_upo_equipo_trabaja_investigacion,group_rrhh_upo_manager,1,1,1,1
 nomina_manager,nomina_manager,model_rrhh_upo_nomina,group_rrhh_manager,1,1,1,1
 contrato_manager,contrato_manager,model_rrhh_upo_contrato,group_rrhh_manager,1,1,1,1
@@ -66,6 +65,3 @@ historial_manager,historial_manager,model_rrhh_upo_historial,group_rrhh_manager,
 inscripcion_curso_manager,inscripcion_curso_manager,model_rrhh_upo_inscripcion_curso,group_rrhh_manager,1,1,1,1
 prueba_manager,prueba_manager,model_rrhh_upo_prueba,group_rrhh_manager,1,1,1,1
 tipo_curso_manager,tipo_curso_manager,model_rrhh_upo_tipo_curso,group_rrhh_manager,1,1,1,1
-=======
-equipo_trabaja_investigacion_manager,equipo_trabaja_investigacion_manager,model_rrhh_upo_equipo_trabaja_investigacion,group_rrhh_upo_manager,1,1,1,1
->>>>>>> ef3e18548a0b97e61e8f3b1a0c7d3bba3f8dc86f

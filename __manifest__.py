@@ -103,16 +103,16 @@
         'views/personal/personal_externo_views.xml',
         'views/personal/personal_tecnico_views.xml',
 
-        'views/curso_advanced.xml'
-        'views/inscripcion_curso_advanced.xml'
-        'views/prueba_advanced.xml'
-        'views/edificio.xml'
-        'views/encuesta.xml'
-        'views/ayuda.xml'
-        'views/entidad_externa.xml'
-        'views/experiencia_laboral.xml'
-        'views/historial.xml'
-        'views/tipo_curso.xml'
+        'views/curso_advanced.xml',
+        'views/inscripcion_curso_advanced.xml',
+        'views/prueba_advanced.xml',
+        'views/edificio.xml',
+        'views/encuesta.xml',
+        'views/ayuda.xml',
+        'views/entidad_externa.xml',
+        'views/experiencia_laboral.xml',
+        'views/historial.xml',
+        'views/tipo_curso.xml',
 
         
         #Demos por aqui

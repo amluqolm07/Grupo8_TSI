@@ -1,3 +1,71 @@
 <odoo>
-  
+  <record id="jornada_form_view" model="ir.ui.view">
+    <field name="name">rrhh_upo.jornada.form</field>
+    <field name="model">rrhh_upo.jornada</field>
+    <field name="arch" type="xml">
+      <form string="Jornada">
+      <header>
+        <button name="action_print_jornada" string="Imprimir jornada (PDF)" type="object" class="btn-primary"/>
+      </header> 
+        <sheet layout="auto">
+          <group>
+            <field name="name" />
+            <field name="sTipo" />
+            <field name="sObservaciones" />
+            <field name="fHorasDiarias" />
+            <field name="oferta_empleo_id" widget="many2one" />
+            <field name="horario_ids" widget="one2many" />
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="jornada_list_view" model="ir.ui.view">
+    <field name="name">rrhh_upo.jornada.list</field>
+    <field name="model">rrhh_upo.jornada</field>
+    <field name="arch" type="xml">
+      <list string="Jornadas">
+        <field name="name" />
+            <field name="sTipo" />
+            <field name="sObservaciones" />
+            <field name="fHorasDiarias" />
+            <field name="oferta_empleo_id" widget="many2one" />
+            <field name="horario_ids" widget="one2many" />
+      </list>
+    </field>
+  </record>
+
+<record id="jornada_search_view" model="ir.ui.view">
+    <field name="name">rrhh_upo.jornada.search</field>
+    <field name="model">rrhh_upo.jornada</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="sTipo" />
+        <field name="oferta_empleo_id"/>
+        <filter name="filtro_completa" string="Completa" domain="[('sTipo','=','completa')]"/>
+        <filter name="filtro_parcial" string="Parcial" domain="[('sTipo','=','parcial')]"/>
+        <group expand="0" string="Agrupar por...">
+            <filter name="group_by_tipo" string="Tipo de jornada" context="{'group_by':'sTipo'}"/>
+            <filter name="group_by_oferta" string="Oferta de empleo" context="{'group_by':'oferta_empleo_id'}"/>
+        </group>
+      </search>
+    </field>
+</record>
+
+
+  <record id="jornada_list_action" model="ir.actions.act_window">
+    <field name="name">Jornada</field>
+    <field name="res_model">rrhh_upo.jornada</field>
+    <field name="search_view_id" ref="jornada_search_view" />
+    <field name="view_mode">list,form</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">Añade la primera jornada</p>
+    </field>
+  </record>
+
+  <record id="action_jornadas_owl" model="ir.actions.client">
+    <field name="name">Gestión de jornadas OWL</field>
+    <field name="tag">rrhh_upo.action_JornadasComponent</field>
+</record>
 </odoo>

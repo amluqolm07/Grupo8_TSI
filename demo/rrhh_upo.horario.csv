@@ -1,0 +1,6 @@
+id,sTurno,fHoraInicio,fHoraFin,jornada_id:id
+horario_0,mañana,8.0,16.0,rrhh_upo.jornada_0
+horario_1,tarde,16.0,20.0,rrhh_upo.jornada_1
+horario_2,noche,18.0,23.0,rrhh_upo.jornada_2
+horario_3,mañana,9.0,17.0,rrhh_upo.jornada_3
+horario_4,tarde,15.0,18.0,rrhh_upo.jornada_4

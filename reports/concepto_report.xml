@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="concepto_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="oe_structure"/>
+                        <div style="border-top: 4px solid #1d4ed8; border-bottom: 2px solid #1d4ed8; padding: 10px 14px; margin-bottom: 22px; background-color: #f8fafc;">
+                            <span style="font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #1d4ed8; font-weight: bold; display: block;">Informe de Concepto</span>
+                            <span style="font-size: 22px; font-weight: bold; color: #1e3a8a;" t-field="o.name"/>
+                        </div>
+                        <div class="row" style="margin-bottom: 24px;">
+                            <div class="col-6" style="padding-right: 16px;">
+                                <div style="border-left: 3px solid #1d4ed8; padding-left: 12px; margin-bottom: 14px;">
+                                    <div style="font-size: 11px; color: #64748b; text-transform: uppercase;">Datos del concepto</div>
+                                    <div style="margin-top: 8px;"><strong>Nombre:</strong> <span t-field="o.sNombre"/></div>
+                                    <div><strong>Descripción:</strong> <span t-field="o.sDescripcion"/></div>
+                                </div>
+                            </div>
+                            <div class="col-6" style="padding-left: 16px;">
+                                <div style="background-color: #eff6ff; border: 1px solid #bfdbfe; padding: 12px;">
+                                    <div style="font-size: 11px; color: #1d4ed8; text-transform: uppercase; font-weight: bold; margin-bottom: 8px;">Información económica</div>
+                                    <div><strong>Importe fijo:</strong> <span t-field="o.fImporteFijo"/></div>
+                                    <div><strong>Importe calculado:</strong> <span t-field="o.fImporte"/></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 16px; margin-bottom: 18px;">
+                            <div style="background-color: #1d4ed8; color: #ffffff; padding: 6px 12px; font-weight: bold;">Tipo de concepto</div>
+                            <div style="border: 1px solid #dbeafe; border-top: none; padding: 12px;">
+                                <p><strong>Código:</strong> <span t-field="o.tipo_concepto_id.name"/></p>
+                                <p><strong>Nombre:</strong> <span t-field="o.tipo_concepto_id.sNombre"/></p>
+                                <p><strong>Porcentaje:</strong> <span t-field="o.tipo_concepto_id.fPorcentaje"/> %</p>
+                                <p><strong>¿Es una deducción?:</strong> <span t-field="o.tipo_concepto_id.bEsDeduccion"/></p>
+                                <p><strong>Descripción:</strong> <span t-field="o.tipo_concepto_id.sDescripcion"/></p>
+                            </div>
+                        </div>
+                        <t t-if="o.nomina_id">
+                            <div style="margin-top: 25px;">
+                                <div style="border-bottom: 3px solid #1d4ed8; padding-bottom: 8px; margin-bottom: 20px;">
+                                    <span style="font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #1d4ed8; font-weight: bold; display: block;">Nómina asociada</span>
+                                    <span style="font-size: 22px; font-weight: bold; color: #1e3a8a;" t-field="o.nomina_id.name"/>
+                                </div>
+                                <table class="table table-bordered" style="margin-bottom: 24px;">
+                                    <thead>
+                                        <tr style="background-color: #eff6ff; color: #1e3a8a;">
+                                            <th>Mes</th>
+                                            <th>Año</th>
+                                            <th>Salario bruto</th>
+                                            <th>Fecha de emisión</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><span t-field="o.nomina_id.sPeriodoMes"/></td>
+                                            <td><span t-field="o.nomina_id.iPeriodoAnio"/></td>
+                                            <td><span t-field="o.nomina_id.fSalarioBruto"/></td>
+                                            <td><span t-field="o.nomina_id.dFechaEmision"/></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </t>
+                        <div style="margin-top: 30px; background-color: #eff6ff; border-left: 4px solid #1d4ed8; padding: 16px;">
+                            <h3 style="color: #1e3a8a; margin-bottom: 12px;">Resumen del concepto</h3>
+                            <p><strong>Concepto:</strong> <span t-field="o.sNombre"/></p>
+                            <p><strong>Importe final:</strong> <span t-field="o.fImporte"/></p>
+                            <p><strong>Nómina:</strong> <span t-field="o.nomina_id.name"/></p>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

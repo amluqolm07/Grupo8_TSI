@@ -4,6 +4,9 @@
     <field name="model">rrhh_upo.nomina</field>
     <field name="arch" type="xml">
       <form string="Nomina">
+      <header>
+        <button name="action_print_nomina" string="Imprimir nomina (PDF)" type="object" class="btn-primary"/>
+      </header> 
         <sheet layout="auto">
           <group>
             <field name="name" />
@@ -60,4 +63,12 @@
       <p class="o_view_nocontent_smiling_face">Añade la primera nómina</p>
     </field>
   </record>
+
+<record id="action_nominas_owl" model="ir.actions.client">
+    <field name="name">Gestión de nóminas OWL</field>
+    <field name="tag">rrhh_upo.action_NominasComponent</field>
+</record>
+
+
+
 </odoo>

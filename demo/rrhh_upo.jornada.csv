@@ -1,0 +1,6 @@
+id,sTipo,sObservaciones,fHorasDiarias,oferta_empleo_id:id
+jornada_0,completa,"Jornada completa de lunes a viernes",8,rrhh_upo.oferta_empleo_0
+jornada_1,parcial,"Jornada parcial de mañana",4,rrhh_upo.oferta_empleo_1
+jornada_2,parcial,"Jornada parcial de tarde",5,rrhh_upo.oferta_empleo_2
+jornada_3,completa,"Jornada completa con horario flexible",8,rrhh_upo.oferta_empleo_3
+jornada_4,parcial,"Jornada parcial de fin de semana",3,rrhh_upo.oferta_empleo_0

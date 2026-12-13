@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api
-###
+from odoo.exceptions import UserError
+
 
 class TipoContrato(models.Model):
     _name = 'rrhh_upo.tipo_contrato'
@@ -10,9 +11,9 @@ class TipoContrato(models.Model):
 
     
     sNombre= fields.Char(string='Nombre del tipo de contrato', size=30, required=True, help = 'Introduce el nombre del tipo de contrato')
-    sDescripcion = fields.Text()
+    sDescripcion = fields.Text(string='Descripción')
     #Por defecto lo pongo en 0, esto significa "contrato indefinido", ya que un indefinido no tiene duración
-    iDuracion = fields.Integer(string='Duración en meses', size=2, required=True, default=0, help ='Introduce la duración del contrato (Si es indefinido ponlo a 0)')
+    iDuracion = fields.Integer(string='Duración', size=2, required=True, default=0, help ='Introduce la duración del contrato (Si es indefinido ponlo a 0)')
     #Es el tipo de contrato
     name = fields.Selection([
         ('indefinido', 'Indefinido'),
@@ -50,3 +51,17 @@ class TipoContrato(models.Model):
     def onchange_tipo(self):
         if self.name == 'indefinido':
             self.iDuracion = 0
+
+    def action_print_tipo_contrato(self):
+                      self.ensure_one()
+                      report = self.env.ref('rrhh_upo.action_tipo_contrato_report', raise_if_not_found=False)
+                      if not report:
+                           report = self.env['ir.actions.report'].search(
+                                [('report_name', '=', 'rrhh_upo.tipo_contrato_template')], limit=1
+                           )
+                      if not report:
+                           raise UserError(
+                                "No se encontró la acción de informe 'rrhh_upo.action_tipo_contrato_report' "
+                                "ni un reporte con report_name='rrhh_upo.tipo_contrato_template'."
+                           )
+                      return report.report_action(self)

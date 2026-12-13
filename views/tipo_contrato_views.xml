@@ -4,6 +4,9 @@
     <field name="model">rrhh_upo.tipo_contrato</field>
     <field name="arch" type="xml">
       <form string="Tipo de contrato">
+       <header>
+        <button name="action_print_tipo_contrato" string="Imprimir tipo de contrato (PDF)" type="object" class="btn-primary"/>
+      </header>
         <sheet layout="auto">
           <group>
             <field name="name" />

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista Lista -->
+    <record id="view_rrhh_upo_entidad_externa_list" model="ir.ui.view">
+        <field name="name">rrhh_upo.entidad_externa.list</field>
+        <field name="model">rrhh_upo.entidad_externa</field>
+        <field name="arch" type="xml">
+            <list string="Entidades Externas">
+                <field name="sCif"/>
+                <field name="name"/>
+                <field name="sDireccion"/>
+                <field name="sTelefono"/>
+                <field name="iNumEmpleados"/>
+                <field name="iNumFinanciaciones"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista Formulario -->
+    <record id="view_rrhh_upo_entidad_externa_form" model="ir.ui.view">
+        <field name="name">rrhh_upo.entidad_externa.form</field>
+        <field name="model">rrhh_upo.entidad_externa</field>
+        <field name="arch" type="xml">
+            <form string="Entidad Externa">
+                <sheet>
+                    <group>
+                        <group string="Datos Identificativos">
+                            <field name="sCif"/>
+                            <field name="name"/>
+                        </group>
+                        <group string="Contacto y Resumen">
+                            <field name="sDireccion"/>
+                            <field name="sTelefono"/>
+                            <field name="iNumEmpleados"/>
+                            <field name="iNumFinanciaciones"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Empleados Externos">
+                            <field name="empleadosExternos_ids"/>
+                        </page>
+                        <page string="Financiaciones">
+                            <field name="financiaciones_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista Búsqueda -->
+    <record id="view_rrhh_upo_entidad_externa_search" model="ir.ui.view">
+        <field name="name">rrhh_upo.entidad_externa.search</field>
+        <field name="model">rrhh_upo.entidad_externa</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Entidad Externa">
+                <field name="name"/>
+                <field name="sCif"/>
+                <field name="sDireccion"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Acción de Ventana -->
+    <record id="action_curso_entidad_externa" model="ir.actions.act_window">
+        <field name="name">entidad_externa</field>
+        <field name="res_model">rrhh_upo.entidad_externa</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

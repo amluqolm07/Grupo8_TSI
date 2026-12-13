@@ -16,7 +16,7 @@ class Experiencia_laboral(models.Model):
     dFechaFinExperiencia = fields.Date(string='Fecha de fin')
     name = fields.Char(string='Experiencia', compute='_compute_experiencia', store=True)
     bTrabajoActual = fields.Boolean(string='Trabajo actual', compute='_compute_trabajo_actual', store=True)
-    iDiasTrabajados = fields.Integer(string='Días de experiencia', compute='_compute_dias_trabajados', store=True)
+    iDiasTrabajados = fields.Integer(string='Días de experiencia', compute='_compute_dias_trabajados')
 
 
     @api.constrains('sNombreEmpresa')
@@ -75,7 +75,7 @@ class Experiencia_laboral(models.Model):
     @api.depends('sNombreEmpresa', 'sCargo')
     def _compute_experiencia(self):
         for puntero in self:
-            puntero.sExperiencia = '%s - %s' % (puntero.sNombreEmpresa or '', puntero.sCargo or '')
+            puntero.name = '%s - %s' % (puntero.sNombreEmpresa or '', puntero.sCargo or '')
 
     @api.depends('dFechaFinExperiencia')
     def _compute_trabajo_actual(self):

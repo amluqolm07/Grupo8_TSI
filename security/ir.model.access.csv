@@ -51,3 +51,14 @@ evento_manager,evento_manager,model_rrhh_upo_evento,group_rrhh_manager,1,1,1,1
 oferta_empleo_manager,oferta_empleo_manager,model_rrhh_upo_oferta_empleo,group_rrhh_manager,1,1,1,1
 jornada_manager,jornada_manager,model_rrhh_upo_jornada,group_rrhh_manager,1,1,1,1
 horario_manager,horario_manager,model_rrhh_upo_horario,group_rrhh_manager,1,1,1,1
+
+ayuda_manager,ayuda_manager,model_rrhh_upo_ayuda,group_rrhh_manager,1,1,1,1
+curso_manager,curso_manager,model_rrhh_upo_curso,group_rrhh_manager,1,1,1,1
+edificio_manager,edificio_manager,model_rrhh_upo_edificio,group_rrhh_manager,1,1,1,1
+encuesta_manager,encuesta_manager,model_rrhh_upo_encuesta,group_rrhh_manager,1,1,1,1
+entidad_externa_manager,entidad_externa_manager,model_rrhh_upo_entidad_externa,group_rrhh_manager,1,1,1,1
+experiencia_laboral_manager,experiencia_laboral_manager,model_rrhh_upo_experiencia_laboral,group_rrhh_manager,1,1,1,1
+historial_manager,historial_manager,model_rrhh_upo_historial,group_rrhh_manager,1,1,1,1
+inscripcion_curso_manager,inscripcion_curso_manager,model_rrhh_upo_inscripcion_curso,group_rrhh_manager,1,1,1,1
+prueba_manager,prueba_manager,model_rrhh_upo_prueba,group_rrhh_manager,1,1,1,1
+tipo_curso_manager,tipo_curso_manager,model_rrhh_upo_tipo_curso,group_rrhh_manager,1,1,1,1

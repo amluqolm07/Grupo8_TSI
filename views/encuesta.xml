@@ -5,11 +5,14 @@
         <field name="name">rrhh_upo.encuesta.list</field>
         <field name="model">rrhh_upo.encuesta</field>
         <field name="arch" type="xml">
-            <list string="Encuestas">
+            <list string="Encuestas" default_order="sCursoAcademico desc">
                 <field name="alumno_id"/>
                 <field name="pdi_id"/>
                 <field name="sCursoAcademico"/>
-                <field name="iResultado" avg="Media"/>
+                <field name="iResultado" avg="Media"
+                       decoration-danger="iResultado in (1, 2)"
+                       decoration-warning="iResultado == 3"
+                       decoration-success="iResultado in (4, 5)"/>
             </list>
         </field>
     </record>
@@ -20,19 +23,22 @@
         <field name="arch" type="xml">
             <form string="Encuesta">
                 <sheet>
-                    <div class="oe_title">
+                    <div class="oe_title" invisible="not name">
                         <h1>
-                            <field name="name" readonly="1"/>
+                            <field name="name"/>
                         </h1>
                     </div>
                     <group>
                         <group string="Valoración">
-                            <field name="alumno_id"/>
-                            <field name="pdi_id"/>
+                            <field name="alumno_id" options="{'no_create': True}"/>
+                            <field name="pdi_id" options="{'no_create': True}"/>
                         </group>
                         <group string="Resultado">
-                            <field name="sCursoAcademico"/>
+                            <field name="sCursoAcademico" placeholder="2025/2026"/>
                             <field name="iResultado"/>
+                            <div class="text-muted" colspan="2">
+                                1 = muy insatisfecho, 5 = muy satisfecho.
+                            </div>
                         </group>
                     </group>
                 </sheet>
@@ -40,10 +46,35 @@
         </field>
     </record>
 
+    <record id="view_rrhh_upo_encuesta_search" model="ir.ui.view">
+        <field name="name">rrhh_upo.encuesta.search</field>
+        <field name="model">rrhh_upo.encuesta</field>
+        <field name="arch" type="xml">
+            <search string="Buscar encuestas">
+                <field name="alumno_id"/>
+                <field name="pdi_id"/>
+                <field name="sCursoAcademico"/>
+                <filter name="satisfechos" string="Satisfechos (4-5)" domain="[('iResultado', 'in', [4, 5])]"/>
+                <filter name="neutros" string="Neutros (3)" domain="[('iResultado', '=', 3)]"/>
+                <filter name="insatisfechos" string="Insatisfechos (1-2)" domain="[('iResultado', 'in', [1, 2])]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_pdi" string="Profesor" context="{'group_by': 'pdi_id'}"/>
+                    <filter name="group_curso" string="Curso académico" context="{'group_by': 'sCursoAcademico'}"/>
+                    <filter name="group_alumno" string="Alumno" context="{'group_by': 'alumno_id'}"/>
+                    <filter name="group_resultado" string="Resultado" context="{'group_by': 'iResultado'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
     <record id="action_rrhh_upo_encuesta" model="ir.actions.act_window">
         <field name="name">Encuestas</field>
         <field name="res_model">rrhh_upo.encuesta</field>
         <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Registra la primera encuesta</p>
+            <p>Un alumno valora de 1 a 5 su satisfacción con un profesor en un curso académico.</p>
+        </field>
     </record>
 
     <menuitem id="menu_rrhh_upo_encuestas_root" name="Encuestas" sequence="60"/>

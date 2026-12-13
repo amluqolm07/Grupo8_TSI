@@ -70,4 +70,16 @@
     <menuitem name="Tipos de Entrevista" id="tipo_entrevista_menu" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_tipo_entrevista"/>
     <menuitem name="Tipos de Sala" id="tipo_sala_menu" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_tipo_sala"/>
     <menuitem name="Tipos de Sesión" id="tipo_sesion_menu" parent="rrhh_upo_menu" groups="group_rrhh_manager" action="action_rrhh_upo_tipo_sesion"/>
+
+    <menuitem name='Ayudas' id='ayuda_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_upo_ayuda'/>
+    <menuitem name='Cursos' id='curso_sub_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_upo_curso'/>
+    <menuitem name='Edificios' id='edificio_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_upo_edificio'/>
+    <menuitem name='Encuestas' id='encuesta_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_upo_encuesta'/>
+    <menuitem name='Entidades Externas' id='entidad_externa_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_upo_entidad_externa'/>
+    <menuitem name='Experiencias Laborales' id='experiencia_laboral_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_upo_experiencia_laboral'/>
+    <menuitem name='Historiales' id='historial_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_upo_historial'/>
+    <menuitem name='Inscripciones a Cursos' id='inscripcion_curso_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_upo_inscripcion_curso'/>
+    <menuitem name='Pruebas' id='prueba_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_upo_prueba'/>
+    <menuitem name='Tipos de Curso' id='tipo_curso_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_upo_tipo_curso'/>
+
 </odoo>

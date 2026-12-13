@@ -74,13 +74,11 @@ class Ayuda(models.Model):
                 puntero.fImporte or 0.0
             )
 
-    @api.onchange('name', 'fImporte')
+    @api.onchange('name')
     def _onchange_formatear_datos(self):
         for puntero in self:
             if puntero.name:
                 puntero.name = puntero.name.strip()
-            if puntero.fImporte and puntero.fImporte < 0:
-                puntero.fImporte = 0.0
 
     @api.model_create_multi
     def create(self, vals_list):

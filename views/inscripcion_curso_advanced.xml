@@ -5,14 +5,16 @@
         <field name="name">rrhh_upo.inscripcion_curso.list</field>
         <field name="model">rrhh_upo.inscripcion_curso</field>
         <field name="arch" type="xml">
-            <list string="Inscripciones"
-                  decoration-success="sEstado == 'aceptado'"
-                  decoration-info="sEstado == 'preseleccionado'">
+            <list string="Inscripciones" default_order="dFechaInscripcion desc">
                 <field name="empleado_id"/>
                 <field name="curso_id"/>
                 <field name="dFechaInscripcion"/>
                 <field name="dFechaFin"/>
-                <field name="sEstado"/>
+                <field name="iDiasDuracion" optional="hide"/>
+                <field name="iNumPruebas" optional="show"/>
+                <field name="sEstado" widget="badge"
+                       decoration-success="sEstado == 'aceptado'"
+                       decoration-info="sEstado == 'preseleccionado'"/>
             </list>
         </field>
     </record>
@@ -23,31 +25,41 @@
         <field name="arch" type="xml">
             <form string="Inscripción">
                 <header>
-                    <field name="sEstado" widget="statusbar"/>
+                    <field name="sEstado" widget="statusbar" options="{'clickable': '1'}"/>
                 </header>
                 <sheet>
-                    <div class="oe_title">
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-pencil-square-o" disabled="1">
+                            <field name="iNumPruebas" widget="statinfo" string="Pruebas"/>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-clock-o" disabled="1">
+                            <field name="iDiasDuracion" widget="statinfo" string="Días de curso"/>
+                        </button>
+                    </div>
+                    <div class="oe_title" invisible="not name">
                         <h1>
-                            <field name="sInscripcion" readonly="1"/>
+                            <field name="name"/>
                         </h1>
                     </div>
                     <group>
                         <group string="Inscripción">
-                            <field name="empleado_id"/>
-                            <field name="curso_id"/>
+                            <field name="empleado_id" options="{'no_create': True}"/>
+                            <field name="curso_id" options="{'no_create': True}"/>
                         </group>
                         <group string="Fechas">
                             <field name="dFechaInscripcion"/>
-                            <field name="dFechaFin"/>
+                            <field name="dFechaFin" required="sEstado == 'aceptado'"/>
                         </group>
                     </group>
                     <notebook>
-                        <page string="Pruebas">
+                        <page string="Pruebas" name="pruebas">
                             <field name="prueba_ids">
                                 <list>
-                                    <field name="sNombre"/>
+                                    <field name="name"/>
                                     <field name="dFechaRealizacion"/>
-                                    <field name="sResultado"/>
+                                    <field name="sResultado" widget="badge"
+                                           decoration-success="sResultado == 'superada'"
+                                           decoration-danger="sResultado == 'no_superada'"/>
                                 </list>
                             </field>
                         </page>
@@ -74,10 +86,36 @@
         </field>
     </record>
 
+    <record id="view_rrhh_upo_inscripcion_curso_search" model="ir.ui.view">
+        <field name="name">rrhh_upo.inscripcion_curso.search</field>
+        <field name="model">rrhh_upo.inscripcion_curso</field>
+        <field name="arch" type="xml">
+            <search string="Buscar inscripciones">
+                <field name="empleado_id"/>
+                <field name="curso_id"/>
+                <filter name="recibidas" string="Recibidas" domain="[('sEstado', '=', 'recibida')]"/>
+                <filter name="preseleccionadas" string="Preseleccionadas" domain="[('sEstado', '=', 'preseleccionado')]"/>
+                <filter name="aceptadas" string="Aceptadas" domain="[('sEstado', '=', 'aceptado')]"/>
+                <separator/>
+                <filter name="sin_pruebas" string="Sin pruebas" domain="[('iNumPruebas', '=', 0)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_estado" string="Estado" context="{'group_by': 'sEstado'}"/>
+                    <filter name="group_curso" string="Curso" context="{'group_by': 'curso_id'}"/>
+                    <filter name="group_empleado" string="Empleado" context="{'group_by': 'empleado_id'}"/>
+                    <filter name="group_fecha" string="Fecha de inscripción" context="{'group_by': 'dFechaInscripcion:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
     <record id="action_rrhh_upo_inscripcion_curso" model="ir.actions.act_window">
         <field name="name">Inscripciones</field>
         <field name="res_model">rrhh_upo.inscripcion_curso</field>
         <field name="view_mode">list,form,calendar</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Registra la primera inscripción</p>
+            <p>Una inscripción une a un empleado con un curso y sigue su estado: recibida, preseleccionada o aceptada.</p>
+        </field>
     </record>
 
     <menuitem id="menu_rrhh_upo_inscripcion_curso" name="Inscripciones"

@@ -74,7 +74,7 @@ class Inscripcion_curso(models.Model):
     @api.depends('empleado_id', 'curso_id')
     def _compute_inscripcion(self):
         for puntero in self:
-            puntero.sInscripcion = '%s - %s' % (puntero.empleado_id.display_name or '', puntero.curso_id.display_name or '')
+            puntero.name = '%s - %s' % (puntero.empleado_id.display_name or '', puntero.curso_id.display_name or '')
 
     @api.depends('prueba_ids')
     def _compute_num_pruebas(self):

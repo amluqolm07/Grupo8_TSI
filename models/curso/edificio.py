@@ -11,7 +11,7 @@ class Edificio(models.Model):
     _description = 'Edificio del campus'
 
     salas_ids = fields.One2many('rrhh_upo.sala', 'm2oEdificio', string='Salas')
-    departamentos_ids = fields.One2many('rrhh_upo.departamento', 'm2oEdificio', string='Departamentos')
+    departamentos_ids = fields.One2many('rrhh_upo.departamento', 'edificio_id', string='Departamentos')
 
     iNumero = fields.Integer(string='Número', required=True, index=True, help='Número identificativo del edificio, por ejemplo 22')
     sUbicacion = fields.Char(string='Ubicación', required=True, help='Ubicación del edificio dentro del campus')
@@ -69,7 +69,7 @@ class Edificio(models.Model):
     @api.depends('iNumero')
     def _compute_edificio(self):
         for puntero in self:
-            puntero.sEdificio = 'Edificio %s' % puntero.iNumero
+            puntero.name = 'Edificio %s' % puntero.iNumero
 
     @api.depends('salas_ids')
     def _compute_num_salas(self):
@@ -89,11 +89,24 @@ class Edificio(models.Model):
             if puntero.sTelefono:
                 puntero.sTelefono = puntero.sTelefono.replace(' ', '').strip()
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if vals.get('sUbicacion'):
+                vals['sUbicacion'] = vals['sUbicacion'].strip()
+            if vals.get('sTelefono'):
+                vals['sTelefono'] = vals['sTelefono'].replace(' ', '')
+        return super(Edificio, self).create(vals_list)
+
+    def write(self, vals):
+        if vals.get('sUbicacion'):
+            vals['sUbicacion'] = vals['sUbicacion'].strip()
+        if vals.get('sTelefono'):
+            vals['sTelefono'] = vals['sTelefono'].replace(' ', '')
+        return super(Edificio, self).write(vals)
+
     def unlink(self):
         for puntero in self:
             if puntero.salas_ids or puntero.departamentos_ids:
                 raise ValidationError('No se puede eliminar un edificio que tiene salas o departamentos asociados')
         return super(Edificio, self).unlink()
-
-
-   

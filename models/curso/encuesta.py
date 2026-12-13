@@ -24,7 +24,7 @@ class Encuesta(models.Model):
             if not curso:
                 raise ValidationError('El curso académico no puede estar en blanco')
             if not re.match(r'^[0-9]{4}/[0-9]{4}$', curso):
-                raise ValidationError('El curso académico debe tener el formato AAAA/AAAA, por ejemplo 2025/2026')
+                raise ValidationError('El curso académico debe tener el formato AAAA/AAAA, por ejemplo 2025/2026')  
 
     @api.constrains('sCursoAcademico')
     def validar_anios_curso_academico(self):

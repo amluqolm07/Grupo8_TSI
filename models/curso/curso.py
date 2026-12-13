@@ -26,14 +26,14 @@ class Curso(models.Model):
             if len(curso) > 30:
                 raise ValidationError('El curso no puede superar los 30 caracteres')
 
-    @api.constrains('sCurso')
+    @api.constrains('name')
     def validar_curso_unico(self):
         for puntero in self:
-            curso = (puntero.sCurso or '').strip()
+            curso = (puntero.name or '').strip()
             if curso:
                 curso_repe = self.search_count([
                     ('id', '!=', puntero.id),
-                    ('sCurso', '=ilike', curso),
+                    ('name', '=ilike', curso),
                 ])
                 if curso_repe:
                     raise ValidationError('Ya existe un curso con el mismo nombre')
@@ -76,19 +76,17 @@ class Curso(models.Model):
             else:
                 puntero.fCreditosEcts = 0.0
 
-    @api.onchange('sCurso', 'fEstimacionHoras')
-    def _onchange_curso_horas(self):
+    @api.onchange('name')
+    def _onchange_curso(self):
         for puntero in self:
-            if puntero.sCurso:
-                puntero.sCurso = puntero.sCurso.strip()
-            if puntero.fEstimacionHoras and puntero.fEstimacionHoras < 0:
-                puntero.fEstimacionHoras = 1.0
+            if puntero.name:
+                puntero.name = puntero.name.strip()
 
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
-            if vals.get('sCurso'):
-                vals['sCurso'] = vals['sCurso'].strip()
+            if vals.get('name'):
+                vals['name'] = vals['name'].strip()
         return super(Curso, self).create(vals_list)
 
 

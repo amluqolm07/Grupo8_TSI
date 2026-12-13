@@ -74,7 +74,7 @@ class Historial(models.Model):
     @api.depends('solicitud_id', 'dtFechaCambioHistorial')
     def _compute_historial(self):
         for puntero in self:
-            puntero.sHistorial = '%s - %s' % (puntero.solicitud_id.display_name or '', puntero.dtFechaCambioHistorial or '')
+            puntero.name = '%s - %s' % (puntero.solicitud_id.display_name or '', puntero.dtFechaCambioHistorial or '')
 
 
     @api.depends('sEstado')

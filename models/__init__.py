@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from . import cita
+from . import curso
 from . import entrevista
 from . import historial_laboral
 from . import parte_horario

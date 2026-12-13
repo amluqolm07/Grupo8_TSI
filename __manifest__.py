@@ -23,9 +23,18 @@
     'data': [
         'security/security.xml',
         'security/ir.model.access.csv',
-        'views/views.xml',
-        'views/templates.xml',
         'views/menu.xml',
+        'views/identificable/permiso_views.xml',
+        
+        'views/identificable/rol_views.xml',
+        'views/personal/persona_views.xml',
+        'views/identificable/usuario_views.xml',
+        'views/personal/empleado_views.xml',
+        'views/personal/alumno_views.xml',
+        'views/personal/personal_docente_investigador_views.xml',
+        'views/personal/personal_rrhh_views.xml',
+        'views/personal/personal_externo_views.xml',
+        'views/personal/personal_tecnico_views.xml',
         #Demos por aqui
     ],
     

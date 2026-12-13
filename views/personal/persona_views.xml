@@ -7,7 +7,7 @@
             <form string='Persona'>
                 <sheet layout='auto'>
                     <group name='dni' class='oe_title'>
-                        <field name='sDni' placeholder='12345678A'/>
+                        <field name='name' placeholder='12345678A'/>
                     </group>
 
                     <group string='Información Personal'>
@@ -32,8 +32,8 @@
         <field name='name'>rrhh_upo.persona.list</field>
         <field name='model'>rrhh_upo.persona</field>
         <field name='arch' type='xml'>
-            <tree string='Personas'>
-                <field name='sDni'/>
+            <list string='Personas'>
+                <field name='name'/>
                 <field name='sNombre'/>
                 <field name='sPrimerApellido'/>
                 <field name='sSegundoApellido'/>
@@ -42,7 +42,7 @@
                 <field name='dFechaNacimiento'/>
                 <field name='iEdad'/>
                 <field name='paisResidencia_id' widget='many2one'/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -51,7 +51,7 @@
         <field name='model'>rrhh_upo.persona</field>
         <field name='arch' type='xml'>
             <search string='Buscar Persona'>
-                <field name='sDni'/>
+                <field name='name'/>
                 <field name='sNombre'/>
                 <field name='sEmail'/>
                 <field name='sTelefono'/>
@@ -67,7 +67,7 @@
     <record id='persona_list_action', model='ir.action.act_window'>
         <field name='name'>Personas</field>
         <field name='res_model'>rrhh_upo.persona</field>
-        <field name='view_mode'>form,tree</field>
+        <field name='view_mode'>form,list</field>
         <field name='search_view_id' ref='rrhh_upo_persona_search_view'/>
         <field name='help' type='html'>
             <p class='o_view_nocontent_smiling_face'>Crea la primera Persona</p>

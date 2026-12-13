@@ -4,3 +4,14 @@ access_rrhh_upo_tipo_contrato,access_rrhh_upo_tipo_contrato,model_rrhh_upo_tipo_
 access_rrhh_upo_tipo_concepto,access_rrhh_upo_tipo_concepto,model_rrhh_upo_tipo_concepto,base.group_user,1,1,1,1
 access_rrhh_upo_concepto,access_rrhh_upo_concepto,model_rrhh_upo_concepto,base.group_user,1,1,1,1
 access_rrhh_upo_contrato,access_rrhh_upo_contrato,model_rrhh_upo_contrato,base.group_user,1,1,1,1
+
+usuario_manager,usuario_manager,model_rrhh_upo_usuario,group_rrhh_manager,1,1,1,1
+rol_manager,rol_manager,model_rrhh_upo_rol,group_rrhh_manager,1,1,1,1
+permiso_manager,permiso_manager,model_rrhh_upo_permiso,group_rrhh_manager,1,1,1,1
+persona_manager,persona_manager,model_rrhh_upo_persona,group_rrhh_manager,1,1,1,1
+alumno_manager,alumno_manager,model_rrhh_upo_alumno,group_rrhh_manager,1,1,1,1
+empleado_manager,empleado_manager,model_rrhh_upo_empleado,group_rrhh_manager,1,1,1,1
+personal_docente_investigador_manager,personal_docente_investigador_manager,model_rrhh_upo_personal_docente_investigador,group_rrhh_manager,1,1,1,1
+personal_rrhh_manager,personal_rrhh_manager,model_rrhh_upo_personal_rrhh,group_rrhh_manager,1,1,1,1
+personal_externo_manager,personal_externo_manager,model_rrhh_upo_personal_externo,group_rrhh_manager,1,1,1,1
+personal_tecnico_manager,personal_tecnico_manager,model_rrhh_upo_personal_tecnico,group_rrhh_manager,1,1,1,1

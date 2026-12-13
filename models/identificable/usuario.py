@@ -11,14 +11,14 @@ import base64
 class Usuario(models.Model):
     _name = 'rrhh_upo.usuario'
     _description = 'Usuario identificable en la jerarquía de la UPO.'
-    _sql_constraints = [('persona_unique', 'UNIQUE(o2oPersona)', 'Ya tienes un usuario asignado.'),
-                        ('username_unique', 'UNIQUE(sUsername)', 'El nombre de usuario ya existe, contacte con un administrador.')]
+    _sql_constraints = [('persona_unique', 'UNIQUE(persona_id)', 'Ya tienes un usuario asignado.'),
+                        ('username_unique', 'UNIQUE(name)', 'El nombre de usuario ya existe, contacte con un administrador.')]
     _rec_name = 'sEmailCorporativo'
     
     persona_id = fields.Many2one('rrhh_upo.persona', string='Persona', required=True, index=True)
     rol_ids = fields.Many2many('rrhh_upo.rol', string='Roles Asignados', relation='rrhh_upo_usuario_rol_rel')
     
-    sUsername = fields.Char(string='Nombre de Usuario', compute='_compute_username', required=True, readonly=True, store=True)
+    name = fields.Char(string='Nombre de Usuario', compute='_compute_username', required=True, readonly=True, store=True)
     sEmailCorporativo = fields.Char(string='Correo Electrónico de la UPO', compute='_compute_email_corporativo', required=True, readonly=True, store=True, index=True)
     sPwdEntrada = fields.Char(string='Contraseña', required=True, store=False)
     sPwdHash = fields.Char(string='Hash', required=True, readonly=True)
@@ -27,7 +27,7 @@ class Usuario(models.Model):
     active = fields.Boolean(string='Cuenta Activa', default=True, required=True, readonly=True)
     
     
-    def action_bloquear(self):
+    def btn_bloquear(self):
         
         for record in self:
             if record.active:
@@ -37,7 +37,7 @@ class Usuario(models.Model):
                 raise UserError('El usuario ya se encuentra bloqueado.')
     
     
-    def action_desbloquear(self):
+    def btn_desbloquear(self):
         
         for record in self:
             if not record.active:
@@ -53,7 +53,7 @@ class Usuario(models.Model):
         
         if self.sPwdHash and self.sPwdSalt and self.active:
             salt = bytes.fromhex(self.sPwdSalt)
-            key_pwd = hashlib.pbkdf2_hmac('sha-256', pwd.encode('utf-8'), salt, 100000)
+            key_pwd = hashlib.pbkdf2_hmac('sha256', pwd.encode('utf-8'), salt, 100000)
             
             return key_pwd.hex() == self.sPwdHash
         
@@ -67,7 +67,7 @@ class Usuario(models.Model):
                       ('ó', 'o'),
                       ('ú', 'u'),
                       ('ñ', 'n'))
-        texto.strip().lower()
+        texto = texto.strip().lower()
         
         for sucio, limpio in reemplazos:
             texto = texto.replace(sucio, limpio)
@@ -96,10 +96,10 @@ class Usuario(models.Model):
                 found = False
                 contador = 1
                 candidato = basename
-                dominio = [('sUsername', '=', candidato)]
-                dominio.append(('id', '!=', record.id))
-                
                 while not found:
+                    dominio = [('name', '=', candidato)]
+                    dominio.append(('id', '!=', record.id))
+                    
                     if self.search_count(dominio) == 0:
                         found = True
                     
@@ -107,16 +107,16 @@ class Usuario(models.Model):
                         candidato = f"{basename}{contador}"
                         contador += 1
 
-                record.sUsername = candidato
+                record.name = candidato
     
     
-    @api.depends('sUsername')
+    @api.depends('name')
     def _compute_email_corporativo(self):
         dominio = '@upo.es'
         
         for record in self:
-            if record.sUsername:
-                record.sEmailCorporativo = f"{record.sUsername}{dominio}"
+            if record.name:
+                record.sEmailCorporativo = f"{record.name}{dominio}"
     
     
     @api.constrains('sPwdEntrada')
@@ -128,7 +128,7 @@ class Usuario(models.Model):
                 key = hashlib.pbkdf2_hmac('sha256', record.sPwdEntrada.encode('utf-8'), salt, 100000)
                 
                 record.sPwdHash = key.hex()
-                record.sPwdSalt = key.hex()
+                record.sPwdSalt = salt.hex()
                 record.sPwdEntrada = ''
                 
                 

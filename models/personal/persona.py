@@ -9,12 +9,11 @@ import re
 class Persona(models.Model):
     _name = 'rrhh_upo.persona'
     _description = 'Cualquier persona que interactúa con el sistema.'
-    _sql_constraints = [('sDni', 'UNIQUE(sDni)', 'El DNI ya está registrado en el sistema.')]
-    _rec_name = 'sDni'
+    _sql_constraints = [('name', 'UNIQUE(name)', 'El DNI ya está registrado en el sistema.')]
     
     paisResidencia_id = fields.Many2one('res.country', string='País de Residencia')
     
-    sDni = fields.Char(string='DNI', help='Ej: 12345678A', size=9, required=True, index=True)
+    name = fields.Char(string='DNI', help='Ej: 12345678A', size=9, required=True, index=True)
     sNombre = fields.Char(string='Nombre', required=True)
     sPrimerApellido = fields.Char(string='Primer Apellido', required=True)
     sSegundoApellido = fields.Char(string='Segundo Apellido')
@@ -24,16 +23,16 @@ class Persona(models.Model):
     iEdad = fields.Integer(string='Edad', compute='_compute_edad', readonly=True)
     
     
-    @api.constrains('sDni')
+    @api.constrains('name')
     def _check_dni(self):
         regex = r'^\d{8}[A-Z]$'
         
         for record in self:
-            if record.sDni:
-                if not record.sDni.strip():
+            if record.name:
+                if not record.name.strip():
                     raise ValidationError('El DNI no puede contener solo espacios.')
                             
-                if not re.match(regex, record.sDni):
+                if not re.match(regex, record.name):
                     raise ValidationError('Formato de DNI no válido.')
                 
                 
@@ -46,7 +45,7 @@ class Persona(models.Model):
                       'primer apellido': record.sPrimerApellido,
                       'segundo apellido': record.sSegundoApellido}
             
-            for campo, valor in campos:
+            for campo, valor in campos.items():
                 if valor:
                     if not valor.strip():
                         raise ValidationError(f"El '{campo}' no puede contener solo espacios.")
@@ -100,8 +99,11 @@ class Persona(models.Model):
         hoy = fields.Date.today()
         
         for record in self:
-            if record.sFechaNacimiento:
-                nac = record.sFechaNacimiento
+            if record.dFechaNacimiento:
+                nac = record.dFechaNacimiento
                 
                 record.iEdad = hoy.year - nac.year - ((hoy.month, hoy.day) < (nac.month, nac.day))     
-                
+            
+            else:
+                record.iEdad = 0
+    

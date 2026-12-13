@@ -1,0 +1,16 @@
+
+<odoo>
+    <menuitem name="RRHH UPO" id="main_rrhh_upo_menu" groups="group_rrhh_manager"/>
+    <menuitem name="Gestión" id="rrhh_upo_menu" groups="group_rrhh_manager" parent="main_rrhh_upo_menu"/>
+    
+    <menuitem name='Permisos' id='permisos_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_permiso'/>
+    <menuitem name='Roles' id='rol_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_rol'/>
+    <menuitem name='Personas' id='persona_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_persona'/>
+    <menuitem name='Usuarios' id='usuario_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_usuario'/>
+    <menuitem name='Alumnos' id='alumno_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_alumno'/>
+    <menuitem name='Empleados' id='empleado_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_empleado'/>
+    <menuitem name='PDIs' id='pdi_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_personal_docente_investigador'/>
+    <menuitem name='Personal Externo' id='personal_externo_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_personal_externo'/>
+    <menuitem name='Personal RRHH' id='personal_rrhh_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_personal_rrhh'/>
+    <menuitem name='Personal Técnico' id='personal_tecnico_menu' parent="rrhh_upo_menu" groups="group_rrhh_manager" action='action_rrhh_personal_tecnico'/>
+</odoo>

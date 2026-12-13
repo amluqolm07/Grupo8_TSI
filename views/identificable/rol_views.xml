@@ -28,11 +28,11 @@
         <field name='name'>rrhh_upo.rol.list</field>
         <field name='model'>rrhh_upo.rol</field>
         <field name='arch' type='xml'>
-            <tree string='Roles de Usuario'>
+            <list string='Roles de Usuario'>
                 <field name='name'/>
                 <field name='sDescriptor'/>
                 <field name='permiso_ids' widget='many2many'/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -49,7 +49,7 @@
     <record id='rol_list_action' model='ir.actions.act_window'>
         <field name='name'>Roles</field>
         <field name='res_model'>rrhh_upo.rol</field>
-        <field name='view_mode'>form,tree</field>
+        <field name='view_mode'>form,list</field>
         <field name='search_view_id' ref='rrhh_upo_rol_search_view'/>
         <field name='help' type='html'>
             <p class='o_view_nocontent_smiling_face'>Crea el primer Rol de Usuario</p>

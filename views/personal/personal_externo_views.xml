@@ -7,7 +7,7 @@
         <field name='arch' type='xml'>
             <xpath expr="//field[@name='sFuncion']" position='before'>
                 <group string='Información de Entidad Externa'>
-                    <field name='empleado_id' invisible='1'/>
+                    <field name='empleado_id'/>
                     <field name='entidadExterna_id' widget='many2one'/>
                     <field name='sServicio'/>
                     <field name='dFechaFinAcceso'/>
@@ -21,7 +21,7 @@
         <field name='name'>rrhh_upo.personal_externo.list</field>
         <field name='model'>rrhh_upo.personal_externo</field>
         <field name='arch' type='xml'>
-            <tree string='Personal Externo'>
+            <list string='Personal Externo'>
                 <field name='sDni'/>
                 <field name='sNombre'/>
                 <field name='sPrimerApellido'/>
@@ -32,7 +32,7 @@
                 <field name='sServicio'/>
                 <field name='dFechaFinAcceso'/>
                 <field name='bPrevencionRiesgos'/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -66,7 +66,7 @@
     <record id='personal_externo_list_action' model='ir.actions.act_window'>
         <field name='name'>Personal Externo</field>
         <field name='res_model'>rrhh_upo.personal_externo</field>
-        <field name='view_mode'>tree,form</field>
+        <field name='view_mode'>form,list</field>
         <field name='search_view_id' ref='rrhh_upo_personal_externo_search_view'/>
         <field name='help' type='html'>
             <p class='o_view_nocontent_smiling_face'>Crea el primer Empleado Externo</p>

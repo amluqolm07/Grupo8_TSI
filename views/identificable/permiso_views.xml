@@ -5,6 +5,11 @@
         <field name='model'>rrhh_upo.permiso</field>
         <field name='arch' type='xml'>
             <form string='Permiso'>
+                <header>
+                    <button name='btn_bloquear' type='object' string='Bloquear' class='oe_highlight'/>
+                    <button name='btn_desbloquear' type='object' string='Desbloquear' class='oe_highlight'/>
+                </header>
+
                 <sheet layout='auto'>
                     <group>
                         <field name='name'/>
@@ -29,11 +34,11 @@
         <field name='name'>rrhh_upo.permiso.list</field>
         <field name='model'>rrhh_upo.permiso</field>
         <field name='arch' type='xml'>
-            <tree string='Permisos'>
+            <list string='Permisos'>
                 <field name='name'/>
                 <field name='sDescriptor'/>
                 <field name='active'/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -56,7 +61,7 @@
     <record id='permiso_list_action' model='ir.actions.act_window'>
         <field name='name'>Permisos</field>
         <field name='res_model'>rrhh_upo.permiso</field>
-        <field name='view_mode'>form,tree</field>
+        <field name='view_mode'>form,list</field>
         <field name='search_view_id' ref='rrhh_upo_permiso_search_view'/>
         <field name='help' type='html'>
             <p class='o_view_nocontent_smiling_face'>Crea el primer Permiso del sistema</p>

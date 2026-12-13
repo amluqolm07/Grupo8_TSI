@@ -4,17 +4,16 @@
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 
-class PersonalExterno(models .Model):
+class PersonalExterno(models.Model):
     _inherits = {'rrhh_upo.empleado' : 'empleado_id'}
     _name = 'rrhh_upo.personal_externo'
     _description = 'Personal Externo Subcontratado'
     
     empleado_id = fields.Many2one('rrhh_upo.empleado', string='Empleado Relacionado', required=True, index=True)
-    
     entidadExterna_id = fields.Many2one('rrhh_upo.entidad_externa', string='Subcontrata', required=True, index=True)
     
     dFechaFinAcceso = fields.Date(string='Fecha Fin de Acceso al Campus', required=True)
-    bPrevencionRiesgos = fields.Boolean(string='Homologado en Preveción de Riesgos Laborales', default=False, required=True)
+    bPrevencionRiesgos = fields.Boolean(string='Homologado en Prevención de Riesgos Laborales', default=False, required=True)
     sServicio = fields.Selection([('limpieza', 'Servicio de Limpieza'),
                                   ('jardineria', 'Jardinería y Paisajismo'),
                                   ('seguridad', 'Vigilancia y Seguridad'),

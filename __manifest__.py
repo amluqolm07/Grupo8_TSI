@@ -79,6 +79,17 @@
         'views/concepto_views.xml',
         'views/tipo_concepto_views.xml'
         'views/menu.xml',
+        'views/identificable/permiso_views.xml',
+        
+        'views/identificable/rol_views.xml',
+        'views/personal/persona_views.xml',
+        'views/identificable/usuario_views.xml',
+        'views/personal/empleado_views.xml',
+        'views/personal/alumno_views.xml',
+        'views/personal/personal_docente_investigador_views.xml',
+        'views/personal/personal_rrhh_views.xml',
+        'views/personal/personal_externo_views.xml',
+        'views/personal/personal_tecnico_views.xml',
         #Demos por aqui
         'demo/rrhh_upo.tipo_cita.csv',
         'demo/rrhh_upo.tipo_sala.csv',
